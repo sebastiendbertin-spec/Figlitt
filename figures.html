@@ -1,1 +1,173 @@
-placeholder
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les figures de style – Collège</title>
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--tx:#222;--mut:#666;--ac:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--bd:#dde1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232b;--tx:#eee;--mut:#aaa;--ac:#7c93f5;--ok:#51cf66;--ko:#ff8787;--bd:#363a45}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{padding:1rem;text-align:center}h1{margin:.2rem 0;font-size:1.6rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:0 1rem}
+nav button,.opt,.go{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+nav button.on,.go{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:760px;margin:1rem auto;padding:0 1rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+.txt{font-size:1.2rem;font-style:italic;border-left:4px solid var(--ac);padding-left:1rem}
+.src{color:var(--mut);font-size:.9rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.5rem;margin:1rem 0}
+.opt:hover{border-color:var(--ac)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 20%,transparent)}
+.fb{min-height:2.5rem}.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+input{font:inherit;padding:.5rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:.2rem}
+dt{font-weight:700;color:var(--ac);margin-top:.7rem}dd{margin:0}
+a{color:var(--ac)}
+.w{display:inline-block;cursor:pointer;padding:.1rem .25rem;margin:.1rem;border-radius:5px;border:1px dashed transparent}.w:hover{border-color:var(--ac)}
+.w.sel{background:#ffe066;color:#222}.w.ok{background:color-mix(in srgb,var(--ok) 35%,transparent);border-color:var(--ok)}.w.ko{background:color-mix(in srgb,var(--ko) 35%,transparent);border-color:var(--ko)}.w.miss{border:2px solid var(--ok)}
+</style></head><body>
+<style>.sb{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#1e293b;font-family:system-ui,sans-serif}.sb a{color:#e2e8f0;text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.95rem}.sb a:hover{background:#334155}.sb a.on,.sb a.on:hover{background:#fff;color:#1e293b;font-weight:700}</style>
+<div class="sb"><a href="index.html">🏠 Accueil</a><a href="figures.html" class="on">🎭 Figures de style</a><a href="conjugaison.html">✍️ Conjugaison</a></div>
+
+<header><h1>🎭 Les figures de style</h1><div class="src">Entraînement – Collège</div></header>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+const FIG={
+"comparaison":"Rapproche deux éléments avec un outil de comparaison (comme, tel, pareil à, ressembler à…).",
+"métaphore":"Rapproche deux éléments SANS outil de comparaison.",
+"personnification":"Donne des caractéristiques humaines à un animal, une chose ou une idée.",
+"hyperbole":"Exagère pour mettre en valeur une idée.",
+"litote":"Dit moins pour faire comprendre plus (« Ce n'est pas mauvais »).",
+"euphémisme":"Atténue une réalité dure ou désagréable.",
+"périphrase":"Remplace un mot par une expression qui le décrit.",
+"oxymore":"Associe deux mots de sens contraire.",
+"antithèse":"Oppose deux idées ou deux mots dans une même phrase.",
+"accumulation":"Enchaîne de nombreux termes pour insister.",
+"gradation":"Enchaîne des termes de plus en plus forts (ou faibles).",
+"anaphore":"Répète le même mot ou groupe de mots en début de phrases ou de vers.",
+"ironie":"Dit le contraire de ce que l'on pense, pour se moquer ou critiquer.",
+"chiasme":"Croise des éléments selon la structure A B / B A (« manger pour vivre / vivre pour manger »)."};
+const F=Object.keys(FIG);
+const DAY=[
+["Il est fort comme un lion.","comparaison"],["Elle chante comme une casserole.","comparaison"],["Tu es blanc comme un linge.","comparaison"],["Ses yeux brillent comme des étoiles.","comparaison"],
+["Cette valise pèse une tonne !","hyperbole"],["J'ai mille choses à faire !","hyperbole"],["Je meurs de faim !","hyperbole"],["Je t'ai dit cent fois de ranger ta chambre !","hyperbole"],
+["Le vent murmure dans les arbres.","personnification"],["La ville dort encore.","personnification"],["La sonnerie a avalé la fin de mon exercice.","personnification"],["Les murs ont des oreilles.","personnification"],
+["Mon frère est un vrai moulin à paroles.","métaphore"],["Ce téléphone est un bijou de technologie.","métaphore"],["Cet enfant est un ange.","métaphore"],["Ce garçon est un roc.","métaphore"],
+["Il n'est pas très malin.","litote"],["Ce n'est pas bête, comme idée.","litote"],
+["Notre voisin nous a quittés l'an dernier.","euphémisme"],["Mon grand-père est parti pour un monde meilleur.","euphémisme"],
+["Le roi des animaux dort sous un arbre.","périphrase"],["Je pars visiter la Ville lumière.","périphrase"],
+["Un silence assourdissant remplit la classe.","oxymore"],["Il m'a fait un sourire cruel et tendre à la fois : une douce violence.","oxymore"],["C'est un illustre inconnu.","oxymore"],
+["Grands ou petits, riches ou pauvres, tous sont invités.","antithèse"],["Il est petit, mais son cœur est immense.","antithèse"],
+["Sur la table : des pommes, des poires, des bananes, des fraises, des cerises, des kiwis…","accumulation"],["Courir, sauter, crier, rire, tout lui était permis !","accumulation"],
+["Je t'ai attendu une heure, deux heures, trois heures, une éternité !","gradation"],["Il est fatigué, très fatigué, épuisé, à bout de forces.","gradation"],
+["Tous les matins, j'ai sommeil. Tous les matins, je traîne au lit.","anaphore"],["Je veux la paix, je veux le calme, je veux le silence.","anaphore"],
+["Quel beau temps ! (dit sous une pluie battante)","ironie"],["Bravo, tu as réussi à renverser tout le jus ! (dit en soupirant)","ironie"],
+["Il faut manger pour vivre, pas vivre pour manger.","chiasme"],["Il fait le bonheur de ses amis, et ses amis font son bonheur.","chiasme"]
+];
+const LIT=[
+["Cette obscure clarté qui tombe des étoiles","oxymore","Corneille, Le Cid"],
+["Cette faucille d'or dans le champ des étoiles","métaphore","Victor Hugo, Booz endormi (la lune est comparée à une faucille, sans outil de comparaison)"],
+["Heureux qui, comme Ulysse, a fait un beau voyage","comparaison","Joachim du Bellay, Les Regrets"],
+["Va, je ne te hais point.","litote","Corneille, Le Cid (Chimène dit qu'elle aime Rodrigue)"],
+["Le chêne un jour dit au roseau : « Vous avez bien sujet d'accuser la nature »","personnification","La Fontaine, Le Chêne et le Roseau (le chêne parle)"],
+["Il pleure dans mon cœur / Comme il pleut sur la ville","comparaison","Paul Verlaine, Romances sans paroles"],
+["La Nature est un temple où de vivants piliers / Laissent parfois sortir de confuses paroles","métaphore","Baudelaire, Correspondances (la nature est un temple)"],
+["Rome, l'unique objet de mon ressentiment ! / Rome, à qui vient ton bras d'immoler mon amant ! / Rome, qui t'a vu naître…","anaphore","Corneille, Horace (répétition de « Rome »)"],
+["Demain, dès l'aube, à l'heure où blanchit la campagne, je partirai.","périphrase","Victor Hugo, Les Contemplations (« l'heure où blanchit la campagne » désigne l'aube)"],
+["C'est un trou de verdure où chante une rivière","personnification","Arthur Rimbaud, Le Dormeur du val (la rivière chante)"],
+["Un seul être vous manque, et tout est dépeuplé.","hyperbole","Lamartine, L'Isolement (le monde paraît vide à cause d'une seule absence)"],
+["Le ciel bas et lourd pèse comme un couvercle","comparaison","Baudelaire, Spleen (« comme » introduit la comparaison)"],
+["Comme on voit sur la branche au mois de mai la rose","comparaison","Ronsard, Sur la mort de Marie"],
+["Selon que vous serez puissant ou misérable, les jugements de cour vous rendront blanc ou noir.","antithèse","La Fontaine, Les Animaux malades de la peste (puissant / misérable ; blanc / noir)"],
+["Il faut manger pour vivre et non pas vivre pour manger.","chiasme","Molière, L'Avare (structure croisée vivre / manger, manger / vivre)"],
+["Rien n'était si beau, si leste, si brillant, si bien ordonné que les deux armées.","ironie","Voltaire, Candide (il décrit en réalité une guerre meurtrière : il dénonce ce qu'il semble louer)"]
+];
+const $=s=>document.querySelector(s),m=$("#m");
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TABS=[["memo","📖 Mémo"],["day","💬 Vie quotidienne"],["lit","📚 Textes littéraires"],["hl","🖍️ Surligner"]];
+$("#nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("#nav").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+function go(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({memo,day:()=>quiz(DAY,"Vie quotidienne"),lit:()=>quiz(LIT,"Textes littéraires"),hl:hl,eval:evalIntro})[t]()}
+function memo(){m.innerHTML=`<div class="card"><h2>Les figures à connaître</h2><dl>${F.map(f=>`<dt>${f}</dt><dd>${FIG[f]}</dd>`).join("")}</dl></div>`}
+function opts(a){return sh([a,...sh(F.filter(f=>f!==a)).slice(0,3)])}
+// Entraînement libre : correction immédiate
+function quiz(bank,title){
+  const q=sh(bank);let i=0,s=0,er=[];
+  (function show(){
+    if(i>=q.length){m.innerHTML=`<div class="card"><h2>${title} : terminé !</h2><p>Score : <b>${s}/${q.length}</b></p>${er.length?"<p>À revoir :</p>"+er.map(x=>"<p class='src'>• "+esc(x)+"</p>").join(""):"<p>Sans faute ! 🎉</p>"}<button class="go" onclick="go('${bank===DAY?"day":"lit"}')">Recommencer</button></div>`;return}
+    const [t,a,src]=q[i];
+    m.innerHTML=`<div class="card"><div class="src">${title} · ${i+1}/${q.length}</div><div class="bar"><i style="width:${i/q.length*100}%"></i></div>
+    <p class="txt">${esc(t)}</p>${src?`<div class="src">${esc(src.split(" (")[0])}</div>`:""}
+    <p>Quelle est la figure de style ?</p><div class="opts">${opts(a).map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="fb"></div></div>`;
+    m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===a;if(ok)s++;else er.push(t);
+      m.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add("ok")});if(!ok)b.classList.add("ko");
+      m.querySelector(".fb").innerHTML=`<p>${ok?"✅ Bravo !":"❌ Raté."} C'est une <b>${a}</b> : ${FIG[a]}${src&&src.includes("(")?"<br><span class='src'>"+esc(src.slice(src.indexOf("(")))+"</span>":""}</p><button class="go">Suivant</button>`;
+      m.querySelector(".go").onclick=()=>{i++;show()}})
+  })()
+}
+// Évaluation : 10 questions, nom + classe, envoi au serveur
+function evalIntro(){
+  m.innerHTML=`<div class="card"><h2>Évaluation</h2><p>10 questions (vie quotidienne et textes littéraires). La correction s'affiche à la fin et le résultat est transmis à ton professeur.</p>
+  <input id="nom" placeholder="Nom Prénom" maxlength="60"> <input id="cl" placeholder="Classe (ex : 5B)" maxlength="20"><br>
+  <button class="go" id="st">Commencer</button> <span id="e" style="color:var(--ko)"></span></div>`;
+  $("#st").onclick=()=>{const nom=$("#nom").value.trim(),cl=$("#cl").value.trim();if(!nom||!cl){$("#e").textContent="Renseigne ton nom et ta classe.";return}
+    evalRun(nom,cl)}
+}
+// ===== Mode Surligner : l'élève clique sur les mots qui forment la figure =====
+const HL=[
+["Cette [[obscure clarté]] qui tombe des étoiles","oxymore","Corneille, Le Cid"],
+["Cette [[faucille d'or]] dans le champ des étoiles","métaphore","Victor Hugo, Booz endormi : la lune est une faucille, sans outil de comparaison"],
+["[[Il pleure]] dans mon cœur [[Comme il pleut]] sur la ville","comparaison","Verlaine : le cœur est comparé à la ville grâce à « comme »"],
+["Le [[ciel]] bas et lourd pèse [[comme un couvercle]]","comparaison","Baudelaire, Spleen : comparé (ciel), outil (comme), comparant (couvercle)"],
+["C'est un trou de verdure où [[chante une rivière]]","personnification","Rimbaud, Le Dormeur du val : une rivière ne chante pas"],
+["Un seul être vous manque, et [[tout est dépeuplé.]]","hyperbole","Lamartine, L'Isolement : exagération du vide ressenti"],
+["Selon que vous serez [[puissant]] ou [[misérable]], les jugements de cour vous rendront [[blanc]] ou [[noir.]]","antithèse","La Fontaine, Les Animaux malades de la peste : deux couples de mots opposés"],
+["Va, [[je ne te hais point.]]","litote","Corneille, Le Cid : « je ne te hais point » signifie « je t'aime »"],
+["Demain, dès l'aube, à [[l'heure où blanchit la campagne,]] je partirai.","périphrase","Victor Hugo : l'expression remplace le mot « aube »"],
+["Le [[chêne]] un jour [[dit]] au roseau : « Vous avez bien sujet d'accuser la nature »","personnification","La Fontaine : le chêne parle comme un humain"],
+["[[La Nature est un temple]] où de vivants piliers laissent parfois sortir de confuses paroles","métaphore","Baudelaire, Correspondances"],
+["Il faut [[manger]] pour [[vivre]] et non pas [[vivre]] pour [[manger.]]","chiasme","Molière, L'Avare : structure croisée manger / vivre, vivre / manger"],
+["[[Rome,]] l'unique objet de mon ressentiment ! / [[Rome,]] à qui vient ton bras d'immoler mon amant ! / [[Rome,]] qui t'a vu naître…","anaphore","Corneille, Horace : le mot « Rome » est répété en début de vers"],
+["Rien n'était [[si beau, si leste, si brillant, si bien ordonné]] que les deux armées.","ironie","Voltaire, Candide : il parle ainsi d'une guerre meurtrière"]];
+function parse(s){let n=false,w=[];s.split(/(\[\[|\]\])/).forEach(p=>{if(p==="[[")n=true;else if(p==="]]")n=false;else p.split(/\s+/).filter(Boolean).forEach(x=>w.push({x,t:n}))});return w}
+function hl(){
+  const q=sh(HL);let i=0,s=0;
+  (function show(){
+    if(i>=q.length){m.innerHTML=`<div class="card"><h2>Surligner : terminé !</h2><p>Score : <b>${s}/${q.length}</b></p><button class="go" onclick="go('hl')">Recommencer</button></div>`;return}
+    const [t,a,src]=q[i],w=parse(t);
+    m.innerHTML=`<div class="card"><div class="src">Surligner · ${i+1}/${q.length}</div><div class="bar"><i style="width:${i/q.length*100}%"></i></div>
+    <p>Clique sur les mots qui forment une <b>${a}</b>, puis valide.</p>
+    <p class="txt" style="font-style:normal">${w.map((o,k)=>`<span class="w" data-k="${k}">${esc(o.x)}</span>`).join(" ")}</p>
+    <button class="go" id="v">Valider</button><div class="fb"></div></div>`;
+    const sp=[...m.querySelectorAll(".w")];
+    sp.forEach(e=>e.onclick=()=>e.classList.toggle("sel"));
+    $("#v").onclick=()=>{
+      const sel=sp.filter(e=>e.classList.contains("sel")).map(e=>+e.dataset.k);
+      const hit=sel.filter(k=>w[k].t).length,tot=w.filter(o=>o.t).length,extra=sel.length-hit;
+      const ok=hit===tot&&extra<=1;if(ok)s++;
+      sp.forEach((e,k)=>{e.onclick=null;e.classList.remove("sel");if(w[k].t)e.classList.add(sel.includes(k)?"ok":"miss");else if(sel.includes(k))e.classList.add("ko")});
+      m.querySelector(".fb").innerHTML=`<p>${ok?"✅ Bien repéré !":"❌ Pas tout à fait."} <span class="src">(vert : bons mots, contour vert : mots oubliés, rouge : mots en trop)</span><br>${FIG[a]}<br><span class="src">${esc(src)}</span></p><button class="go" id="n">Suivant</button>`;
+      $("#v").hidden=true;$("#n").onclick=()=>{i++;show()}}
+  })()
+}
+async function evalRun(nom,cl){
+  m.innerHTML="<div class='card'>Chargement…</div>";
+  let d;try{const r=await fetch("/api?action=start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({nom,classe:cl})});if(!r.ok)throw 0;d=await r.json()}
+  catch{m.innerHTML="<div class='card'>⚠️ Impossible de démarrer l'évaluation. Préviens ton professeur.</div>";return}
+  const q=d.questions;let i=0,rep=[];
+  (function show(){
+    if(i>=q.length)return end();
+    m.innerHTML=`<div class="card"><div class="src">Question ${i+1}/${q.length}</div><div class="bar"><i style="width:${i/q.length*100}%"></i></div>
+    <p class="txt">${esc(q[i].t)}</p><div class="opts">${q[i].o.map(o=>`<button class="opt">${o}</button>`).join("")}</div></div>`;
+    m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{rep.push(b.textContent);i++;show()})
+  })();
+  async function end(){
+    m.innerHTML="<div class='card'>Correction en cours…</div>";
+    try{
+      const r=await fetch("/api?action=submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sid:d.sid,reponses:rep})});if(!r.ok)throw 0;
+      const x=await r.json();
+      m.innerHTML=`<div class="card"><h2>Note : ${(x.score/x.total*20).toFixed(1).replace(".",",")}/20 (${x.score}/${x.total})</h2><p class="src">✅ Résultat transmis à ton professeur.</p>
+      <h3>Correction</h3>${x.corrections.map(c=>`<p>${c.ok?"✅":"❌"} <i>${esc(c.t)}</i><br><span class="src">Réponse : <b>${c.a}</b>${c.ok?"":" (tu as répondu "+esc(c.r)+")"}${c.s?" · "+esc(c.s):""}</span></p>`).join("")}</div>`
+    }catch{m.innerHTML="<div class='card'>⚠️ La remise a échoué. Préviens ton professeur sans fermer la page.</div>"}
+  }
+}
+go("memo");
+</script></body></html>
