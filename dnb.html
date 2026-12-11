@@ -24,15 +24,15 @@ mark{background:#ffe066;color:#222;padding:0 .2rem;border-radius:4px}details{mar
 .bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 select{font:inherit;padding:.4rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
 table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:.5rem;text-align:left;vertical-align:top}th{color:var(--ac);white-space:nowrap}
-.go{display:inline-block}textarea{width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-height:6rem}
+</style>
+<style>.go{display:inline-block}textarea{width:100%;font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-height:6rem}
 .ok-w{background:color-mix(in srgb,var(--ok) 20%,transparent);border-radius:4px;padding:0 .15rem}.ko-w{background:color-mix(in srgb,var(--ko) 25%,transparent);text-decoration:line-through;border-radius:4px;padding:0 .15rem}.miss-w{border-bottom:2px solid var(--ko)}
 details.f{border:1px solid var(--bd);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}details.f summary{font-weight:600}.tabs button{font-size:.92rem;padding:.5rem .7rem}
-label.ck{display:block;padding:.25rem 0}.small{font-size:.9rem}
-</style></head><body>
-<div class="sb"><a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="dnb.html" class="on">🎓 Brevet</a></div>
+label.ck{display:block;padding:.25rem 0}.small{font-size:.9rem}table{display:block;max-width:100%;overflow-x:auto}.opts button{white-space:normal}</style></head><body>
+<div class="sb"><a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="fonctions.html">🔗 Fonctions</a><a href="phrase-complexe.html">🌳 Phrase complexe</a><a href="dnb.html" class="on">🎓 Brevet</a></div>
 <header><h1>🎓 Réviser l’épreuve de français du brevet</h1><div class="src">Épreuve de français du DNB – structure, annales compilées, méthodes et plan de révision</div></header>
 <nav class="tabs" aria-label="Sections de la page">
-<button id="tab-epreuve">📋 L’épreuve</button><button id="tab-annales">📊 Les annales</button><button id="tab-grammaire">🔤 Grammaire</button><button id="tab-comprehension">📖 Compréhension</button><button id="tab-dictee">🎧 Dictée</button><button id="tab-redaction">🖋️ Rédaction</button><button id="tab-plan">✅ Plan</button></nav>
+<button id="tab-epreuve">📋 L’épreuve</button><button id="tab-annales">📊 Les annales</button><button id="tab-grammaire">🔤 Grammaire</button><button id="tab-comprehension">📖 Compréhension</button><button id="tab-dictee">🎧 Dictée</button><button id="tab-ortho">✏️ Orthographe</button><button id="tab-redaction">🖋️ Rédaction</button><button id="tab-plan">✅ Plan</button></nav>
 <main>
 <section id="epreuve" class="panel">
 <h2>L’épreuve écrite de français</h2>
@@ -45,134 +45,283 @@ label.ck{display:block;padding:.25rem 0}.small{font-size:.9rem}
 <p>Quatre choses sont regardées dans toute l’épreuve : l’<b>orthographe</b>, la <b>syntaxe</b> (phrases bien construites), le <b>lexique</b> (mots précis) et l’<b>organisation</b> de ce que tu écris.</p>
 <h3>Les consignes à connaître</h3>
 <ul><li>Dans la première partie, le dictionnaire et la calculatrice sont interdits.</li><li>Les réponses sont <b>entièrement rédigées</b>, avec des citations entre guillemets.</li><li>Dans la réécriture, il faut modifier cinq ou dix formes (temps, personne, genre, nombre…) ; les erreurs de simple copie sont aussi comptées.</li></ul>
-<p class="mini">Sources : éduscol, « Les épreuves du DNB », et sujets officiels 2023 à 2026. Vérifie toujours les consignes de ton sujet.</p>
+<p class="mini">Sources : éduscol, « Les épreuves du DNB » (page consultée en décembre 2026, qui renvoie à la note de service du 11 septembre 2026 pour la session 2027) et sujets officiels 2023 à 2026. Vérifie toujours les consignes de ton sujet.</p>
 </section>
 
 <section id="annales" class="panel" hidden>
 <h2>Ce qui tombe vraiment : les annales compilées</h2>
-<p>J’ai relevé, question par question, la partie « Grammaire et compétences linguistiques » et les questions de compréhension de <b>10 sujets officiels de série générale lus en entier</b> (2023 à 2026). Le tableau indique dans <b>combien de sujets</b> chaque type de question est apparu.</p>
+<p>J’ai relevé, question par question, la partie « Grammaire et compétences linguistiques » et les questions de compréhension de <b>10 sujets officiels de série générale lus en entier</b> (2023 à 2026). Le tableau dit dans <b>combien de sujets</b> chaque type de question est apparu.</p>
 <h3>Grammaire et compétences linguistiques</h3>
 <table><thead><tr><th>Type de question</th><th>Apparitions</th><th>Taux</th><th>Points (moy.)</th><th></th></tr></thead><tbody><tr><td>Exercice de réécriture</td><td>10 / 10</td><td>100 %</td><td>10.0</td><td style="width:22%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Justifier par des manipulations</td><td>9 / 10</td><td>90 %</td><td>1.6</td><td style="width:22%"><div class="bar"><i style="width:90%"></i></div></td></tr><tr><td>Fonction d’un mot ou d’un groupe de mots</td><td>9 / 10</td><td>90 %</td><td>1.1</td><td style="width:22%"><div class="bar"><i style="width:90%"></i></div></td></tr><tr><td>Formation d’un mot (préfixe, radical, suffixe)</td><td>7 / 10</td><td>70 %</td><td>1.5</td><td style="width:22%"><div class="bar"><i style="width:70%"></i></div></td></tr><tr><td>Identifier le mode et le temps de verbes</td><td>6 / 10</td><td>60 %</td><td>1.5</td><td style="width:22%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Mots de la même famille</td><td>6 / 10</td><td>60 %</td><td>1.0</td><td style="width:22%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Valeur d’un temps verbal</td><td>5 / 10</td><td>50 %</td><td>1.2</td><td style="width:22%"><div class="bar"><i style="width:50%"></i></div></td></tr><tr><td>Nature (classe grammaticale)</td><td>5 / 10</td><td>50 %</td><td>0.9</td><td style="width:22%"><div class="bar"><i style="width:50%"></i></div></td></tr><tr><td>Réécriture courte d’une phrase (relation logique, expansion…)</td><td>4 / 10</td><td>40 %</td><td>1.2</td><td style="width:22%"><div class="bar"><i style="width:40%"></i></div></td></tr><tr><td>Sens d’un mot ou d’une expression</td><td>4 / 10</td><td>40 %</td><td>1.1</td><td style="width:22%"><div class="bar"><i style="width:40%"></i></div></td></tr><tr><td>Synonyme, antonyme, polysémie</td><td>2 / 10</td><td>20 %</td><td>1.5</td><td style="width:22%"><div class="bar"><i style="width:20%"></i></div></td></tr><tr><td>Délimiter / nommer une proposition subordonnée</td><td>2 / 10</td><td>20 %</td><td>1.5</td><td style="width:22%"><div class="bar"><i style="width:20%"></i></div></td></tr><tr><td>Relation logique entre deux propositions</td><td>2 / 10</td><td>20 %</td><td>1.0</td><td style="width:22%"><div class="bar"><i style="width:20%"></i></div></td></tr><tr><td>Expansion du nom</td><td>2 / 10</td><td>20 %</td><td>1.0</td><td style="width:22%"><div class="bar"><i style="width:20%"></i></div></td></tr><tr><td>Orthographe d’un participe passé</td><td>1 / 10</td><td>10 %</td><td>2.0</td><td style="width:22%"><div class="bar"><i style="width:10%"></i></div></td></tr><tr><td>Valeur d’un mode (impératif…)</td><td>1 / 10</td><td>10 %</td><td>1.0</td><td style="width:22%"><div class="bar"><i style="width:10%"></i></div></td></tr></tbody></table>
 <h3>La réécriture (10 points sur 18 en grammaire)</h3>
-<p>Elle est présente dans <b>tous</b> les sujets relevés. Elle pèse 10 points : cela fait plus de la moitié de la partie grammaire, 20 % de la première partie et 10 % de la note totale.</p>
+<p>Elle est présente dans <b>tous</b> les sujets relevés. Elle pèse 10 points : cela fait plus de la moitié de la partie grammaire, 20 % de la première partie et 10 % de la note totale. Ce qu’on t’a demandé de transformer :</p>
+<table><thead><tr><th>Transformation demandée</th><th>Apparitions</th><th>Taux</th><th></th></tr></thead><tbody><tr><td>Changement de personne (je→nous, tu→vous, elle→elles…)</td><td>5 / 10</td><td>50 %</td><td style="width:22%"><div class="bar"><i style="width:50%"></i></div></td></tr><tr><td>Changement de nombre ou de déterminant (singulier ↔ pluriel)</td><td>3 / 10</td><td>30 %</td><td style="width:22%"><div class="bar"><i style="width:30%"></i></div></td></tr><tr><td>Changement de temps (futur de l’indicatif)</td><td>2 / 10</td><td>20 %</td><td style="width:22%"><div class="bar"><i style="width:20%"></i></div></td></tr></tbody></table>
 <h3>Compréhension et interprétation</h3>
-<table><thead><tr><th>Type de question</th><th>Apparitions</th><th>Taux</th><th>Comment réussir</th><th></th></tr></thead><tbody><tr><td>Question texte / image</td><td>10 / 10</td><td>100 %</td><td>Décrire l’image, trouver 2 ou 3 liens précis avec le texte</td><td style="width:18%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Justifier par des citations ou des éléments du texte</td><td>10 / 10</td><td>100 %</td><td>Citation courte entre guillemets, puis explication</td><td style="width:18%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Procédé d’écriture ou figure de style</td><td>9 / 10</td><td>90 %</td><td>Procédé + exemple cité + effet produit</td><td style="width:18%"><div class="bar"><i style="width:90%"></i></div></td></tr><tr><td>Titre, résumé ou intitulé des parties</td><td>6 / 10</td><td>60 %</td><td>Choisir ou inventer un titre et le justifier</td><td style="width:18%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Sens d’un mot, d’une expression ou d’un vers</td><td>6 / 10</td><td>60 %</td><td>Reformuler avec ses mots, appuyé sur le contexte</td><td style="width:18%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Genre littéraire</td><td>4 / 10</td><td>40 %</td><td>Trois indices : forme, énonciation, thème</td><td style="width:18%"><div class="bar"><i style="width:40%"></i></div></td></tr><tr><td>Sentiment, émotion ou attitude d’un personnage</td><td>4 / 10</td><td>40 %</td><td>Nommer le sentiment + deux citations</td><td style="width:18%"><div class="bar"><i style="width:40%"></i></div></td></tr></tbody></table>
+<table><thead><tr><th>Type de question</th><th>Apparitions</th><th>Taux</th><th>Comment réussir</th><th></th></tr></thead><tbody><tr><td>Question texte / image (6 à 8 points)</td><td>10 / 10</td><td>100 %</td><td>Décrire l’image, trouver 2 ou 3 liens précis avec le texte</td><td style="width:18%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Justifier par des citations ou des éléments du texte</td><td>10 / 10</td><td>100 %</td><td>Citation courte entre guillemets, puis explication</td><td style="width:18%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Procédé d’écriture ou figure de style (le nommer, l’expliquer, dire l’effet)</td><td>9 / 10</td><td>90 %</td><td>Procédé + exemple cité + effet produit</td><td style="width:18%"><div class="bar"><i style="width:90%"></i></div></td></tr><tr><td>Titre, résumé ou intitulé des parties du texte</td><td>6 / 10</td><td>60 %</td><td>Choisir ou inventer un titre et le justifier</td><td style="width:18%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Sens d’un mot, d’une expression ou d’un vers</td><td>6 / 10</td><td>60 %</td><td>Reformuler avec ses mots, appuyé sur le contexte</td><td style="width:18%"><div class="bar"><i style="width:60%"></i></div></td></tr><tr><td>Genre littéraire (poème, récit, théâtre…)</td><td>4 / 10</td><td>40 %</td><td>Trois indices : forme, énonciation, thème</td><td style="width:18%"><div class="bar"><i style="width:40%"></i></div></td></tr><tr><td>Sentiment, émotion ou attitude d’un personnage</td><td>4 / 10</td><td>40 %</td><td>Nommer le sentiment + deux citations</td><td style="width:18%"><div class="bar"><i style="width:40%"></i></div></td></tr></tbody></table>
 <h3>À retenir</h3>
-<ul><li><b>Réécriture, fonction + manipulations, formation d’un mot</b> : trois rendez-vous fréquents.</li><li>Les <b>valeurs des temps</b> et le repérage du <b>mode et du temps</b> reviennent dans un sujet sur deux.</li><li>Une question <b>texte / image</b> est présente chaque année : prépare-la comme une vraie question.</li></ul>
-<details class="f"><summary>Limites de ce relevé (à lire)</summary><p class="small">Le relevé est un ordre de grandeur, pas une prédiction. Les sujets des centres étrangers, de la série professionnelle ou les sujets incomplets ne sont pas comptés ici. Les taux peuvent varier selon les sessions.</p></details>
+<ul><li><b>Réécriture, fonction + manipulations, formation d’un mot</b> : ce sont les trois rendez-vous presque certains.</li><li>Les <b>valeurs des temps</b> et le repérage du <b>mode et du temps</b> reviennent dans un sujet sur deux.</li><li>Une question <b>texte / image</b> est présente chaque année : prépare-la comme une vraie question.</li></ul>
+<h3>Les sujets officiels, année par année</h3>
+<p>Éduscol met en ligne les annales du brevet (toutes les disciplines, séries générale et professionnelle) depuis la session 2018 : <a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener"><b>Éduscol – Préparer le DNB avec les sujets des annales</b></a>. Sur cette page, utilise les filtres au-dessus du tableau : la <b>session</b> (l’année), la discipline <b>Français</b> et la <b>série générale</b>. Repère ensuite les sujets de <b>France métropolitaine</b> et des <b>outre-mer</b> (Antilles-Guyane, Polynésie française, Nouvelle-Calédonie…).</p>
+<table><thead><tr><th>Session</th><th>Page des annales Éduscol</th><th>Sujets que j’ai lus (PDF officiels)</th></tr></thead><tbody>
+<tr><td>2026</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2026</a></td><td><a href="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-francais-grammaire-et-competences-linguistiques-comprehension-et_3.pdf" target="_blank" rel="noopener">Cendrars (Métropole)</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-francais-grammaire-et-competences-linguistiques-comprehension-et_0.pdf" target="_blank" rel="noopener">Navarro</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-francais-grammaire-et-competences-linguistiques-comprehension-et.pdf" target="_blank" rel="noopener">Fournel</a></td></tr>
+<tr><td>2025</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2025</a></td><td><a href="https://eduscol.education.fr/document/68315/download" target="_blank" rel="noopener">Mabanckou</a> · <a href="https://eduscol.education.fr/document/68131/download" target="_blank" rel="noopener">Kojoc</a> · <a href="https://eduscol.education.fr/document/69999/download" target="_blank" rel="noopener">Molière</a> · <a href="https://eduscol.education.fr/document/69934/download" target="_blank" rel="noopener">Flaubert</a></td></tr>
+<tr><td>2024</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2024</a></td><td><a href="https://education.gouv.fr/media/195801/download" target="_blank" rel="noopener">Aragon</a> · <a href="https://education.gouv.fr/media/195328/download" target="_blank" rel="noopener">Daudet</a></td></tr>
+<tr><td>2023</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2023</a></td><td><a href="https://education.gouv.fr/media/155777/download" target="_blank" rel="noopener">Pastoureau</a></td></tr>
+<tr><td>2022</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2022</a></td><td>Éduscol y propose aussi des sujets adaptés (Arial 16 et 20)</td></tr>
+<tr><td>2021</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2021</a></td><td>À chercher avec les filtres</td></tr>
+<tr><td>2020</td><td><a href="https://eduscol.education.gouv.fr/5202/preparer-le-diplome-national-du-brevet-dnb-avec-les-sujets-des-annales" target="_blank" rel="noopener">Éduscol → filtre 2020</a></td><td>Session particulière : cherche aussi les sessions de remplacement</td></tr></tbody></table>
+<p class="mini">Le tableau d’Éduscol se règle avec ses propres filtres : les liens de la colonne du milieu ouvrent la page de départ. Les autres liens ouvrent directement le PDF du sujet.</p>
+<p>À côté des annales, Éduscol publie deux <b>sujets de référence</b> de français (série générale) pour s’entraîner au niveau d’exigence attendu : <a href="https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-francais-serie-generale-n01-129664.pdf" target="_blank" rel="noopener">n° 01</a> · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-francais-serie-generale-n02-129667.pdf" target="_blank" rel="noopener">n° 02</a>.</p>
+<details class="f"><summary>Limites de ce relevé (à lire)</summary><p class="small">Le relevé porte sur 10 sujets (2026 : 3, 2025 : 4, 2024 : 2, 2023 : 1). Les sujets des centres étrangers, de la série professionnelle et ceux dont je n’ai lu que des extraits ne sont pas comptés. Les taux sont donc des ordres de grandeur, pas des probabilités. Quelques extraits d’autres sujets 2023-2024 que j’ai pu voir confirment la même structure (réécriture à 10 points, fonction, formation d’un mot). Les types de transformation de la réécriture sont comptés sur les mêmes sujets.</p>
+<p class="small">Sujets lus en entier :</p><ul class="small"><li>2026-ME1 (Cendrars)</li><li>2026-AA1 (Navarro)</li><li>2026-AN1 (Fournel)</li><li>2025-AG3 (Mabanckou)</li><li>2025-AA1 (Kojoc)</li><li>2025-G11 (Molière)</li><li>2025-AG1 (Flaubert)</li><li>2024-AA1 (Aragon)</li><li>2024-AN1 (Daudet)</li><li>2023-AN1 (Pastoureau)</li></ul></details>
 </section>
 
 <section id="grammaire" class="panel" hidden>
 <h2>Grammaire et compétences linguistiques : les méthodes</h2>
-<p>Chaque fiche dit ce qu’on te demande, comment répondre, et le piège à éviter. Les exercices du site t’entraînent : <a href="grammaire.html">natures</a>, <a href="conjugaison.html">conjugaison</a> et <a href="figures.html">figures de style</a>.</p>
+<p>Chaque fiche dit ce qu’on te demande, comment répondre, et le piège à éviter. Les exercices du site t’entraînent : <a href="fonctions.html">fonctions</a>, <a href="grammaire.html">natures</a>, <a href="phrase-complexe.html">phrase complexe</a>, <a href="conjugaison.html">conjugaison</a>.</p>
 <details class="f" open><summary>1. La réécriture (10 points)</summary>
 <p>On te donne un court passage et un changement à faire (« je » → « nous », « elle » → « elles », le futur, le pluriel…). Il faut modifier <b>toutes</b> les formes concernées.</p>
-<ol><li>Je recopie le passage en sautant des lignes.</li><li>Je souligne tout ce qui peut changer : verbes, pronoms, déterminants possessifs, adjectifs et participes.</li><li>Je réécris phrase par phrase, puis je relis chaque mot souligné.</li><li>Je recopie fidèlement ce qui ne change pas.</li></ol>
+<ol><li>Je recopie le passage en sautant des lignes.</li><li>Je souligne tout ce qui peut changer : verbes, pronoms, déterminants possessifs (ma → notre), adjectifs et participes (accords).</li><li>Je réécris phrase par phrase, puis je relis en vérifiant chaque mot souligné.</li><li>Je recopie fidèlement ce qui ne change pas (les erreurs de copie sont comptées).</li></ol>
+<p><b>Pièges :</b> les participes passés avec « être », les pronoms (l’ → les), « mon / ma / mes » → « notre / nos », le verbe dont le sujet ne change pas.</p>
 <div id="rw"></div></details>
 <details class="f"><summary>2. La fonction d’un groupe de mots + deux manipulations</summary>
-<p>Tu donnes la fonction, puis tu <b>nommes et réalises</b> deux manipulations : remplacement par un pronom, suppression, déplacement, encadrement, remplacement du verbe par « être ».</p>
-<table><thead><tr><th>Manipulation</th><th>Elle prouve…</th></tr></thead><tbody><tr><td>Remplacement par un pronom</td><td>COD, COI ou sujet</td></tr><tr><td>Suppression</td><td>Complément circonstanciel ou groupe essentiel</td></tr><tr><td>Déplacement</td><td>Complément circonstanciel</td></tr><tr><td>Encadrement « c’est���que » / « c’est…qui »</td><td>Sujet ou complément</td></tr><tr><td>Remplacement du verbe par « être »</td><td>Attribut du sujet</td></tr></tbody></table></details>
+<p>Tu donnes la fonction, puis tu <b>nommes et réalises</b> deux manipulations : tu les fais vraiment, avec la phrase.</p>
+<table><thead><tr><th>Manipulation</th><th>Comment la faire</th><th>Elle prouve…</th></tr></thead><tbody>
+<tr><td>Remplacer par un pronom</td><td>« Il mange une pomme » → « Il <b>la</b> mange »</td><td>COD (le, la, les), COI (lui, leur, y, en), sujet (il, elle…)</td></tr>
+<tr><td>Supprimer</td><td>Je l’enlève : la phrase reste correcte ?</td><td>Oui : complément circonstanciel. Non : complément essentiel ou attribut</td></tr>
+<tr><td>Déplacer</td><td>Je le mets au début de la phrase</td><td>Complément circonstanciel</td></tr>
+<tr><td>Encadrer</td><td>« C’est … qui » / « c’est … que »</td><td>Sujet / COD, compléments</td></tr>
+<tr><td>Poser la question</td><td>Qui ? Quoi ? À qui ? Où ? Quand ?</td><td>Sujet, COD, COI, lieu, temps</td></tr>
+<tr><td>Remplacer le verbe par « être »</td><td>« Elle semble fatiguée » → « Elle est fatiguée »</td><td>Attribut du sujet</td></tr></tbody></table>
+<p><a href="fonctions.html">→ T’entraîner sur les fonctions</a></p></details>
 <details class="f"><summary>3. Le mode, le temps et la valeur d’un verbe</summary>
-<p>Pour chaque verbe conjugué : donne l’infinitif, le <b>mode</b>, puis le <b>temps</b>. Pense aussi à sa valeur.</p>
-<table><thead><tr><th>Temps</th><th>Valeurs à connaître</th></tr></thead><tbody><tr><td>Présent</td><td>Actuel, habitude, vérité générale, narration</td></tr><tr><td>Imparfait</td><td>Décor, habitude, action qui dure</td></tr><tr><td>Passé simple</td><td>Action de premier plan dans un récit écrit</td></tr><tr><td>Futur</td><td>Avenir, promesse, ordre</td></tr><tr><td>Impératif</td><td>Ordre, conseil, demande</td></tr><tr><td>Subjonctif</td><td>Souhait, doute, obligation</td></tr></tbody></table>
+<p>Pour chaque verbe conjugué : je donne l’infinitif, le <b>mode</b> (indicatif, subjonctif, impératif, conditionnel), puis le <b>temps</b>. On demande souvent aussi la <b>valeur</b> du temps.</p>
+<table><thead><tr><th>Temps</th><th>Valeurs à connaître</th></tr></thead><tbody>
+<tr><td>Présent</td><td>Ce qui se passe maintenant ; vérité générale ; habitude ; présent de narration (raconter comme si on y était)</td></tr>
+<tr><td>Imparfait</td><td>Décrire ; action qui dure ou se répète ; arrière-plan du récit</td></tr>
+<tr><td>Passé simple</td><td>Action de premier plan, rapide, dans un récit écrit</td></tr>
+<tr><td>Passé composé</td><td>Action terminée avec un lien avec le présent ; premier plan à l’oral</td></tr>
+<tr><td>Futur</td><td>Ce qui va arriver ; une promesse ; un ordre adouci</td></tr>
+<tr><td>Impératif</td><td>Un ordre, un conseil, une demande</td></tr>
+<tr><td>Subjonctif présent</td><td>Un souhait, un doute, une obligation (il faut que…)</td></tr></tbody></table>
 <p><a href="conjugaison.html">→ T’entraîner à conjuguer</a></p></details>
-<details class="f"><summary>4. Formation d’un mot</summary>
-<p>Je découpe : <b>préfixe</b> + <b>radical</b> + <b>suffixe</b>, puis j’explique le sens. Pour une famille de mots, je garde le même radical.</p></details>
+<details class="f"><summary>4. Formation d’un mot et mots de la même famille</summary>
+<p>Je découpe : <b>préfixe</b> (devant) + <b>radical</b> (le cœur du mot) + <b>suffixe</b> (derrière). Puis j’explique le sens avec les morceaux.</p>
+<ul><li><i>sur-nom</i> : préfixe « sur- » (au-dessus, en plus) + radical « nom » : un nom ajouté.</li><li><i>im-port-able</i> : préfixe « im- » (contraire) + radical « port- » + suffixe « -able » (qu’on peut) : qu’on ne peut pas porter.</li><li><i>jaun-âtre</i> : radical « jaun- » + suffixe « -âtre » (qui ressemble à, un peu) : un peu jaune.</li></ul>
+<p>Pour la <b>famille de mots</b>, je garde le même radical : <i>effroi</i> → <i>effrayer, effrayant</i>. Pour la <b>nature</b>, je me demande si c’est un nom, un adjectif, un verbe…</p></details>
 <details class="f"><summary>5. Nature, expansions du nom, propositions et liens logiques</summary>
-<ul><li><b>Nature</b> : nom, déterminant, adjectif, pronom, verbe, adverbe…</li><li><b>Expansion du nom</b> : adjectif, complément du nom, proposition relative.</li><li><b>Relation logique</b> : cause, conséquence, opposition, but, addition, comparaison.</li></ul>
-<p><a href="grammaire.html">→ Réviser les natures grammaticales</a></p></details>
-<details class="f"><summary>6. Orthographe d’un participe passé</summary>
-<p>Avec <b>être</b>, il s’accorde avec le sujet. Avec <b>avoir</b>, il s’accorde avec le COD si celui-ci est placé avant le verbe.</p></details>
+<ul><li><b>Nature</b> : je teste avec un déterminant (nom), un pronom (verbe) ou « très » (adjectif, adverbe). → <a href="grammaire.html">Natures grammaticales</a></li><li><b>Expansion du nom</b> : adjectif, groupe nominal avec préposition (complément du nom), proposition relative. Je donne la <b>nature</b> de chacune.</li><li><b>Proposition subordonnée</b> : je la mets entre crochets, puis je donne sa nature exacte (relative, complétive, circonstancielle…). → <a href="phrase-complexe.html">Phrase complexe</a></li><li><b>Relation logique</b> : cause (car, parce que), conséquence (donc, si bien que), opposition (mais, pourtant), but (pour que), addition, comparaison.</li></ul></details>
+<details class="f"><summary>6. Le lexique : sens, synonyme, antonyme</summary>
+<p>Je lis le mot <b>dans sa phrase</b> : un même mot peut avoir plusieurs sens (<i>frémir</i> : trembler de peur, ou bouillir doucement). Je donne un synonyme de même nature (un nom pour un nom). Pour l’antonyme, je cherche le contraire (<i>effroi</i> → <i>calme</i>).</p></details>
+<details class="f"><summary>7. L’orthographe d’un participe passé</summary>
+<p>Avec <b>être</b> : il s’accorde avec le sujet (<i>elles sont parties</i>). Avec <b>avoir</b> : il s’accorde avec le COD s’il est placé <b>avant</b> le verbe (<i>je t’ai cherchée</i> : « t’ » est féminin, placé avant). Je justifie toujours : auxiliaire, COD, place du COD.</p></details>
 </section>
 
 <section id="comprehension" class="panel" hidden>
 <h2>Compréhension et compétences d’interprétation</h2>
+<p>Dans les 10 sujets relevés, une question <b>texte / image</b> est toujours présente, et presque toutes les questions demandent de <b>justifier avec le texte</b>.</p>
 <h3>Le modèle de réponse « Je dis, je prouve, j’explique »</h3>
-<ol><li><b>Je dis</b> : une réponse claire.</li><li><b>Je prouve</b> : une courte citation entre guillemets.</li><li><b>J’explique</b> : ce que montre la citation.</li></ol>
-<div class="fb okb"><b>Exemple :</b> « Le narrateur a peur. Il écrit : “Le sang me montait à la tête” (l. 7). Cette image montre que la peur est si forte qu’elle se ressent physiquement. »</div>
+<ol><li><b>Je dis</b> : une phrase qui répond à la question avec les mots de la question.</li><li><b>Je prouve</b> : une citation courte, entre guillemets, avec la ligne.</li><li><b>J’explique</b> : ce que la citation montre (le procédé, le sentiment, l’effet sur le lecteur).</li></ol>
+<div class="fb okb"><b>Exemple :</b> « Le narrateur a peur. Il écrit : “Le sang me montait à la tête” (l. 7). Cette image du corps montre que la peur est si forte qu’elle se ressent physiquement. »</div>
 <h3>Les questions fréquentes</h3>
-<ul><li><b>Procédé d’écriture :</b> nomme-le, cite-le, dis l’effet. → <a href="figures.html">Figures de style</a></li><li><b>Texte et image :</b> décris l’image, puis explique ses liens avec le texte.</li><li><b>Genre littéraire :</b> cherche des indices de forme, d’énonciation et de thème.</li><li><b>Titre ou résumé :</b> choisis puis justifie avec deux éléments du texte.</li></ul>
+<ul><li><b>Procédé d’écriture :</b> nomme-le (comparaison, métaphore, répétition, énumération…), cite-le, dis l’effet. → <a href="figures.html">Figures de style</a></li><li><b>Texte et image :</b> décris l’image avec précision, puis donne chaque lien dans un petit paragraphe : ce que montre le texte, ce que montre l’image, ce qui les rapproche (ou les oppose).</li><li><b>Genre littéraire :</b> poème (vers, strophes, rimes), théâtre (didascalies, répliques), récit (narrateur, passé simple/imparfait)…</li><li><b>Titre ou résumé :</b> choisis puis justifie avec deux éléments différents du texte.</li><li><b>Réponse développée :</b> compte les éléments demandés (« deux arguments ») et fais un paragraphe par argument.</li></ul>
 </section>
 
 <section id="dictee" class="panel" hidden>
 <h2>La dictée (10 points)</h2>
-<p>Le texte fait environ 600 signes. Il est lu plusieurs fois : compréhension, écriture par groupes de mots, relecture.</p>
+<p>Le texte fait environ 600 signes. Il est lu plusieurs fois : une lecture pour comprendre, une lecture par groupes de mots pour écrire, une relecture pour vérifier. Garde du temps pour te relire.</p>
 <h3>Ma relecture en 5 contrôles</h3>
-<ol><li>Les <b>sujets</b> et leurs <b>verbes</b>.</li><li>Les <b>participes passés</b>.</li><li>Les <b>accords dans le groupe nominal</b>.</li><li>Les <b>homophones</b>.</li><li>Les <b>terminaisons</b> des verbes.</li></ol>
-<p><select id="dsel"></select> <button class="go" id="dplay">🔊 Écouter</button> <button class="opt" id="dshow">Afficher le texte pour le lire seul</button></p>
-<div id="dtxt" class="mini"></div>
+<ol><li>Les <b>sujets</b> et leurs <b>verbes</b> (le sujet est parfois loin du verbe).</li><li>Les <b>participes passés</b> (être / avoir / COD placé avant).</li><li>Les <b>accords dans le groupe nominal</b> (déterminant, nom, adjectif).</li><li>Les <b>homophones</b> : a / à, et / est, on / ont, son / sont, ces / ses, ce / se.</li><li>Les <b>terminaisons</b> des verbes (-é / -er / -ez, passé simple…).</li></ol>
+<h3>S’entraîner et s’autocorriger</h3>
+<p>Choisis un texte, écoute-le (3 lectures si ton appareil sait lire à voix haute), écris-le, puis compare avec le modèle.</p>
+<p><label>Texte : <select id="dsel"></select></label></p>
+<p><button class="go" id="dplay">🔊 Écouter</button> <button class="opt" id="dpause" disabled>⏸ Pause</button> <button class="opt" id="dstop" disabled>⏹ Arrêter</button></p>
+<p id="dstat" class="mini" aria-live="polite">Appuie sur « Écouter » : trois lectures, avec un temps pour écrire à la deuxième. Utilise « Pause » quand tu as besoin de plus de temps : « Reprendre » répète le groupe de mots en cours.</p>
+<p class="mini">Dictées officielles (PDF, texte à faire lire par quelqu’un) : <a href="https://www.education.gouv.fr/sites/default/files/document/diplome-national-du-brevet-2026-francais-dictee-serie-generale-518117.pdf" target="_blank" rel="noopener">2026</a> · <a href="https://www.education.gouv.fr/sites/default/files/2025-06/dipl-me-national-du-brevet-2025-fran-ais---dict-e---s-rie-g-n-rale-441312.pdf" target="_blank" rel="noopener">2025</a> · <a href="https://education.gouv.fr/media/195325/download" target="_blank" rel="noopener">2024</a></p>
 <textarea id="dans" placeholder="Écris ici la dictée…" aria-label="Ta dictée"></textarea>
 <p><button class="go" id="dcheck">Corriger</button></p><div id="dres"></div>
 </section>
 
+<section id="ortho" class="panel" hidden>
+<h2>Entraînement à l’orthographe</h2>
+<p>Choisis la bonne forme. Après chaque réponse, tu vois l’<b>astuce</b> pour ne plus te tromper. Ces pièges reviennent dans la dictée, la rédaction et les réponses rédigées.</p>
+<p><label>Je travaille sur : <select id="osel"></select></label> <span id="oscore" class="src"></span></p>
+<div id="ohost"></div>
+<details class="f"><summary>Toutes les astuces des homophones</summary><ul id="otricks" class="small"></ul></details>
+</section>
+
 <section id="redaction" class="panel" hidden>
 <h2>La rédaction (40 points)</h2>
-<p>Tu choisis <b>un sujet sur deux</b> : imagination ou réflexion.</p>
+<p>Tu choisis <b>un sujet sur deux</b> : un <b>sujet d’imagination</b> (écrire une suite, un récit, une description, un dialogue…) ou un <b>sujet de réflexion</b> (répondre à une question en argumentant, avec des exemples). Éduscol publie les échelles descriptives de correction : <a href="https://eduscol.education.gouv.fr/sites/default/files/document/echelle-descriptive-du-sujet-de-reflexion-129886.pdf" target="_blank" rel="noopener">sujet de réflexion</a> · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/echelle-descriptive-du-sujet-d-imagination-129889.pdf" target="_blank" rel="noopener">sujet d’imagination</a> (PDF).</p>
 <h3>Sujet d’imagination</h3>
-<ol><li>Relis la consigne : qui raconte, quand, où, quel genre de texte.</li><li>Fais un plan en 3 temps.</li><li>Garde le même temps.</li><li>Ajoute des détails des cinq sens, des sentiments et quelques figures de style.</li></ol>
+<ol><li>Relis la consigne : <b>qui</b> raconte, <b>quand</b>, <b>où</b>, quel <b>genre</b> de texte, quelles contraintes ?</li><li>Fais un plan en 3 temps (situation, événement, fin) avant d’écrire.</li><li>Garde le même temps (imparfait pour décrire, passé simple ou passé composé pour les actions).</li><li>Ajoute des détails des cinq sens, des sentiments, quelques figures de style.</li></ol>
 <h3>Sujet de réflexion</h3>
-<ol><li>Reformule la question.</li><li>Écris une introduction puis 2 ou 3 paragraphes : une idée + un exemple.</li><li>Termine par une conclusion.</li><li>Utilise des connecteurs.</li></ol>
+<ol><li>Reformule la question avec tes mots.</li><li>Écris une courte introduction, puis 2 ou 3 paragraphes : <b>une idée + un exemple</b> (une œuvre lue, un texte étudié, une situation vécue).</li><li>Termine par une conclusion qui répond clairement à la question.</li><li>Utilise des connecteurs : d’abord, de plus, en effet, cependant, enfin.</li></ol>
 <h3>Ma liste de contrôle finale</h3>
-<label class="ck"><input type="checkbox"> J’ai respecté la consigne.</label>
+<label class="ck"><input type="checkbox"> J’ai respecté la consigne (sujet, longueur, genre).</label>
 <label class="ck"><input type="checkbox"> Mon texte a des paragraphes et un fil conducteur.</label>
-<label class="ck"><input type="checkbox"> J’ai relu les accords.</label>
+<label class="ck"><input type="checkbox"> J’ai relu les accords : sujets-verbes, participes, adjectifs.</label>
 <label class="ck"><input type="checkbox"> J’ai vérifié la ponctuation et les majuscules.</label>
-<label class="ck"><input type="checkbox"> J’ai varié mon vocabulaire.</label>
+<label class="ck"><input type="checkbox"> J’ai varié mon vocabulaire (pas de « chose », « faire » répétés).</label>
 </section>
 
 <section id="plan" class="panel" hidden>
 <h2>Mon plan de révision sur 4 semaines</h2>
-<p>Coche au fur et à mesure.</p>
+<p>Coche au fur et à mesure (rien n’est enregistré : si tu quittes la page, la liste est remise à zéro). Le plan suit l’ordre des taux d’apparition des annales.</p>
 <p><b id="pcount">0 / 0</b> étapes faites <span class="bar" style="display:inline-block;width:160px;vertical-align:middle"><i id="pbar" style="width:0%"></i></span></p>
-<h3>Semaine 1 : réécriture et conjugaison</h3>
-<label class="ck"><input type="checkbox" class="pk"> Je m’entraîne à la réécriture.</label>
-<label class="ck"><input type="checkbox" class="pk"> Je révise les temps : <a href="conjugaison.html">conjugaison</a>.</label>
-<label class="ck"><input type="checkbox" class="pk"> Je connais les valeurs des temps.</label>
-<h3>Semaine 2 : fonctions</h3>
-<label class="ck"><input type="checkbox" class="pk"> Je révise les fonctions et les manipulations.</label>
-<label class="ck"><input type="checkbox" class="pk"> Je sais nommer deux manipulations pour chaque fonction.</label>
+<h3>Semaine 1 : la réécriture et les conjugaisons</h3>
+<label class="ck"><input type="checkbox" class="pk"> Je m’entraîne à la réécriture (onglet Grammaire, fiche 1) : 3 exercices.</label>
+<label class="ck"><input type="checkbox" class="pk"> Je révise les temps de l’indicatif : <a href="conjugaison.html">conjugaison</a>.</label>
+<label class="ck"><input type="checkbox" class="pk"> Je révise le mode, le temps et la valeur des verbes.</label>
+<h3>Semaine 2 : fonctions et manipulations</h3>
+<label class="ck"><input type="checkbox" class="pk"> Leçon des <a href="fonctions.html">fonctions</a> puis entraînement.</label>
+<label class="ck"><input type="checkbox" class="pk"> Évaluation des fonctions : score d’au moins 70 %.</label>
+<label class="ck"><input type="checkbox" class="pk"> Je sais nommer et faire deux manipulations pour chaque fonction.</label>
 <h3>Semaine 3 : mots, natures et phrases</h3>
-<label class="ck"><input type="checkbox" class="pk"> <a href="grammaire.html">Natures grammaticales</a>.</label>
-<label class="ck"><input type="checkbox" class="pk"> Formation des mots et familles.</label>
+<label class="ck"><input type="checkbox" class="pk"> <a href="grammaire.html">Natures grammaticales</a> : évaluation.</label>
+<label class="ck"><input type="checkbox" class="pk"> Formation des mots et familles (fiche 4).</label>
+<label class="ck"><input type="checkbox" class="pk"> <a href="phrase-complexe.html">Phrase complexe</a> : leçon et évaluation.</label>
 <h3>Semaine 4 : épreuve complète</h3>
-<label class="ck"><input type="checkbox" class="pk"> Une dictée d’entraînement.</label>
-<label class="ck"><input type="checkbox" class="pk"> Un sujet d’annale complet en temps limité.</label>
-<label class="ck"><input type="checkbox" class="pk"> Une rédaction en 1 h 30.</label>
-<label class="ck"><input type="checkbox" class="pk"> <a href="figures.html">Figures de style</a>.</label>
+<label class="ck"><input type="checkbox" class="pk"> Un entraînement d’orthographe (onglet Orthographe) : homophones, -er / -é, participes.</label>
+<label class="ck"><input type="checkbox" class="pk"> Une dictée d’entraînement (onglet Dictée), avec pause pour écrire.</label>
+<label class="ck"><input type="checkbox" class="pk"> Un sujet d’annale complet en 1 h 10, puis correction.</label>
+<label class="ck"><input type="checkbox" class="pk"> Une rédaction de 1 h 30 avec la liste de contrôle.</label>
+<label class="ck"><input type="checkbox" class="pk"> <a href="figures.html">Figures de style</a> : je repasse les points faibles.</label>
 </section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const TABS=["epreuve","annales","grammaire","comprehension","dictee","redaction","plan"];
-function show(id){TABS.forEach(t=>{$(t).hidden=t!==id;$("tab-"+t).classList.toggle("on",t===id)});try{history.replaceState(null,"","#"+id)}catch(e){}}
+const TABS=["epreuve","annales","grammaire","comprehension","dictee","ortho","redaction","plan"];
+function show(id){TABS.forEach(t=>{$(t).hidden=t!==id;$("tab-"+t).classList.toggle("on",t===id)});try{history.replaceState(null,"","#"+id)}catch(e){}scrollTo(0,0)}
 TABS.forEach(t=>$("tab-"+t).onclick=()=>show(t));
 const norm=s=>s.normalize("NFC").replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/ ([;:?!])/g,"$1").trim().toLowerCase();
+/* Réécriture */
 const RW=[
 {c:"Remplace « je » par « nous ».",s:"Je les attends, prêt à tirer.",a:"Nous les attendons, prêts à tirer.",v:["le verbe : attends → attendons","l’adjectif « prêt » s’accorde au pluriel : prêts"]},
-{c:"Remplace « Elle » par « Elles ».",s:"Elle a découvert que le travail l’apaise.",a:"Elles ont découvert que le travail les apaise.",v:["l’auxiliaire : a → ont","le pronom « l’ » devient « les »"]},
-{c:"Remplace « tu » par « vous ».",s:"Tu frémis dans la graisse d’oie.",a:"Vous frémissez dans la graisse d’oie.",v:["frémis → frémissez"]},
-{c:"Mets le passage à l’imparfait.",s:"Il regarde la ville et il pense à sa mère.",a:"Il regardait la ville et il pensait à sa mère.",v:["regarde → regardait","pense → pensait"]},
-{c:"Mets le passage au féminin.",s:"Il est parti, fatigué et content.",a:"Elle est partie, fatiguée et contente.",v:["participe passé avec être : partie","adjectifs : fatiguée, contente"]}];
+{c:"Remplace « Elle » par « Elles ».",s:"Elle a découvert que le travail l’apaise.",a:"Elles ont découvert que le travail les apaise.",v:["l’auxiliaire : a → ont","le pronom « l’ » devient « les »","« apaise » reste au singulier : son sujet est « le travail »"]},
+{c:"Mets le passage au pluriel (le lecteur, l’écrivain).",s:"Le lecteur croira ce que l’écrivain croit.",a:"Les lecteurs croiront ce que les écrivains croient.",v:["deux déterminants et deux noms au pluriel","deux verbes : croira → croiront, croit → croient"]},
+{c:"Remplace « tu » par « vous ».",s:"Tu frémis dans la graisse d’oie.",a:"Vous frémissez dans la graisse d’oie.",v:["frémis → frémissez (verbe du 2e groupe)"]},
+{c:"Remplace « je » par « nous » (la narratrice et sa sœur).",s:"Je suis arrivée chez ma grand-mère et je me suis souvenue de ma mère.",a:"Nous sommes arrivées chez notre grand-mère et nous nous sommes souvenues de notre mère.",v:["auxiliaires : suis → sommes","participes passés au féminin pluriel : arrivées, souvenues","possessifs : ma → notre","« je me suis » → « nous nous sommes »"]},
+{c:"Mets le passage au futur de l’indicatif.",s:"Les murailles grandissaient moins vite que les arbres et croulaient sous l’effort des racines.",a:"Les murailles grandiront moins vite que les arbres et crouleront sous l’effort des racines.",v:["grandissaient → grandiront","croulaient → crouleront"]},
+{c:"Mets le passage à l’imparfait de l’indicatif.",s:"Il regarde la ville et il pense à sa mère.",a:"Il regardait la ville et il pensait à sa mère.",v:["regarde → regardait","pense → pensait"]},
+{c:"Mets le passage au singulier (« un adolescent »).",s:"Les adolescents ont des idées qui leur sont propres.",a:"Un adolescent a une idée qui lui est propre.",v:["ont → a","des idées → une idée","leur sont propres → lui est propre"]},
+{c:"Mets le passage au féminin (« Elle »).",s:"Il est parti, fatigué et content.",a:"Elle est partie, fatiguée et contente.",v:["participe passé avec être : partie","adjectifs : fatiguée, contente"]},
+{c:"Remplace « je » par « nous ».",s:"J’ai retrouvé mon sac et je l’ai ouvert.",a:"Nous avons retrouvé notre sac et nous l’avons ouvert.",v:["j’ai → nous avons","mon → notre","je l’ai ouvert → nous l’avons ouvert"]}];
 let rwq=[];
-function rwNext(){if(!rwq.length)rwq=[...RW].sort(()=>Math.random()-.5);const it=rwq.pop(),h=$("rw");
-h.innerHTML=`<p><b>${it.c}</b></p><p class="sent" style="font-size:1.15rem">${it.s}</p><textarea id="rwa" aria-label="Ta réécriture"></textarea><p><button class="go" id="rwv">Vérifier</button></p><div id="rwr"></div>`;
-$("rwv").onclick=()=>{const ok=norm($("rwa").value.replace(/[.]$/,""))===norm(it.a.replace(/[.]$/,""));
-$("rwr").innerHTML=`<div class="fb ${ok?"okb":"kob"}">${ok?"✅ Bravo, toutes les formes sont bonnes.":"❌ Pas tout à fait."}<br><b>Réponse attendue :</b> ${it.a}</div><p class="small"><b>À vérifier :</b></p><ul class="small">${it.v.map(x=>`<li>${x}</li>`).join("")}</ul><p><button class="go" id="rwn">Autre exercice →</button></p>`;
-$("rwn").onclick=rwNext}}
+function rwNext(){if(!rwq.length)rwq=[...RW].sort(()=>Math.random()-.5);const it=rwq.pop();const h=$("rw");
+ h.innerHTML=`<p><b>${it.c}</b></p><p class="sent" style="font-size:1.15rem">${it.s}</p><textarea id="rwa" aria-label="Ta réécriture"></textarea><p><button class="go" id="rwv">Vérifier</button></p><div id="rwr"></div>`;
+ $("rwv").onclick=()=>{const ok=norm($("rwa").value.replace(/[.]$/,""))===norm(it.a.replace(/[.]$/,""));
+  $("rwr").innerHTML=`<div class="fb ${ok?"okb":"kob"}">${ok?"✅ Bravo, toutes les formes sont bonnes.":"❌ Pas tout à fait."}<br><b>Réponse attendue :</b> ${it.a}</div><p class="small"><b>À vérifier :</b></p><ul class="small">${it.v.map(x=>`<li>${x}</li>`).join("")}</ul><p><button class="go" id="rwn">Autre exercice →</button></p>`;
+  $("rwn").onclick=rwNext}}
 rwNext();
+/* Dictée */
 const DICT=[
 {t:"Dictée 1 – accords et participes",x:"Les enfants que nous avions croisés la veille sont revenus au bord du lac. Ils ont ramassé des cailloux plats, qu’ils lançaient sur l’eau en riant. Une fois la nuit tombée, ils se sont assis près du feu que leurs parents avaient allumé, et ils ont écouté, émerveillés, les histoires des anciens."},
 {t:"Dictée 2 – homophones et accords",x:"Elle s’était arrêtée devant la vitrine, hésitant à entrer. Des robes colorées, brodées de fils d’argent, y étaient exposées. Quand la vendeuse, souriante, lui a proposé de les essayer, elle a répondu qu’elle reviendrait peut-être le lendemain, car ses économies étaient insuffisantes."},
 {t:"Dictée 3 – passé simple",x:"La tempête gronda toute la nuit. Les marins, épuisés, serrèrent les cordages et s’abritèrent derrière les caisses que le capitaine avait fait amarrer. À l’aube, le vent tomba, et tous virent apparaître, au loin, les falaises blanches qu’ils cherchaient depuis des semaines."}];
 $("dsel").innerHTML=DICT.map((d,i)=>`<option value="${i}">${d.t}</option>`).join("");
 const cur=()=>DICT[+$("dsel").value];
-$("dsel").onchange=()=>{$("dtxt").textContent="";$("dres").innerHTML="";$("dans").value=""};
-$("dshow").onclick=()=>{$("dtxt").textContent=cur().x};
-$("dplay").onclick=()=>{if(!("speechSynthesis" in window)){$("dtxt").textContent="Ton appareil ne sait pas lire à voix haute : fais-toi dicter le texte ci-dessous par quelqu’un. "+cur().x;return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cur().x);u.lang="fr-FR";u.rate=.85;speechSynthesis.speak(u)};
-function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const out=[];let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){out.push(["=",a[i]]);i++;j++}else if(d[i+1][j]>=d[i][j+1]){out.push(["-",a[i]]);i++}else{out.push(["+",b[j]]);j++}}while(i<m)out.push(["-",a[i++]]);while(j<n)out.push(["+",b[j++]]);return out}
+$("dsel").onchange=()=>{dStop("");$("dres").innerHTML="";$("dans").value=""};
+let dSegs=[],dI=0,dTok=0,dPaused=false,dDone=false,dTimer=null;
+function dBuild(){const s=cur().x.split(/(?<=[.;])\s+/),g=[];s.forEach(p=>p.split(/,\s*/).forEach(q=>g.push(q)));
+ const o=[{t:"Première lecture.",r:1,gap:700,lab:"Première lecture : écoute"}];
+ s.forEach(p=>o.push({t:p,r:.95,gap:300,lab:"Première lecture : écoute"}));
+ o.push({t:"Deuxième lecture, par groupes de mots. Écris.",r:1,gap:900,lab:"Deuxième lecture : écris"});
+ g.forEach((p,i)=>o.push({t:p,r:.7,gap:3500,lab:"Deuxième lecture : écris ("+(i+1)+"/"+g.length+")"}));
+ o.push({t:"Dernière lecture. Relis-toi.",r:1,gap:700,lab:"Dernière lecture : relis-toi"});
+ s.forEach(p=>o.push({t:p,r:.95,gap:300,lab:"Dernière lecture : relis-toi"}));return o}
+function dBtn(on){$("dpause").disabled=!on;$("dstop").disabled=!on;$("dpause").textContent="⏸ Pause"}
+function dStop(msg){dTok++;clearTimeout(dTimer);dPaused=false;if("speechSynthesis" in window)speechSynthesis.cancel();dBtn(false);$("dstat").textContent=msg}
+function dSay(){const tk=++dTok;if(dI>=dSegs.length){dBtn(false);$("dstat").textContent="Dictée terminée. Relis-toi, puis corrige.";return}
+ dDone=false;const sg=dSegs[dI];$("dstat").textContent=sg.lab;
+ const u=new SpeechSynthesisUtterance(sg.t);u.lang="fr-FR";u.rate=sg.r;
+ const next=()=>{if(tk!==dTok||dPaused)return;dDone=true;dTimer=setTimeout(()=>{if(tk!==dTok||dPaused)return;dI++;dSay()},sg.gap)};
+ u.onend=next;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;next()};speechSynthesis.speak(u)}
+$("dplay").onclick=()=>{
+ if(!("speechSynthesis" in window)){$("dstat").textContent="Ton appareil ne sait pas lire à voix haute : fais-toi dicter un texte par un adulte ou un camarade (liens des dictées officielles ci-dessous).";return}
+ dStop("");dSegs=dBuild();dI=0;dBtn(true);dSay()};
+$("dpause").onclick=()=>{
+ if(!dPaused){dPaused=true;dTok++;clearTimeout(dTimer);speechSynthesis.cancel();$("dpause").textContent="▶ Reprendre";$("dstat").textContent="En pause. "+dSegs[dI].lab}
+ else{dPaused=false;if(dDone)dI++;$("dpause").textContent="⏸ Pause";dSay()}};
+$("dstop").onclick=()=>dStop("Lecture arrêtée.");
+function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const out=[];let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){out.push(["=",a[i]]);i++;j++}else if(d[i+1][j]>=d[i][j+1]){out.push(["-",a[i]]);i++}else{out.push(["+",b[j]]);j++}}
+ while(i<m)out.push(["-",a[i++]]);while(j<n)out.push(["+",b[j++]]);return out}
 const tok=s=>s.normalize("NFC").replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim().split(" ").filter(Boolean);
-$("dcheck").onclick=()=>{const m=tok(cur().x),u=tok($("dans").value);if(!u.length){$("dres").innerHTML="<p>Écris d’abord ta dictée.</p>";return}const d=lcs(m,u);const wrong=d.filter(x=>x[0]==="-").length,missing=d.filter(x=>x[0]==="+").length;const html=d.map(([k,w])=>k=== "="?`<span class="ok-w">${w}</span>`:k==="+"?`<span class="ko-w">${w}</span>`:`<span class="miss-w" title="mot attendu">[${w}]</span>`).join(" ");$("dres").innerHTML=`<div class="fb ${wrong+missing===0?"okb":"kob"}">${wrong+missing===0?"✅ Aucune erreur : bravo !":`❌ ${Math.max(wrong,missing)} mot(s) à corriger sur ${m.length}.`}</div><p>${html}</p><p class="mini">Vert : mots justes. Barré rouge : mots en trop ou incorrects. Crochets : mots attendus.</p><p><b>Modèle :</b> ${cur().x}</p>`};
-function pc(){const a=[...document.querySelectorAll(".pk")],n=a.filter(x=>x.checked).length;$("pcount").textContent=n+" / "+a.length;$("pbar").style.width=(100*n/a.length)+"%"}
+$("dcheck").onclick=()=>{dStop("");const m=tok(cur().x),u=tok($("dans").value);if(!u.length){$("dres").innerHTML="<p>Écris d’abord ta dictée.</p>";return}
+ const d=lcs(m,u);let err=0;const html=d.map(([k,w])=>k==="="?`<span class="ok-w">${w}</span>`:k==="+"?(err++,`<span class="ko-w">${w}</span>`):`<span class="miss-w" title="mot attendu">[${w}]</span>`).join(" ");
+ const wrong=d.filter(x=>x[0]==="+").length,missing=d.filter(x=>x[0]==="-").length;
+ $("dres").innerHTML=`<div class="fb ${wrong+missing===0?"okb":"kob"}">${wrong+missing===0?"✅ Aucune erreur : bravo !":`❌ ${Math.max(wrong,missing)} mot(s) à corriger sur ${m.length}.`}</div><p>${html}</p><p class="mini">Vert : mots justes. Barré rouge : ce que tu as écrit en trop ou de faux. Crochets : le mot attendu.</p><p><b>Modèle :</b> ${cur().x}</p>`};
+
+/* Orthographe */
+const OT={"a / à":"Je remplace par « avait » : si ça marche, c’est « a » (verbe avoir). Sinon, c’est « à » (préposition).",
+"et / est":"Je remplace par « était » : si ça marche, c’est « est » (verbe être). Sinon, c’est « et » (je peux dire « et puis »).",
+"on / ont":"Je remplace par « il » : c’est « on ». Je remplace par « avaient » : c’est « ont » (verbe avoir).",
+"son / sont":"Je remplace par « étaient » : si ça marche, c’est « sont ». Sinon « son » (je peux dire « mon » ou « ton »).",
+"ces / ses":"Je remplace par « mes » : si ça marche, c’est « ses » (à lui, à elle). Sinon « ces » (je montre : « ces… -là »).",
+"ce / se":"« se » est devant un verbe (je peux dire « me » ou « te »). « ce » est devant un nom (je peux dire « ce… -ci »).",
+"ou / où":"Je remplace par « ou bien » : si ça marche, c’est « ou ». Sinon c’est « où » (lieu ou temps).",
+"la / là / l’a":"Je remplace par « l’avait » : c’est « l’a ». Je peux dire « ici » : c’est « là ». Sinon c’est « la » (devant un nom, ou devant un verbe).",
+"leur / leurs":"Si je peux dire « lui » (« je lui parle »), c’est « leur », sans s. Devant un nom : « leurs » si le nom est pluriel, « leur » s’il est singulier.",
+"quelle / qu’elle":"Je remplace par « qu’il » : si ça marche, c’est « qu’elle ». Sinon c’est « quelle » (devant un nom, elle s’accorde avec lui).",
+"c’est / s’est":"Je mets à l’imparfait : « c’était » → c’est ; « s’était » → s’est. « s’est » est suivi d’un participe passé.",
+"peu / peut":"Je remplace par « pouvait » : si ça marche, c’est « peut » (verbe pouvoir). Sinon c’est « peu » (pas beaucoup).",
+"ni / n’y":"« n’y » = « ne » + « y » (« il n’y avait pas »). « ni » relie deux éléments (« ni lait ni café »).",
+"sans / s’en":"« sans » est le contraire de « avec ». « s’en » = « se » + « en » devant un verbe (je peux dire « m’en » : « je m’en vais »).",
+"ma / m’a":"Je remplace par « m’avait » : si ça marche, c’est « m’a ». Sinon c’est « ma » (devant un nom, comme « ta », « sa »).",
+"ça / sa":"Je remplace par « cela » : c’est « ça ». Sinon c’est « sa » (devant un nom, comme « ma », « ta »).",
+"mais / mes":"« mes » est le pluriel de « mon / ma » (devant un nom). « mais » marque une opposition (je peux dire « pourtant »).",
+"-er / -é / -ez":"Je remplace par « vendre » : si ça marche, c’est -er. Je remplace par « vendu » : c’est -é (avec e, s, es si le mot s’accorde). Après « vous » : -ez.",
+"participe passé":"Avec « être » : je l’accorde avec le sujet. Avec « avoir » : je l’accorde avec le COD seulement si le COD est placé avant le verbe.",
+"accord du verbe":"Je cherche le sujet avec « qui est-ce qui ? » (même s’il est loin du verbe ou après lui), puis j’accorde le verbe avec lui.",
+"pluriel":"Noms en -al → -aux. Noms en -ou → -s (sauf bijou, caillou, chou, genou, hibou, joujou, pou → -x). Adjectif : il s’accorde avec son nom ; un nom employé comme couleur (marron, orange) ne s’accorde pas."};
+const OR=[
+["h","a / à","Mon frère __ un chien noir.","a",["à"]],["h","a / à","Nous allons __ la piscine.","à",["a"]],["h","a / à","Elle __ oublié son cahier.","a",["à"]],
+["h","et / est","Le ciel __ gris aujourd’hui.","est",["et"]],["h","et / est","Paul __ Marie sont cousins.","et",["est"]],["h","et / est","Il mange du pain __ du fromage.","et",["est"]],
+["h","on / ont","Les élèves __ rangé leurs affaires.","ont",["on"]],["h","on / ont","Dans cette classe, __ travaille en silence.","on",["ont"]],["h","on / ont","Mes voisins __ trois chats.","ont",["on"]],
+["h","son / sont","Les oiseaux __ partis vers le sud.","sont",["son"]],["h","son / sont","Il range __ cartable dans le casier.","son",["sont"]],["h","son / sont","Ces fruits __ mûrs.","sont",["son"]],
+["h","ces / ses","Léa a perdu __ clés hier.","ses",["ces"]],["h","ces / ses","Regarde là-bas : __ oiseaux volent très haut.","ces",["ses"]],["h","ces / ses","Paul prête __ livres à sa sœur.","ses",["ces"]],
+["h","ce / se","Il __ lave les mains avant de manger.","se",["ce"]],["h","ce / se","__ film est vraiment drôle.","Ce",["Se"]],["h","ce / se","Elle __ promène tous les matins.","se",["ce"]],
+["h","ou / où","Veux-tu du thé __ du café ?","ou",["où"]],["h","ou / où","La ville __ j’habite est petite.","où",["ou"]],["h","ou / où","__ as-tu mis mes clés ?","Où",["Ou"]],
+["h","la / là / l’a","Il __ vue hier au marché.","l’a",["la","là"]],["h","la / là / l’a","Pose ton sac __, sur la chaise.","là",["la","l’a"]],["h","la / là / l’a","__ porte du garage est ouverte.","La",["Là","L’a"]],
+["h","leur / leurs","Les enfants rangent __ jouets.","leurs",["leur"]],["h","leur / leurs","Je __ ai raconté une histoire.","leur",["leurs"]],["h","leur / leurs","Ils ont oublié __ cahier.","leur",["leurs"]],
+["h","quelle / qu’elle","__ heure est-il ?","Quelle",["Qu’elle"]],["h","quelle / qu’elle","Je pense __ viendra demain.","qu’elle",["quelle"]],["h","quelle / qu’elle","Il faut __ parte tout de suite.","qu’elle",["quelle"]],
+["h","c’est / s’est","__ une très bonne idée.","C’est",["S’est"]],["h","c’est / s’est","Elle __ trompée de chemin.","s’est",["c’est"]],["h","c’est / s’est","Il __ lavé les mains.","s’est",["c’est"]],
+["h","peu / peut","Il parle très __.","peu",["peut"]],["h","peu / peut","Ce chien __ courir très vite.","peut",["peu"]],["h","peu / peut","Il y a __ de monde ce matin.","peu",["peut"]],
+["h","ni / n’y","Il __ a plus de pain.","n’y",["ni"]],["h","ni / n’y","Il ne boit ni lait __ café.","ni",["n’y"]],["h","ni / n’y","Je __ comprends rien.","n’y",["ni"]],
+["h","sans / s’en","Il part __ dire au revoir.","sans",["s’en"]],["h","sans / s’en","Elle __ va très tôt le matin.","s’en",["sans"]],["h","sans / s’en","Je ne peux pas vivre __ toi.","sans",["s’en"]],
+["h","ma / m’a","Il __ donné un livre.","m’a",["ma"]],["h","ma / m’a","Je cherche __ trousse.","ma",["m’a"]],["h","ma / m’a","Elle __ appelé hier soir.","m’a",["ma"]],
+["h","ça / sa","__ va bien aujourd’hui ?","Ça",["Sa"]],["h","ça / sa","Léa aime __ sœur.","sa",["ça"]],["h","ça / sa","Je n’aime pas __.","ça",["sa"]],
+["h","mais / mes","Il est petit, __ il court vite.","mais",["mes"]],["h","mais / mes","Range __ affaires, s’il te plaît.","mes",["mais"]],["h","mais / mes","Elle veut venir, __ elle est malade.","mais",["mes"]],
+["v","-er / -é / -ez","Nous allons __ des pâtes.","manger",["mangé","mangez"]],["v","-er / -é / -ez","Il a __ toutes ses pâtes.","mangé",["manger","mangez"]],["v","-er / -é / -ez","Vous __ trop vite.","mangez",["manger","mangé"]],
+["v","-er / -é / -ez","Elle aime __ le soir.","chanter",["chanté","chantez"]],["v","-er / -é / -ez","Venez __ avec nous !","chanter",["chanté","chantez"]],["v","-er / -é / -ez","Tu as bien __ ton exposé.","préparé",["préparer","préparez"]],
+["v","-er / -é / -ez","Vous devez __ vos affaires.","ranger",["rangé","rangez"]],["v","-er / -é / -ez","Les affaires __ sont dans le placard.","rangées",["ranger","rangez"]],["v","-er / -é / -ez","Il faut __ la porte avant de partir.","fermer",["fermé","fermez"]],
+["v","-er / -é / -ez","Vous __ la porte avant de partir ?","fermez",["fermer","fermé"]],["v","-er / -é / -ez","Elle est __ très tôt ce matin.","arrivée",["arriver","arrivez"]],["v","-er / -é / -ez","Il va __ au marché.","aller",["allé","allez"]],["v","-er / -é / -ez","Ils sont __ au marché.","allés",["aller","allez"]],
+["p","participe passé","Les pommes que j’ai __ étaient bonnes.","mangées",["mangé","mangés"]],["p","participe passé","Elles sont __ hier matin.","parties",["parti","partis"]],["p","participe passé","Les lettres qu’elle a __ sont arrivées.","écrites",["écrit","écrits"]],
+["p","participe passé","Mes cousins sont __ à la plage.","allés",["allé","allées"]],["p","participe passé","Elle a __ ses amis hier.","vu",["vus","vue"]],["p","participe passé","La robe qu’elle a __ est rouge.","choisie",["choisi","choisies"]],
+["p","participe passé","Ma sœur est __ en retard.","arrivée",["arrivé","arrivées"]],["p","participe passé","Les enfants, je les ai __ au parc.","vus",["vu","vue"]],["p","participe passé","Elles se sont __ hier.","vues",["vu","vus"]],
+["s","accord du verbe","Les enfants de la voisine __ dans le jardin.","jouent",["joue","jouez"]],["s","accord du verbe","Le chien, avec ses petits, __ dans la cour.","dort",["dorment","dormons"]],["s","accord du verbe","Mes amis et moi __ au cinéma.","allons",["vont","allez"]],
+["s","accord du verbe","La plupart des élèves __ le bus.","prennent",["prend","prends"]],["s","accord du verbe","Toi qui __ toujours en retard, dépêche-toi !","arrives",["arrive","arrivent"]],["s","accord du verbe","Ce sont les élèves qui __ la réponse.","ont",["a","as"]],
+["s","accord du verbe","Le groupe de touristes __ visiter le musée.","va",["vont","vais"]],["s","accord du verbe","Tout le monde __ content.","est",["sont","êtes"]],
+["n","pluriel","Les __ galopent dans le pré.","chevaux",["chevals","chevaus"]],["n","pluriel","Elle porte de beaux __.","bijoux",["bijous","bijoues"]],["n","pluriel","Les __ sont ouverts.","journaux",["journals","journaus"]],
+["n","pluriel","Elle porte des chaussures __.","marron",["marrons","marronnes"]],["n","pluriel","Il a les yeux __.","bleus",["bleu","bleues"]],["n","pluriel","Ces rues sont très __.","étroites",["étroit","étroits"]],["n","pluriel","Les __ de la ferme dorment.","animaux",["animals","animaus"]]];
+const OG=[["","tous les pièges"],["h","homophones (a/à, et/est, on/ont…)"],["v","verbes en -er, -é, -ez"],["p","accord du participe passé"],["s","accord du verbe"],["n","pluriels"]];
+$("osel").innerHTML=OG.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("otricks").innerHTML=Object.entries(OT).filter(([k])=>OR.some(i=>i[0]==="h"&&i[1]===k)).map(([k,v])=>`<li><b>${k}</b> : ${v}</li>`).join("");
+let oq=[],oscore={ok:0,n:0};
+const oshuf=a=>[...a].sort(()=>Math.random()-.5);
+$("osel").onchange=()=>{oq=[];oscore={ok:0,n:0};oNext()};
+function oNext(){const g=$("osel").value;if(!oq.length)oq=oshuf(OR.filter(i=>!g||i[0]===g));
+ const [,sub,s,good,bad]=oq.pop();$("oscore").textContent=`Réussis : ${oscore.ok} / ${oscore.n}`;
+ const h=$("ohost");h.innerHTML=`<p class="mini">${sub}</p><p class="sent" style="font-size:1.25rem">${s.replace("__","<mark>…</mark>")}</p><div class="opts" id="oo"></div><div id="ofb"></div>`;
+ oshuf([good,...bad]).forEach(c=>{const b=document.createElement("button");b.className="opt";b.textContent=c;
+  b.onclick=()=>{h.querySelectorAll("#oo button").forEach(x=>{x.disabled=true;if(x.textContent===good)x.classList.add("ok")});const ok=c===good;if(!ok)b.classList.add("ko");oscore.n++;if(ok)oscore.ok++;$("oscore").textContent=`Réussis : ${oscore.ok} / ${oscore.n}`;
+   $("ofb").innerHTML=`<div class="fb ${ok?"okb":"kob"}">${ok?"✅ Bravo !":"❌ Pas tout à fait."} <b>${s.replace("__",good)}</b><br>${OT[sub]}</div><p><button class="go" id="onx">Suivant →</button></p>`;$("onx").onclick=oNext};
+  $("oo").append(b)})}
+oNext();
+/* Plan */
+function pc(){const a=[...document.querySelectorAll(".pk")];const n=a.filter(x=>x.checked).length;$("pcount").textContent=n+" / "+a.length;$("pbar").style.width=(100*n/a.length)+"%"}
 document.querySelectorAll(".pk").forEach(x=>x.onchange=pc);pc();
 const h=location.hash.slice(1);show(TABS.includes(h)?h:"epreuve");
 </script></body></html>
