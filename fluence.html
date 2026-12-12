@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluence de lecture 6e : mots lus par minute, phonèmes, mots flash et dictée de sons</title>
+<meta name="description" content="Outil de fluence pour les élèves de 6e : un texte par semaine pour mesurer ses mots lus correctement par minute, entraînement au décodage, mots flash, chasse aux sons avec écoute et transcription de l’oral vers l’écrit.">
+<meta property="og:title" content="Fluence de lecture en 6e – mots lus par minute et entraînement aux sons"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--tx:#222;--mut:#666;--ac:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--bd:#dde1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232b;--tx:#eee;--mut:#aaa;--ac:#7c93f5;--ok:#51cf66;--ko:#ff8787;--bd:#363a45}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+.sb{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#1e293b}.sb a{color:#e2e8f0;text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.95rem}.sb a:hover{background:#334155}.sb a.on,.sb a.on:hover{background:#fff;color:#1e293b;font-weight:700}
+header{padding:1rem;text-align:center}h1{margin:.2rem 0;font-size:1.6rem}.src,.mini{color:var(--mut);font-size:.92rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:0 1rem}
+button{font:inherit;color:var(--tx)}.tabs button,.opt,.go{border:1px solid var(--bd);background:var(--card);padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+.tabs button.on,.go{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:780px;margin:1rem auto;padding:0 1rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+h2{margin-top:0;color:var(--ac)}h3{margin:1.4rem 0 .4rem;border-bottom:2px solid var(--bd);padding-bottom:.2rem}h4{margin:.2rem 0}.fam{margin:1.1rem 0 .4rem;color:var(--ac)}
+article{border-left:4px solid var(--ac);padding:.2rem 0 .2rem .9rem;margin:.8rem 0}article p,article ul{margin:.3rem 0}
+mark{background:#ffe066;color:#222;padding:0 .2rem;border-radius:4px}details{margin-top:.4rem}summary{cursor:pointer;color:var(--ac)}
+.sent{font-size:1.4rem;margin:.6rem 0}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;margin:.6rem 0}
+.opt{text-align:left}.opt:hover{border-color:var(--ac)}.opt.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,transparent)}.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 22%,transparent)}
+.fb{padding:.7rem;border-radius:10px;margin:.6rem 0}.okb{background:color-mix(in srgb,var(--ok) 18%,transparent)}.kob{background:color-mix(in srgb,var(--ko) 18%,transparent)}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+select{font:inherit;padding:.4rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:.5rem;text-align:left;vertical-align:top}th{color:var(--ac);white-space:nowrap}
+</style><style>
+.go{display:inline-block}.tabs button{font-size:.92rem;padding:.5rem .7rem}table{display:block;max-width:100%;overflow-x:auto}.opts button{white-space:normal}
+.reading{font-size:var(--fs,1.35rem);line-height:2.1;padding:.8rem;background:var(--card);border:1px solid var(--bd);border-radius:12px;user-select:none;-webkit-user-select:none}
+.w{cursor:pointer;border-radius:4px;padding:0 2px}.w.last{background:#74c0fc;color:#222}.w.err{background:#ffa8a8;color:#222}.w.unread{opacity:.35}
+.rbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}.timer{font-size:2rem;font-weight:700;min-width:3.2ch;text-align:center;color:var(--ac)}
+.chip{display:inline-block;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--bd);font-size:.85rem;margin:.1rem .3rem .1rem 0}.big{font-size:2.2rem;font-weight:700;color:var(--ac)}
+.flash{font-size:2.6rem;text-align:center;min-height:5rem;display:flex;align-items:center;justify-content:center;border:2px dashed var(--bd);border-radius:14px;margin:.6rem 0}
+.hearts{font-size:1.4rem}.bigbtn{font-size:1.5rem;padding:.8rem 1rem;text-align:center}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}svg text{fill:var(--tx);font-size:11px}select,label{max-width:100%}select{box-sizing:border-box}
+input[type=text]{font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%;max-width:22rem}
+</style>
+</head><body>
+<div class="sb"><a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="fonctions.html">🔗 Fonctions</a><a href="phrase-complexe.html">🌳 Phrase complexe</a><a href="dnb.html">🎓 Brevet</a><a href="fluence.html" class="on">📖 Fluence</a><a href="imagier.html">🖼️ Imagier</a></div>
+<header><h1>📖 Fluence de lecture</h1><div class="src">Mots lus par minute, sons et décodage – 6e</div></header>
+<nav class="tabs" aria-label="Sections de la page">
+<button id="tab-lecture">📖 Lecture de la semaine</button><button id="tab-decodage">🔤 Décodage</button><button id="tab-flash">⚡ Mots flash</button><button id="tab-sons">👂 Chasse aux sons</button><button id="tab-ecrire">✍️ Écrire ce que j’entends</button><button id="tab-progres">📈 Mes progrès</button><button id="tab-aide">ℹ️ Repères</button></nav>
+<main>
+<section id="lecture" class="panel">
+<h2>La lecture de la semaine</h2>
+<p>Un texte par semaine, de plus en plus long et difficile. Chaque semaine : <b>1.</b> j’écoute le modèle, <b>2.</b> je m’entraîne à lire à voix haute, <b>3.</b> je mesure combien de mots je lis <b>correctement en une minute</b>.</p>
+<p class="row"><label>Semaine : <select id="wsel"></select></label> <button class="opt" id="wnow">📅 Semaine de l’année en cours</button> <span class="row"><button class="opt" id="fsm" aria-label="Texte plus petit">A−</button><button class="opt" id="fbg" aria-label="Texte plus grand">A+</button></span></p>
+<div id="wcard"></div>
+<h3>1. J’écoute le modèle</h3>
+<p><button class="go" id="mplay">🔊 Écouter le texte</button> <button class="opt" id="mstop" disabled>⏹ Arrêter</button> <span id="mstat" class="mini"></span></p>
+<h3>2 et 3. Je lis et je mesure (1 minute)</h3>
+<p class="mini">Lis à voix haute, avec un adulte ou un camarade qui suit. Quand le temps est écoulé : <b>touche le dernier mot lu</b>, puis <b>touche les mots ratés</b> (mots sautés, inventés ou mal lus), puis valide.</p>
+<div id="lhost"></div>
+</section>
+
+<section id="decodage" class="panel" hidden>
+<h2>Décodage : syllabes, mots et pseudo-mots</h2>
+<p>On s’entraîne à <b>lire vite et juste</b> des listes. Les <b>pseudo-mots</b> n’existent pas : on ne peut les lire qu’en reconnaissant les sons (comme « ouvoi »). Les niveaux vont des sons simples aux sons complexes (ou, on, an, in, oi, ch, gn, ill, eau…).</p>
+<p class="row"><label>Liste : <select id="dkind"><option value="syl">Syllabes</option><option value="mot" selected>Mots</option><option value="pseudo">Pseudo-mots</option></select></label>
+<label>Niveau : <select id="dlev"><option value="1">1 – sons simples</option><option value="2">2 – sons complexes</option><option value="3">3 – mots longs et difficiles</option></select></label>
+<label>Durée : <select id="dsec"><option value="30">30 secondes</option><option value="60" selected>1 minute</option></select></label></p>
+<div id="dhost"></div>
+</section>
+
+<section id="flash" class="panel" hidden>
+<h2>Mots flash : reconnaître un mot d’un seul coup d’œil</h2>
+<p>Un mot apparaît très vite. Retrouve-le ensuite parmi trois mots qui se ressemblent. Plus tu t’entraînes, plus ton cerveau reconnaît les mots <b>sans les déchiffrer</b>.</p>
+<p class="row"><label>Mots : <select id="flev"><option value="1">Très fréquents</option><option value="2">Fréquents et plus longs</option><option value="3">Mots à l’orthographe difficile</option></select></label>
+<label>Vitesse : <select id="fspd"><option value="1500">Tranquille (1,5 s)</option><option value="1000" selected>Normal (1 s)</option><option value="600">Rapide (0,6 s)</option><option value="300">Éclair (0,3 s)</option></select></label>
+<button class="go" id="fgo">▶ Jouer (10 mots)</button></p>
+<div id="fhost"></div>
+</section>
+
+<section id="sons" class="panel" hidden>
+<h2>👂 Chasse aux sons</h2>
+<p>Tu es un <b>agent des sons</b>. Écoute le mot secret, puis choisis celui que tu as entendu. Tu peux <b>réécouter autant que tu veux</b>, mais une étoile ⭐ est offerte pour chaque réponse trouvée <b>sans réécoute</b>. Tu as 3 vies ❤️.</p>
+<p class="row"><label>Niveau : <select id="slev"><option value="1">1 – sons simples (p/b, t/d, f/v…)</option><option value="2">2 – sons complexes (an/on/in, ou/eu, gn, ill…)</option></select></label> <button class="go" id="sgo">▶ Lancer la mission</button></p>
+<div id="shost"></div>
+</section>
+
+<section id="ecrire" class="panel" hidden>
+<h2>✍️ De l’oral à l’écrit</h2>
+<p>Écoute, puis écris ce que tu entends. Tu peux réécouter le mot ou le faire dire <b>lentement</b>.</p>
+<p class="row"><label>Exercice : <select id="emode"><option value="graph">Choisir la bonne écriture d’un son</option><option value="mot1">Écrire un mot – niveau 1 (sons simples)</option><option value="mot2">Écrire un mot – niveau 2 (sons complexes)</option><option value="phr">Écrire une phrase</option></select></label> <button class="go" id="ego">▶ Commencer</button></p>
+<div id="ehost"></div>
+</section>
+
+<section id="progres" class="panel" hidden>
+<h2>Mes progrès</h2>
+<p class="mini" id="pnote"></p>
+<div id="pchart"></div>
+<div id="pstats"></div>
+<h3>Mes dernières mesures</h3><div id="plist"></div>
+<p class="row"><button class="opt" id="pcopy">📋 Copier mon relevé (pour mon professeur)</button> <button class="opt" id="pclear">🗑 Effacer mes résultats</button></p>
+<textarea id="pta" hidden style="width:100%;min-height:8rem" aria-label="Relevé à copier"></textarea>
+</section>
+
+<section id="aide" class="panel" hidden>
+<h2>Repères officiels et mode d’emploi</h2>
+<h3>Combien de mots par minute ?</h3>
+<p>Le score de fluence est le <b>nombre de mots lus correctement en une minute</b> (mots lus − erreurs). Les repères nationaux sont des moyennes attendues en fin d’année.</p>
+<table><thead><tr><th>Classe</th><th>CP</th><th>CE1</th><th>CE2</th><th>CM1</th><th>CM2</th><th>6e</th></tr></thead><tbody><tr><th>Mots lus correctement par minute</th><td>50</td><td>70</td><td>90</td><td>110</td><td>120</td><td>130</td></tr></tbody></table>
+<ul class="small"><li>Fin de CM2 : 120 mots par minute ; fin de 6e : <b>130</b> (programmes, Bulletin officiel n° 2 du 12 janvier 2023).</li><li>Début de 5e : les évaluations nationales de la DEPP donnent environ 133 mots (garçons) à 139 mots (filles) en moyenne ; l’écart moyen entre le début de 6e et le début de 5e n’est que de 8 mots. Cet outil retient donc <b>environ 135</b> comme repère de début de 5e.</li><li>L’exercice national mesure la vitesse et la précision de la lecture à voix haute, <b>pas</b> la compréhension.</li></ul>
+<p class="small">Sources : <a href="https://www.education.gouv.fr/bo/23/Hebdo2/MENE2300947N.htm" target="_blank" rel="noopener">BO n° 2 du 12 janvier 2023</a> · <a href="https://eduscol.education.gouv.fr/media/52206/download" target="_blank" rel="noopener">Éduscol – repères de fluence</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/deppni-2026-31fluence-de-lecturepdf-518870.pdf" target="_blank" rel="noopener">DEPP – note sur la fluence de lecture (2026)</a> · <a href="https://www.csen.education.gouv.fr/wp-content/uploads/2021/05/a5dcdc13-e585-4764-bc46-bbc7bbb1afb0-V2Note2maquette.pdf" target="_blank" rel="noopener">CSEN – Évaluer la lecture en 6e (2021)</a></p>
+<h3>Comment utiliser l’outil</h3>
+<ul><li><b>Un texte par semaine</b> (24 textes, 4 niveaux de difficulté : 96 à 162 mots). Le niveau 1 est proche de la fin de CM2, le niveau 4 vise l’objectif de fin de 6e et de début de 5e. Les textes sont des histoires originales dans l’esprit des mangas, ou des récits liés aux thèmes du programme de 6e (Odyssée, monstres, aventures, ruses).</li><li><b>Mesure :</b> l’élève lit à voix haute pendant une minute. Un adulte ou un camarade suit sur l’écran. À la fin, on touche le dernier mot lu puis les mots ratés. Si l’élève termine le texte avant une minute, le score est calculé sur le temps réel.</li><li><b>Pas de pression :</b> on compare chaque élève à <b>lui-même</b> d’une semaine à l’autre. La courbe doit monter doucement.</li><li><b>Données :</b> les résultats sont gardés seulement dans le navigateur de l’appareil. Rien n’est envoyé.</li><li><b>Audio :</b> les consignes sonores utilisent la voix de l’appareil (français). Sur certains appareils, elle peut être absente ou approximative.</li></ul>
+</section>
+
+</main>
+<script type="application/json" id="texts">[{"w":1,"lv":1,"th":"manga","t":"Mei, premier jour","x":"Mei entre dans la grande école de Sakura. Son cœur bat très fort. Dans la cour, des élèves rient et courent partout. Elle ne connaît personne. Soudain, un garçon aux cheveux bleus lui fait un grand signe. « Tu es nouvelle ? Moi, c’est Ren ! » Mei sourit un peu. Ren lui montre la classe, la cantine et le jardin du toit. Puis la cloche sonne. Dans le couloir, tous les élèves se mettent en rang. Mei respire un grand coup. Elle n’est plus seule. Aujourd’hui, elle a trouvé son premier ami, et l’école lui paraît beaucoup moins grande."},{"w":2,"lv":1,"th":"programme","t":"Le renard et le corbeau","x":"Un corbeau est perché sur un grand chêne. Dans son bec, il tient un beau fromage. Un renard passe par là. Il sent la bonne odeur et il a très faim. Il lève la tête et dit : « Bonjour, monsieur le corbeau ! Comme vous êtes beau ! Votre voix doit être aussi belle que vos plumes. » Le corbeau est ravi. Il veut montrer sa belle voix. Il ouvre grand le bec pour chanter et le fromage tombe. Le renard le ramasse aussitôt. Il dit en riant : « Mon bon monsieur, apprenez que les flatteurs vivent toujours aux dépens de ceux qui les écoutent. »"},{"w":3,"lv":1,"th":"manga","t":"Le robot du toit","x":"Sur le toit de l’école, Kaï entend un petit bruit. Bip, bip, bip. Il s’approche doucement. Derrière une caisse, il découvre un robot tout rond, avec deux grands yeux jaunes. Le robot a une patte cassée. « Aide-moi, s’il te plaît », dit une petite voix. Kaï est très surpris, mais il n’a pas peur. Il sort sa trousse et répare la patte avec du ruban adhésif. Le robot se lève et fait un petit tour sur lui-même. « Merci, Kaï ! Je m’appelle Momo. » Depuis ce jour, les deux amis se retrouvent chaque soir sur le toit, pour regarder les étoiles."},{"w":4,"lv":1,"th":"programme","t":"Ulysse arrive chez les Cyclopes","x":"Après la guerre de Troie, Ulysse veut rentrer chez lui, à Ithaque. Mais la mer est longue et dangereuse. Un jour, ses bateaux arrivent sur une île inconnue. Sur la plage, il n’y a personne. Ulysse choisit douze compagnons et part explorer l’île. Ils trouvent une immense grotte pleine de fromages et de brebis. « Quel géant vit ici ? » murmure un marin. Ils ont un peu peur, mais ils ont faim. Ils décident d’attendre le maître des lieux. Le soir, la terre tremble. Un énorme berger entre dans la grotte avec son troupeau. Il n’a qu’un seul œil, au milieu du front."},{"w":5,"lv":1,"th":"manga","t":"Le club de dessin","x":"Le mercredi, Aïko va au club de dessin. Elle adore inventer des héros de bandes dessinées. Aujourd’hui, le professeur donne un défi : dessiner un personnage qui a un pouvoir étrange. Aïko réfléchit longtemps. Puis elle prend son crayon et trace une petite fille qui peut parler aux nuages. Elle ajoute une cape rouge et un grand sourire. Ses camarades regardent la feuille avec admiration. « Elle est géniale ! dit Noa. Quel est son nom ? » Aïko hésite, puis elle écrit en haut de la page : « Capitaine Pluie ». Tout le monde applaudit. La semaine prochaine, elle dessinera la première aventure."},{"w":6,"lv":1,"th":"programme","t":"Pandore et la boîte","x":"Au début des temps, les dieux offrent à Pandore une jolie boîte fermée. « Ne l’ouvre jamais ! » lui dit Zeus. Pandore promet. Mais chaque jour, la boîte lui semble plus mystérieuse. Que cache-t-elle ? Un soir, personne ne la regarde. Pandore soulève le couvercle, juste un tout petit peu. Aussitôt, un souffle sombre s’échappe et se répand dans le monde : la peur, la maladie, la tristesse. Pandore referme la boîte en pleurant, mais il est trop tard. Pourtant, tout au fond, il reste une toute petite lumière : l’espoir. Grâce à elle, les humains continuent d’avancer, même dans les moments difficiles."},{"w":7,"lv":2,"th":"manga","t":"Kenji et le tournoi","x":"Le tournoi d’arts martiaux commence ce samedi, et Kenji est très nerveux. Depuis des mois, il s’entraîne tous les matins avant de partir à l’école. Son maître lui répète toujours la même phrase : « Un vrai champion n’est pas celui qui gagne, mais celui qui n’abandonne jamais. » Ce jour-là, Kenji affronte Daichi, le plus fort de la ville. Le premier combat est très dur. Kenji tombe deux fois, mais il se relève chaque fois. Les spectateurs retiennent leur souffle. Au dernier moment, il évite une attaque et marque le point décisif. Il a gagné ! Pourtant, ce qui rend Kenji le plus fier, ce n’est pas la coupe : c’est le sourire de son maître, assis au premier rang."},{"w":8,"lv":2,"th":"programme","t":"Ulysse et Polyphème","x":"Le Cyclope Polyphème enferme Ulysse et ses compagnons dans sa grotte en roulant un énorme rocher devant l’entrée. Chaque soir, il dévore deux hommes. Ulysse comprend qu’il ne peut pas se battre contre un géant : il doit user de ruse. Il offre à Polyphème un vin très fort. Le géant en boit beaucoup et demande : « Quel est ton nom, étranger ? Je veux te remercier. » Ulysse répond : « Je m’appelle Personne. » Quand le Cyclope s’endort, Ulysse et ses amis enfoncent un pieu brûlant dans son œil unique. Polyphème hurle de douleur. Ses voisins accourent et crient : « Qui t’attaque ? » « Personne ! » gémit-il. Les voisins haussent les épaules et repartent. Le lendemain matin, les Grecs s’échappent, cachés sous le ventre des moutons."},{"w":9,"lv":2,"th":"manga","t":"Le train de nuit","x":"Yuna ne peut pas dormir. Dans le train de nuit qui traverse la montagne, la lune éclaire les wagons presque vides. Soudain, elle remarque une porte qu’elle n’a jamais vue, tout au bout du couloir. Elle hésite, puis elle l’ouvre. Un vent frais lui caresse le visage. Devant elle s’étend une gare étrange, suspendue au milieu des nuages. Des lanternes flottent dans l’air et un vieux contrôleur lui tend un billet doré. « Vous êtes en avance, mademoiselle, dit-il avec un sourire. Ce train ne passe qu’une fois par siècle. » Yuna regarde le billet, puis la gare qui brille. Elle sait qu’elle doit choisir : retourner dans son wagon ou monter vers l’inconnu. Son cœur bat fort. Elle avance d’un pas."},{"w":10,"lv":2,"th":"programme","t":"Renart et Ysengrin","x":"Un hiver très froid, le loup Ysengrin a faim et il se plaint à son voisin Renart. Le rusé renard lui propose un plan : « Va au bord de l’étang gelé, plonge ta queue dans un trou de la glace et attends. Les poissons viendront s’y accrocher, et tu auras de quoi manger pour toute la semaine. » Ysengrin, qui n’est pas très malin, suit ce conseil. Il reste là toute la nuit, immobile, pendant que le froid devient de plus en plus mordant. Au matin, sa queue est prise dans la glace ! Les chasseurs arrivent en criant. Ysengrin tire de toutes ses forces, perd le bout de sa queue et s’enfuit à toute vitesse. Renart, lui, rit à gorge déployée derrière un buisson."},{"w":11,"lv":2,"th":"manga","t":"La carte du temple","x":"Au fond du vieux grenier, Haru et sa petite sœur Rin découvrent une carte jaunie, couverte de signes étranges. En bas du papier, une phrase est écrite à l’encre rouge : « Celui qui trouve le temple oublié réveillera le gardien de la forêt. » Les deux enfants se regardent, partagés entre l’envie et la crainte. Le lendemain, ils emportent des cordes, une lampe et des sandwiches, puis ils s’enfoncent dans les bois. Après des heures de marche, ils arrivent devant une immense porte de pierre, recouverte de mousse. Rin pose la main sur le battant, qui s’ouvre en grinçant. À l’intérieur, des milliers de lucioles dessinent dans l’obscurité la silhouette d’un grand renard blanc. Il les observe, immobile, et leur chuchote : « Je vous attendais. »"},{"w":12,"lv":2,"th":"programme","t":"Robinson sur l’île","x":"La tempête a brisé le navire, et Robinson, seul survivant, se réveille sur une plage inconnue. Il a soif, il a froid, et personne ne peut l’entendre. Pourtant, il refuse de se laisser aller au désespoir. Dès le premier jour, il récupère sur l’épave des outils, un fusil, des planches et quelques sacs de grains. Il construit ensuite une cabane solide, à l’abri du vent, et il grave sur un poteau un trait pour chaque journée passée sur l’île. Peu à peu, il apprend à pêcher, à cultiver et à chasser. Les mois passent, puis les années. Chaque soir, il scrute l’horizon, dans l’espoir d’apercevoir une voile. Mais il sait désormais que le courage et la patience sont les meilleurs compagnons d’un naufragé."},{"w":13,"lv":3,"th":"manga","t":"Le sceau des Veilleurs","x":"Depuis des siècles, l’ordre des Veilleurs protège la ville contre les ombres qui sortent de la terre à la tombée de la nuit. Shin n’a que douze ans, mais il vient d’hériter du sceau de son grand-père : un petit disque de bronze qui brille faiblement quand le danger approche. Ce soir-là, le sceau se mit à vibrer dans sa poche. Shin sortit sur le toit et aperçut, tout en bas, une silhouette immense qui avançait entre les maisons. Ses jambes tremblaient, mais il se rappela les paroles du vieil homme : « Le courage n’est pas l’absence de peur, c’est de continuer à marcher malgré elle. » Il serra le sceau dans sa main, ferma les yeux et prononça la formule qu’il avait apprise. Une lumière dorée jaillit alors du disque et enveloppa toute la rue. Quand il rouvrit les yeux, l’ombre avait disparu."},{"w":14,"lv":3,"th":"programme","t":"Circé, la magicienne","x":"Après un long voyage, les compagnons d’Ulysse accostent sur l’île d’Éa, où vit la magicienne Circé. Dans son palais aux murs de pierre polie, la déesse accueille les marins avec de grands sourires et leur sert un festin. Hélas, les plats contiennent un philtre redoutable. À peine ont-ils goûté au repas que les hommes sont changés en cochons, sans pouvoir prononcer un seul mot. Seul Euryloque, resté caché derrière un arbre, s’enfuit pour prévenir Ulysse. Le héros décide aussitôt de les délivrer. En chemin, le dieu Hermès lui offre une plante, le moly, qui le protégera du charme. Ulysse entre dans le palais, boit la coupe de Circé sans rien craindre, puis tire son épée. Effrayée, la magicienne s’agenouille et accepte de rendre à ses compagnons leur forme humaine."},{"w":15,"lv":3,"th":"manga","t":"Une ville sous la brume","x":"Depuis trois jours, une brume épaisse recouvre la ville de Minato. Les lampadaires s’éteignent les uns après les autres, les trains ne circulent plus et les habitants restent enfermés chez eux. Seule Akari ose sortir, une lampe frontale vissée sur la tête. Elle a remarqué que la brume provient toujours du même endroit : le vieux phare abandonné, au bout de la jetée. Elle y court, bravant l’humidité et le silence, et grimpe les marches usées jusqu’au sommet. Là, elle découvre une machine étrange qui crache des nuages blancs, gardée par un petit automate rouillé. « Pourquoi fais-tu cela ? » demande-t-elle. « Pour que les gens m’oublient moins, répond l’automate d’une voix triste. Je suis seul depuis si longtemps. » Akari s’assoit à côté de lui et promet de revenir chaque soir lui raconter la ville. La brume se dissipe lentement au lever du jour."},{"w":16,"lv":3,"th":"programme","t":"Le tour du monde en ballon","x":"Le professeur Alcide, un savant un peu fou, a parié avec ses collègues qu’il ferait le tour du monde en ballon en moins de trente jours. Le matin du départ, une foule curieuse se presse autour de la nacelle, tandis que son assistant, le jeune Léo, vérifie une dernière fois les cordages. Le ballon s’élève lentement au-dessus des toits, puis il glisse vers l’est, poussé par un vent régulier. Pendant des jours, les deux voyageurs survolent des déserts brûlants, des montagnes enneigées et des océans à perte de vue. Mais, au-dessus de l’Atlantique, une tempête les surprend. La toile se déchire, la nacelle tangue et les provisions glissent par-dessus bord. Alcide garde son sang-froid : il ordonne de jeter les sacs de sable pour alléger le ballon. Peu à peu, l’engin remonte et retrouve un ciel plus calme."},{"w":17,"lv":3,"th":"manga","t":"Le duel sans épée","x":"Dans l’académie du Vent, on dit que le meilleur guerrier est celui qui ne sort jamais son arme. Pourtant, ce matin, Sora doit affronter Gen, un élève arrogant qui se moque de lui depuis le début de l’année. Les deux adversaires se font face au milieu de la cour, sous les yeux de toute la classe. Gen dégaine son sabre avec un sourire méprisant. Sora, lui, garde les mains vides. « Tu es fou ! lance Gen. Tu vas te faire battre sans même te défendre ! » Sora ne répond pas. Il observe calmement les gestes de son adversaire, anticipe chacun de ses assauts et recule avec légèreté. Peu à peu, Gen s’essouffle, trébuche et finit par lâcher son sabre. Sora le ramasse et le lui rend avec un petit salut. Stupéfait, Gen baisse les yeux : il vient de comprendre la leçon."},{"w":18,"lv":3,"th":"programme","t":"Prométhée et le feu","x":"Au commencement, les hommes vivaient dans le froid et l’obscurité, car Zeus avait caché le feu aux mortels. Touché par leur misère, le Titan Prométhée décida de les aider. Il monta en secret sur l’Olympe, déroba une étincelle au char du Soleil et la rapporta sur la terre, cachée dans une tige creuse. Grâce à ce don, les hommes purent se chauffer, cuire leurs aliments et forger des outils de métal. Mais Zeus, furieux, voulut punir Prométhée. Il le fit enchaîner sur un rocher du Caucase, où un aigle venait chaque jour lui dévorer le foie, qui repoussait pendant la nuit. Cet affreux supplice dura des siècles, jusqu’à ce que le héros Héraclès brise ses chaînes. On raconte que, depuis ce jour, chaque flamme que nous allumons est un hommage au courage de Prométhée."},{"w":19,"lv":4,"th":"manga","t":"L’archiviste du futur","x":"En l’an 3042, la mémoire de l’humanité tient dans une seule tour de verre, au centre de la cité flottante d’Aurora. Nao, quatorze ans, est la plus jeune archiviste de l’histoire. Chaque matin, elle parcourt des kilomètres de couloirs lumineux pour classer les souvenirs que les habitants déposent dans les machines : un rire d’enfant, une chanson oubliée, le parfum d’un jardin disparu. Un jour, elle découvre un fichier étrange, marqué d’un sceau rouge interdit. Intriguée, elle l’ouvre malgré les avertissements de son assistant virtuel. À l’écran apparaît le visage d’une femme qui lui ressemble étrangement. « Si tu entends ce message, murmure-t-elle, c’est que le monde a besoin de toi. Cherche la porte sous la tour. » Nao sent un frisson lui parcourir le dos. Elle comprend que son métier de gardienne du passé vient peut-être de se transformer en mission pour sauver l’avenir. Sans hésiter, elle éteint l’écran et se dirige vers les escaliers qui descendent."},{"w":20,"lv":4,"th":"programme","t":"Persée et Méduse","x":"Le roi Polydecte, qui désirait épouser la mère de Persée, imagina un piège pour éloigner le jeune héros : il lui ordonna de rapporter la tête de Méduse, la plus terrible des Gorgones. Quiconque croisait son regard se changeait aussitôt en statue de pierre. Armé d’un bouclier poli comme un miroir, d’une épée courbe offerte par Hermès et de sandales ailées prêtées par les nymphes, Persée s’envola vers l’antre du monstre. Il avança à reculons, les yeux rivés sur le reflet de son bouclier, au milieu d’une multitude de statues figées dans des postures de terreur. Quand il aperçut enfin Méduse endormie, dont les cheveux de serpents sifflaient doucement, il retint son souffle. D’un seul coup, il trancha la tête de la Gorgone et la glissa dans une besace magique. Ses sœurs, réveillées par le bruit, se lancèrent à sa poursuite, mais Persée, plus rapide que le vent, leur échappa et regagna son pays en triomphateur."},{"w":21,"lv":4,"th":"manga","t":"La nuit des lanternes","x":"Une fois par an, au village d’Hoshino, les habitants lâchent dans le ciel des centaines de lanternes de papier, chacune portant un vœu. Cette année, Mio a décidé de ne pas écrire de souhait pour elle-même. Elle veut retrouver son frère aîné, parti un soir d’été pour devenir marin et dont on n’a plus aucune nouvelle. Pendant que les villageois s’agitent autour d’elle, elle chuchote son vœu à voix basse, enflamme la mèche et laisse s’élever la lanterne, qui rejoint peu à peu les étoiles. Soudain, un éclat inhabituel traverse la nuit : l’une des lanternes redescend lentement, comme guidée par une main invisible. Mio tend les bras et la rattrape. À l’intérieur, un morceau de papier plié porte quelques mots tracés d’une écriture familière : « Je pense à toi chaque soir. Attends-moi près du port. » Les larmes aux yeux, elle serre le message contre son cœur, puis elle court vers la mer sans se retourner."},{"w":22,"lv":4,"th":"programme","t":"Le trésor de l’île","x":"Le jeune Tom n’oubliera jamais la nuit où le vieux marin qui logeait à l’auberge de ses parents rendit son dernier soupir. Dans son coffre, entre les vêtements rapiécés et les pistolets rouillés, Tom découvrit une carte soigneusement enroulée : elle indiquait l’emplacement d’un trésor sur une île lointaine. Avec l’aide du docteur Marsh et du châtelain Trevor, il arma bientôt une goélette, la Mouette, et recruta un équipage. Seul le cuisinier de bord, un certain Barnabé, lui inspirait une vague méfiance : sous ses airs jovials, cet homme à la jambe de bois semblait cacher quelque secret. Une nuit, caché dans un tonneau de pommes, Tom surprit une conversation terrifiante : la moitié des marins étaient d’anciens pirates, prêts à se mutiner dès que le trésor serait en vue. Le garçon comprit que sa vie, et celle de ses amis, dépendait désormais de son courage et de sa présence d’esprit."},{"w":23,"lv":4,"th":"manga","t":"Le dernier passage","x":"Chaque nuit de pleine lune, un passage s’ouvre entre la ville des vivants et le royaume des esprits, au fond d’un vieux bois de bambous. Rei, apprentie médium, est chargée de refermer ce passage avant l’aube : si elle échoue, les esprits resteront prisonniers du monde humain et finiront par se perdre. Cette nuit, pourtant, tout se passe de travers. Le vent souffle en tempête, les talismans brûlent avant de pouvoir être posés et un esprit furieux, immense et noir comme l’encre, lui barre le chemin. Rei recule, le souffle coupé. Elle sait qu’elle ne peut pas le vaincre par la force. Alors elle s’agenouille, pose sa lanterne à terre et lui parle doucement : « Tu as peur, toi aussi. Tu as perdu ta route, n’est-ce pas ? » L’esprit hésite, se fige, puis s’affaisse peu à peu en un nuage de fumée tiède. Il s’éloigne enfin vers le passage, qui se referme dans un murmure de feuilles, juste au moment où le soleil se lève."},{"w":24,"lv":4,"th":"programme","t":"Thésée et le Minotaure","x":"Chaque année, la cité d’Athènes devait envoyer sept jeunes gens et sept jeunes filles au roi Minos, qui les livrait au Minotaure, un monstre mi-homme mi-taureau enfermé au cœur du Labyrinthe. Un jour, le jeune Thésée, fils du roi d’Athènes, se porta volontaire pour faire partie du voyage, résolu à mettre fin à cette terrible tradition. À son arrivée en Crète, il croisa le regard d’Ariane, la fille de Minos, qui tomba aussitôt amoureuse de lui. Pour l’aider, elle lui remit une épée ainsi qu’une pelote de fil : « Attache l’extrémité à la porte du Labyrinthe, lui dit-elle. Ce fil te permettra de retrouver ton chemin. » Thésée s’enfonça dans les couloirs sombres, déroulant la pelote derrière lui. Au détour d’un couloir, un mugissement terrible retentit : le Minotaure se dressait, les yeux injectés de sang. Le combat fut long et violent, mais le héros finit par triompher du monstre. Guidé par le fil d’Ariane, il retrouva la sortie et libéra ses compagnons."}]</script>
+<script>
+const D=JSON.parse(document.getElementById("texts").textContent);
+const $=id=>document.getElementById(id),pick=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const TABS=["lecture","decodage","flash","sons","ecrire","progres","aide"];
+function show(id){TABS.forEach(t=>{$(t).hidden=t!==id;$("tab-"+t).classList.toggle("on",t===id)});
+ if(id==="progres")renderProgress();try{history.replaceState(null,"","#"+id)}catch(e){}scrollTo(0,0)}
+TABS.forEach(t=>$("tab-"+t).onclick=()=>show(t));
+
+/* ---------- stockage local (cet appareil uniquement) ---------- */
+let DB={runs:[],games:{}},memOnly=false;
+try{const r=localStorage.getItem("fluence-v1");if(r)DB=JSON.parse(r)}catch(e){memOnly=true}
+function persist(){try{localStorage.setItem("fluence-v1",JSON.stringify(DB))}catch(e){memOnly=true}}
+function saveRun(r){DB.runs.push({t:Date.now(),...r});persist()}
+
+/* ---------- voix ---------- */
+let frVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang));frVoice=v.find(x=>/FR/i.test(x.lang))||v[0]||null}catch(e){}}
+if("speechSynthesis" in window&&typeof speechSynthesis.getVoices==="function"){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate,done){
+ if(!("speechSynthesis" in window)){if(done)done(false);return false}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=rate||1;if(frVoice)u.voice=frVoice;
+ if(done){u.onend=()=>done(true);u.onerror=()=>done(false)}
+ speechSynthesis.speak(u);return true}
+function sayList(l,i=0){if(i>=l.length)return;say(l[i],.8,ok=>{if(ok)setTimeout(()=>sayList(l,i+1),600)})}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+const noVoice="Ton appareil ne sait pas lire à voix haute : cette partie a besoin du son.";
+
+/* ---------- repères ---------- */
+function verdict(m){
+ if(m>=135)return["🏆","Niveau de début de 5e atteint : bravo !"];
+ if(m>=130)return["🥇","Objectif de fin de 6e atteint !"];
+ if(m>=120)return["🥈","Niveau attendu à l’entrée en 6e (fin de CM2). Continue vers 130."];
+ if(m>=110)return["🥉","Niveau attendu en fin de CM1. Chaque semaine compte."];
+ if(m>=90)return["📈","Tu progresses : vise 110, puis 120. Relis le texte plusieurs fois avant la mesure."];
+ return["💪","Entraîne-toi un peu chaque jour : lis le texte deux ou trois fois avant de te mesurer."]}
+
+/* ---------- lecteur chronométré (texte ou liste) ---------- */
+function mkReader(host,o){
+ const S={ph:"ready",last:-1,err:new Set(),mode:"last",el:0,t0:0,iv:null,cd:null};
+ host.innerHTML=`<div class="rbar"><button class="go" data-a="start">▶ Je lis</button><span class="timer" data-r="timer">${o.seconds}</span><button class="opt" data-a="early" disabled>J’ai fini</button><button class="opt" data-a="reset">↺ Recommencer</button></div><p class="mini" data-r="hint">Appuie sur « Je lis » : le chronomètre démarre après 3, 2, 1.</p><div class="reading" data-r="txt">${o.items.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(" ")}</div><div data-r="mark" hidden class="row" style="margin:.6rem 0"><button class="opt sel" data-a="mlast">📍 Dernier mot lu</button><button class="opt" data-a="merr">❌ Mots ratés</button><button class="go" data-a="ok">✔ Valider</button></div><div data-r="res"></div>`;
+ const q=r=>host.querySelector(`[data-r="${r}"]`),btn=a=>host.querySelector(`[data-a="${a}"]`),spans=[...host.querySelectorAll(".w")];
+ const hint=t=>q("hint").textContent=t;
+ function paint(){spans.forEach((s,i)=>{s.classList.toggle("last",i===S.last);s.classList.toggle("err",S.err.has(i)&&i<=S.last);s.classList.toggle("unread",S.last>=0&&i>S.last)});
+  btn("mlast").classList.toggle("sel",S.mode==="last");btn("merr").classList.toggle("sel",S.mode==="err")}
+ const stop=()=>{clearInterval(S.iv);clearInterval(S.cd)};
+ function toMark(){stop();S.ph="mark";btn("early").disabled=true;q("mark").hidden=false;S.mode=S.last>=0?"err":"last";paint()}
+ function begin(){S.ph="run";S.t0=Date.now();btn("early").disabled=false;hint("Lis à voix haute !");
+  S.iv=setInterval(()=>{const el=(Date.now()-S.t0)/1000;q("timer").textContent=Math.ceil(Math.max(0,o.seconds-el));
+   if(el>=o.seconds){S.el=o.seconds;beep();hint("Temps écoulé ! Touche le dernier mot que tu as lu.");toMark()}},100)}
+ function start(){if(S.ph!=="ready")return;S.ph="count";btn("start").disabled=true;let n=3;q("timer").textContent=n;hint("Prépare-toi…");
+  S.cd=setInterval(()=>{n--;if(n>0)q("timer").textContent=n;else{clearInterval(S.cd);q("timer").textContent=o.seconds;begin()}},1000)}
+ function early(){if(S.ph!=="run")return;S.el=(Date.now()-S.t0)/1000;S.last=spans.length-1;hint("Bravo, tu as tout lu ! Touche les mots ratés, puis valide.");toMark();S.mode="err";paint()}
+ function validate(){
+  if(S.last<0){hint("Touche d’abord le dernier mot que tu as lu.");return}
+  const lus=S.last+1,err=[...S.err].filter(i=>i<=S.last).length,sec=Math.max(S.el,5);
+  const mclm=Math.round(Math.max(0,lus-err)*60/sec),mlm=Math.round(lus*60/sec),v=verdict(mclm);
+  S.ph="done";q("mark").hidden=true;
+  q("res").innerHTML=`<div class="fb okb"><span class="big">${mclm}</span> mots lus <b>correctement</b> par minute<br>${lus} mots lus, ${err} erreur${err>1?"s":""}${sec<o.seconds?`, en ${Math.round(sec)} secondes`:""}.<br>${v[0]} ${v[1]}</div><div data-r="extra"></div><p class="row"><button class="opt" data-a="reset">↺ Refaire une mesure</button>${o.listen&&err?'<button class="opt" data-a="hear">🔊 Écouter mes mots ratés</button>':''}</p>`;
+  if(o.onDone)o.onDone({lus,err,mclm,mlm,sec:Math.round(sec)},q("extra"))}
+ host.onclick=e=>{
+  const w=e.target.closest(".w");
+  if(w&&S.ph==="mark"){const i=+w.dataset.i;
+   if(S.mode==="last"){S.last=i;S.mode="err";hint("Maintenant touche les mots ratés (en rouge). Retouche un mot pour l’enlever.")}
+   else if(i<=S.last){S.err.has(i)?S.err.delete(i):S.err.add(i)}
+   paint();return}
+  const a=e.target.closest("[data-a]");if(!a)return;
+  switch(a.dataset.a){case"start":start();break;case"early":early();break;case"reset":stop();mkReader(host,o);break;
+   case"mlast":if(S.ph==="mark"){S.mode="last";paint()}break;case"merr":if(S.ph==="mark"){S.mode="err";paint()}break;case"ok":validate();break;
+   case"hear":sayList([...S.err].filter(i=>i<=S.last).sort((x,y)=>x-y).map(i=>o.items[i].replace(/[«»,.;:!?()\u00a0]/g,"")));break}}
+}
+
+/* ---------- lecture de la semaine ---------- */
+const WEEKS=D.length,wordsOf=t=>t.split(/[ \n]+/).filter(Boolean);
+function weekFor(d){const y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;const w=Math.floor((d-new Date(y,8,1))/(7*864e5))+1;return Math.min(Math.max(w,1),WEEKS)}
+const target=w=>Math.round(115+(w-1)*20/(WEEKS-1));
+$("wsel").innerHTML=D.map(x=>`<option value="${x.w}">Semaine ${x.w} – ${x.t} (niveau ${x.lv})</option>`).join("");
+function renderWeek(){
+ const w=+$("wsel").value,c=D[w-1],n=wordsOf(c.x).length;speechSynthesisStop();
+ const best=Math.max(0,...DB.runs.filter(r=>r.k==="text"&&r.ref===w).map(r=>r.mclm));
+ $("wcard").innerHTML=`<div class="panel" style="margin:.5rem 0"><h3 style="margin-top:0">${esc(c.t)}</h3><p><span class="chip">${c.th==="manga"?"🎌 Esprit manga":"📚 Programme de français"}</span><span class="chip">Niveau ${c.lv} / 4</span><span class="chip">${n} mots</span><span class="chip">🎯 Objectif de la semaine : ${target(w)}</span>${best?`<span class="chip">⭐ Mon record sur ce texte : ${best}</span>`:""}</p></div>`;
+ mkReader($("lhost"),{items:wordsOf(c.x),seconds:60,listen:true,onDone:(r,ex)=>{
+  const prev=Math.max(0,...DB.runs.filter(x=>x.k==="text"&&x.ref===w).map(x=>x.mclm));
+  saveRun({k:"text",ref:w,title:c.t,...r});
+  ex.innerHTML=`<p class="small">${r.mclm>prev&&prev?`📈 Nouveau record sur ce texte (avant : ${prev}).`:""} ${r.mclm>=target(w)?"🎯 Objectif de la semaine atteint !":`Objectif de la semaine : ${target(w)} (il manque ${target(w)-r.mclm}).`}${memOnly?" ⚠️ Ton navigateur ne garde pas les résultats : note-les.":""}</p>`}})}
+function speechSynthesisStop(){try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}$("mplay").disabled=false;$("mstop").disabled=true;$("mstat").textContent=""}
+$("wsel").onchange=renderWeek;$("wnow").onclick=()=>{$("wsel").value=weekFor(new Date());renderWeek()};
+$("mplay").onclick=()=>{const c=D[+$("wsel").value-1];
+ if(!("speechSynthesis" in window)){$("mstat").textContent=noVoice;return}
+ $("mplay").disabled=true;$("mstop").disabled=false;$("mstat").textContent="Écoute et suis des yeux…";
+ say(c.x,.92,ok=>{$("mplay").disabled=false;$("mstop").disabled=true;$("mstat").textContent=ok?"Fini ! À toi de lire.":""})};
+$("mstop").onclick=speechSynthesisStop;
+let fs=1.35;const setFs=v=>{fs=Math.min(2.2,Math.max(1,v));document.documentElement.style.setProperty("--fs",fs+"rem")};
+$("fsm").onclick=()=>setFs(fs-.15);$("fbg").onclick=()=>setFs(fs+.15);
+$("wsel").value=weekFor(new Date());renderWeek();
+
+/* ---------- décodage ---------- */
+const C1="p t b d f v l r m n s j".split(" "),V1=["a","i","o","u","é"];
+const SYL2="chou chan gnon pion fleu prin trou blan quoi gain soin mien coin vaut beau paix brou glin stru spri fron clau plon cran vrai jeun phon guet queu".split(" ");
+const W1="lune rose vélo tapis salade mari sofa tuba robe cube pipe moto métal fumée ruban bébé tomate répare animal figure minute pilote local légume numéro zéro domino sirop tulipe parade salami valise visite limite série pavé".split(" ");
+const W2="chapeau maison chanson montagne fille soleil oiseau bouteille jardin poisson théâtre champion guitare fromage neige orange gâteau cuisine nuage danger éléphant photo quatre écureuil soigner signe magasin voyage rayon bijou joyeux travail feuille champ pointe moineau camion cloche pinceau journal rideau".split(" ");
+const W3="extraordinaire malheureusement imprimante hippopotame anniversaire mystérieusement bibliothèque abominable indépendance architecture laboratoire kangourou chrysanthème expérience découverte immédiatement impossible magnifique aventurier réfrigérateur orchestre philosophie symphonie pharmacien parapluie acrobate hélicoptère enthousiasme ressemblance extraterrestre".split(" ");
+const syl1=()=>pick(C1)+pick(V1);
+function listFor(kind,lev,n){const out=[];
+ const gen=kind==="syl"?(lev==="1"?syl1:()=>pick(SYL2)):kind==="pseudo"?(lev==="1"?()=>syl1()+syl1()+(Math.random()<.4?syl1():""):lev==="2"?()=>pick(SYL2)+pick(["ra","mi","lo","ta","ne","vu"]):()=>pick(SYL2)+pick(SYL2)+"ra"):null;
+ if(gen){while(out.length<n)out.push(gen());return out}
+ const base=lev==="1"?W1:lev==="2"?W2:W3;while(out.length<n)out.push(...shuffle(base));return out.slice(0,n)}
+function renderDec(){const kind=$("dkind").value,lev=$("dlev").value,sec=+$("dsec").value;
+ mkReader($("dhost"),{items:listFor(kind,lev,sec===60?72:40),seconds:sec,listen:kind==="mot",onDone:(r,ex)=>{
+  saveRun({k:"list",ref:`${{syl:"syllabes",mot:"mots",pseudo:"pseudo-mots"}[kind]} niveau ${lev}`,...r});
+  ex.innerHTML=`<p class="small">Résultat enregistré dans « Mes progrès ». Astuce : relis la liste en visant plus de précision avant d’aller plus vite.</p>`}})}
+["dkind","dlev","dsec"].forEach(i=>$(i).onchange=renderDec);renderDec();
+
+/* ---------- mots flash ---------- */
+const F=["le la les un une des et est il elle on nous vous ils elles je tu de du au aux dans pour avec sans sur sous par mais ou où donc car que qui quoi très plus moins tout tous bien mal peu trop si oui non ici là fait dit va ont sont était avait peut veut doit ma ta sa mon ton son".split(" "),
+"aujourd’hui toujours jamais souvent beaucoup ensemble pendant devant derrière autour quelqu’un quelque chaque maintenant ensuite enfin alors pourtant cependant pourquoi comment combien quand depuis avant après entre contre vers chez déjà encore presque seulement longtemps autant assez surtout ailleurs partout dehors dedans dessus dessous voici voilà même autre grand petit premier dernier nouveau ancien vieux jeune".split(" "),
+"femme monsieur oignon second alcool automne août orchestre rythme cheveux œil œuf cœur fusil poêle solennel yacht thym sculpteur asthme hiver février vingt doigt temps corps sept huit seize paon faon sang gens moelle haricot hurler hibou bonhomme rhume rhinocéros pharmacie pharaon chorale chrétien orgue".split(" ")];
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function distract(w,pool){const c=pool.filter(x=>x!==w).map(x=>[lev(w,x)+Math.abs(w.length-x.length)*.3+Math.random()*.5,x]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]);return shuffle(c).slice(0,2)}
+let ftimer=[];
+$("fgo").onclick=()=>{ftimer.forEach(clearTimeout);ftimer=[];const lv=+$("flev").value,ms=+$("fspd").value,list=shuffle(F[lv-1]).slice(0,10),h=$("fhost");let i=0,score=0;
+ const later=(f,t)=>ftimer.push(setTimeout(f,t));
+ function end(){const best=DB.games.flash||0;if(score>best){DB.games.flash=score;persist()}
+  h.innerHTML=`<div class="fb okb"><span class="big">${score} / ${list.length}</span><br>${score>=9?"🏆 Excellent ! Essaie une vitesse plus rapide.":score>=7?"👍 Très bien. Encore un peu et tu passes à la vitesse supérieure.":"💪 Continue : joue avec une vitesse plus tranquille, puis accélère."}</div><p><button class="go" id="fagain">↺ Rejouer</button></p>`;$("fagain").onclick=()=>$("fgo").click()}
+ function round(){if(i>=list.length){end();return}
+  const w=list[i];h.innerHTML=`<p class="mini">Mot ${i+1} / ${list.length} · score ${score}</p><div class="flash" id="fbox" aria-live="polite">+</div><div id="fch"></div>`;
+  later(()=>{$("fbox").textContent=w;later(()=>{$("fbox").textContent="?";
+   const ch=shuffle([w,...distract(w,F[lv-1])]);$("fch").innerHTML=`<p><b>Quel mot as-tu vu ?</b></p><div class="opts">${ch.map(c=>`<button class="opt bigbtn" data-c="${c}">${c}</button>`).join("")}</div>`;
+   $("fch").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;$("fch").onclick=null;const ok=b.dataset.c===w;
+    $("fch").querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.c===w)x.classList.add("ok")});if(!ok)b.classList.add("ko");else score++;
+    $("fbox").textContent=w;i++;later(round,900)}},ms)},500)}
+ round()};
+
+/* ---------- chasse aux sons ---------- */
+const P1=[["pas","bas","p / b"],["pain","bain","p / b"],["poule","boule","p / b"],["tire","dire","t / d"],["dent","tant","d / t"],["cou","goût","k / g"],["car","gare","k / g"],["quand","gant","k / g"],["fin","vin","f / v"],["faux","veau","f / v"],["fer","ver","f / v"],["poisson","poison","s / z"],["cousin","coussin","z / s"],["ruse","russe","z / s"],["manche","mange","ch / j"],["chou","sous","ch / s"],["chat","sa","ch / s"],["loue","roue","l / r"],["lire","rire","l / r"],["long","rond","l / r"],["mon","non","m / n"],["mou","nous","m / n"],["si","su","i / u"],["rit","rue","i / u"],["dit","du","i / u"],["tout","tu","ou / u"],["vous","vue","ou / u"],["pour","pur","ou / u"],["mot","mou","o / ou"],["pot","pou","o / ou"],["sa","seau","a / o"]];
+const P2=[["sang","son","an / on"],["banc","bon","an / on"],["vent","vont","an / on"],["blanc","blond","an / on"],["vent","vin","an / in"],["lin","lent","in / an"],["bon","bain","on / in"],["thon","teint","on / in"],["fond","faim","on / in"],["peur","pour","eu / ou"],["feu","fou","eu / ou"],["deux","doux","eu / ou"],["peu","pot","eu / o"],["eux","eau","eu / o"],["loi","loup","oi / ou"],["moi","mou","oi / ou"],["agneau","anneau","gn / n"],["fille","file","ill / l"],["bille","bile","ill / l"],["paille","pale","ill / l"],["rage","rase","j / z"],["bras","bas","br / b"],["plat","pas","pl / p"],["clou","cou","cl / c"],["grain","gain","gr / g"]];
+$("sgo").onclick=()=>{
+ if(!("speechSynthesis" in window)){$("shost").innerHTML=`<p class="fb kob">${noVoice}</p>`;return}
+ const ps=shuffle($("slev").value==="1"?P1:P2).slice(0,10),h=$("shost");let i=0,lives=3,stars=0,okn=0;
+ function end(){const rank=okn>=9?"🥇 Maître des sons":okn>=7?"🥈 Agent confirmé":okn>=5?"🥉 Agent débutant":"🔰 Apprenti : réessaie !";
+  const best=DB.games.sons||0;if(okn>best){DB.games.sons=okn;persist()}
+  h.innerHTML=`<div class="fb ${lives>0?"okb":"kob"}"><b>${lives>0?"Mission accomplie !":"Mission interrompue : plus de vies."}</b><br><span class="big">${okn} / ${ps.length}</span> bonnes réponses · ⭐ ${stars} sans réécoute<br>${rank}</div><p><button class="go" id="sagain">↺ Nouvelle mission</button></p>`;$("sagain").onclick=()=>$("sgo").click()}
+ function round(){if(i>=ps.length||lives<=0){end();return}
+  const [a,b,c]=ps[i],t=Math.random()<.5?a:b;let rep=0;
+  h.innerHTML=`<p><span class="hearts" aria-label="${lives} vies">${"❤️".repeat(lives)}${"🖤".repeat(3-lives)}</span> · Mission ${i+1} / ${ps.length} · ⭐ ${stars}</p><p class="row"><button class="go bigbtn" id="sp">🔊 Écouter</button><button class="opt" id="ss">🐢 Lentement</button></p><p><b>Quel mot as-tu entendu ?</b></p><div class="opts" id="sch"><button class="opt bigbtn" data-c="${a}">${a}</button><button class="opt bigbtn" data-c="${b}">${b}</button></div><div id="sfb"></div>`;
+  $("sp").onclick=()=>{rep++;say(t,.9)};$("ss").onclick=()=>{rep++;say(t,.55)};say(t,.9);
+  $("sch").onclick=e=>{const x=e.target.closest("button[data-c]");if(!x)return;$("sch").onclick=null;const ok=x.dataset.c===t;
+   $("sch").querySelectorAll("button").forEach(y=>{y.disabled=true;if(y.dataset.c===t)y.classList.add("ok")});
+   if(ok){okn++;if(rep===0)stars++}else{x.classList.add("ko");lives--}
+   $("sfb").innerHTML=`<div class="fb ${ok?"okb":"kob"}">${ok?(rep===0?"✅ Bravo, et ⭐ sans réécoute !":"✅ Bravo !"):"❌ Raté."} Le mot secret était « <b>${t}</b> » (sons : ${c}).</div><p class="row"><button class="opt" id="sh">🔊 Réécouter</button><button class="go" id="snx">Suivant →</button></p>`;
+   $("sh").onclick=()=>say(t,.9);$("snx").onclick=()=>{i++;round()}}}
+ round()};
+
+/* ---------- de l’oral à l’écrit ---------- */
+const G=[["vélo","v_lo","é",["è","ai","er"]],["lune","l_ne","u",["ou","eu","o"]],["robe","r_be","o",["au","eau","ô"]],["mari","mar_","i",["y","ie","ii"]],["tuba","t_ba","u",["ou","eu","o"]],["sofa","s_fa","o",["au","eau","a"]],
+["bateau","bat_","eau",["o","au","ot"]],["auto","_to","au",["o","eau","ô"]],["maison","m_son","ai",["è","e","ei"]],["chanson","chans_","on",["om","an","en"]],["jambon","jamb_","on",["om","an","oin"]],["montagne","monta_e","gn",["ni","nn","ng"]],["fille","f_e","ill",["il","ll","y"]],["poisson","p_sson","oi",["oa","ua","oy"]],["jardin","jard_","in",["ain","ein","un"]],["pain","p_","ain",["in","ein","un"]],["peinture","p_ture","ein",["in","ain","en"]],["vent","v_t","en",["an","em","on"]],["lampe","l_pe","am",["an","em","en"]],["photo","_oto","ph",["f","ff","v"]],["guitare","_itare","gu",["g","j","gh"]],["cirque","cir_e","qu",["c","k","ch"]],["citron","_tron","ci",["si","ssi","sci"]],["garçon","gar_on","ç",["s","c","ss"]],["girafe","_rafe","gi",["ji","ge","gui"]],["fromage","froma_","ge",["j","g","gu"]]];
+const E1="lune rose vélo tapis salade mari sofa tuba robe cube pipe moto".split(" "),E2="chapeau maison chanson montagne fille soleil oiseau jardin poisson photo guitare fromage neige orange bouteille théâtre".split(" ");
+const EP=["Le chat dort sur le tapis.","Mon frère joue au football.","Nous mangeons des pommes rouges.","Les oiseaux chantent dans le jardin.","Ma sœur lit un livre passionnant.","Il fait beau aujourd’hui.","La maîtresse écrit au tableau.","Tu as oublié ton cartable ?"];
+const nz=s=>s.normalize("NFC").replace(/[\u00a0\u202f]/g," ").replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/ ([?!;:])/g,"$1").trim();
+const noacc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+$("ego").onclick=()=>{
+ if(!("speechSynthesis" in window)){$("ehost").innerHTML=`<p class="fb kob">${noVoice}</p>`;return}
+ const mode=$("emode").value,h=$("ehost"),items=mode==="graph"?shuffle(G).slice(0,10):shuffle(mode==="mot1"?E1:mode==="mot2"?E2:EP).slice(0,mode==="phr"?6:10);let i=0,ok=0;
+ function end(){h.innerHTML=`<div class="fb okb"><span class="big">${ok} / ${items.length}</span><br>${ok===items.length?"🏆 Sans faute !":ok>=items.length*.7?"👍 Très bien.":"💪 Recommence : réécoute bien chaque son."}</div><p><button class="go" id="eagain">↺ Rejouer</button></p>`;$("eagain").onclick=()=>$("ego").click()}
+ function round(){if(i>=items.length){end();return}
+  const it=items[i],word=mode==="graph"?it[0]:it;
+  const ctrl=`<p class="row"><button class="go bigbtn" id="ep">🔊 Écouter</button><button class="opt" id="es">🐢 Lentement</button></p>`;
+  const head=`<p class="mini">Question ${i+1} / ${items.length}</p>${ctrl}`;
+  const next=(fb,good)=>{h.querySelector("#efb").innerHTML=`<div class="fb ${good?"okb":"kob"}">${fb}</div><p><button class="go" id="enx">Suivant →</button></p>`;$("enx").onclick=()=>{i++;round()}};
+  if(mode==="graph"){
+   h.innerHTML=head+`<p>Écoute le mot, puis complète : <span class="big" style="letter-spacing:.05em">${it[1].replace("_","<mark>…</mark>")}</span></p><div class="opts">${shuffle([it[2],...it[3]]).map(c=>`<button class="opt bigbtn" data-c="${c}">${c}</button>`).join("")}</div><div id="efb"></div>`;
+   h.querySelector(".opts").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b)return;h.querySelector(".opts").onclick=null;const g=b.dataset.c===it[2];
+    h.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.c===it[2])x.classList.add("ok")});if(!g)b.classList.add("ko");else ok++;
+    next(`${g?"✅ Bravo !":"❌ Pas tout à fait."} Le mot est « <b>${it[0]}</b> » : on écrit « <b>${it[2]}</b> ».`,g)}}
+  else{
+   h.innerHTML=head+`<p>Écris ce que tu entends :</p><p><input type="text" id="ein" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"> <button class="go" id="ev">Vérifier</button></p><div id="efb"></div>`;
+   h.querySelector("#ein").focus();
+   const check=()=>{const v=nz($("ein").value);if(!v)return;$("ev").disabled=true;$("ein").disabled=true;const t=nz(word);let g=false,msg;
+    if(v===t){g=true;ok++;msg=`✅ Bravo ! « <b>${word}</b> »`}
+    else if(v.toLowerCase()===t.toLowerCase())msg=`❌ Presque : vérifie les majuscules. Réponse : « <b>${word}</b> »`;
+    else if(noacc(v.toLowerCase())===noacc(t.toLowerCase()))msg=`❌ Presque : vérifie les accents. Réponse : « <b>${word}</b> »`;
+    else msg=`❌ Pas tout à fait. Tu as écrit « ${esc(v)} ». Réponse : « <b>${word}</b> »`;
+    next(msg,g)};
+   $("ev").onclick=check;$("ein").onkeydown=e=>{if(e.key==="Enter")check()}}
+  const rate=mode==="phr"?.85:.9;
+  $("ep").onclick=()=>say(word,rate);$("es").onclick=()=>say(word,.55);say(word,rate)}
+ round()};
+
+/* ---------- mes progrès ---------- */
+const fmt=t=>new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"});
+function renderProgress(){
+ $("pnote").textContent=memOnly?"⚠️ Ce navigateur ne garde pas les résultats (mode privé ?). Utilise « Copier mon relevé ».":"Tes résultats sont gardés uniquement sur cet appareil, dans ce navigateur. Rien n’est envoyé.";
+ const tx=DB.runs.filter(r=>r.k==="text");
+ if(!tx.length){$("pchart").innerHTML="<p>Pas encore de mesure : fais ta première lecture de la semaine.</p>"}
+ else{const rs=tx.slice(-24),W=560,H=220,pl=34,pr=10,pt=10,pb=24,vals=rs.map(r=>r.mclm),mn=Math.min(60,Math.min(...vals)-10),mx=Math.max(145,Math.max(...vals)+10);
+  const X=i=>pl+(rs.length===1?(W-pl-pr)/2:i*(W-pl-pr)/(rs.length-1)),Y=v=>pt+(mx-v)*(H-pt-pb)/(mx-mn);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe des mots lus correctement par minute" style="width:100%;max-width:${W}px">`;
+  [[120,"fin de CM2 : 120"],[130,"fin de 6e : 130"]].forEach(([v,l])=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/><text x="${pl+2}" y="${Y(v)-3}">${l}</text>`});
+  s+=`<polyline fill="none" stroke="#3b5bdb" stroke-width="3" points="${rs.map((r,i)=>X(i)+","+Y(r.mclm)).join(" ")}"/>`;
+  rs.forEach((r,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(r.mclm)}" r="4" fill="#3b5bdb"><title>Semaine ${r.ref} : ${r.mclm}</title></circle><text x="${X(i)-8}" y="${Y(r.mclm)-8}">${r.mclm}</text>`});
+  $("pchart").innerHTML=s+`</svg><p class="mini">Chaque point est une lecture de texte (mots lus correctement par minute).</p>`}
+ const last=tx.length?tx[tx.length-1].mclm:null,best=tx.length?Math.max(...tx.map(r=>r.mclm)):null,avg=tx.length>=3?Math.round(tx.slice(-3).reduce((a,r)=>a+r.mclm,0)/3):null;
+ $("pstats").innerHTML=tx.length?`<p><span class="chip">Dernière mesure : <b>${last}</b></span><span class="chip">Meilleure : <b>${best}</b></span>${avg?`<span class="chip">Moyenne des 3 dernières : <b>${avg}</b></span>`:""}<span class="chip">${verdict(avg||last)[0]} ${verdict(avg||last)[1]}</span></p><p class="mini">Jeux : mots flash, meilleur score ${DB.games.flash||0}/10 · chasse aux sons, meilleur score ${DB.games.sons||0}/10.</p>`:"";
+ const all=DB.runs.slice(-12).reverse();
+ $("plist").innerHTML=all.length?`<table><thead><tr><th>Date</th><th>Activité</th><th>Mots corrects / min</th><th>Erreurs</th></tr></thead><tbody>${all.map(r=>`<tr><td>${fmt(r.t)}</td><td>${r.k==="text"?"Texte S"+r.ref+" – "+esc(r.title||""):"Liste : "+esc(String(r.ref))}</td><td>${r.mclm}</td><td>${r.err}</td></tr>`).join("")}</tbody></table>`:"<p>Aucune mesure enregistrée.</p>"}
+$("pcopy").onclick=()=>{const t=DB.runs.map(r=>`${new Date(r.t).toLocaleDateString("fr-FR")} – ${r.k==="text"?"Texte semaine "+r.ref+" ("+r.title+")":"Liste "+r.ref} : ${r.mclm} mots corrects/min (${r.lus} lus, ${r.err} erreurs)`).join("\n")||"Aucune mesure.";
+ const ta=$("pta");ta.value=t;ta.hidden=false;ta.select();
+ try{navigator.clipboard.writeText(t).then(()=>{$("pnote").textContent="✅ Relevé copié."},()=>{})}catch(e){}};
+$("pclear").onclick=()=>{if(confirm("Effacer toutes mes mesures sur cet appareil ?")){DB={runs:[],games:{}};persist();$("pta").hidden=true;renderProgress()}};
+
+const hh=location.hash.slice(1);show(TABS.includes(hh)?hh:"lecture");
+
+</script></body></html>
