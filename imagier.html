@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imagier du français - lire et écrire</title>
+<meta name="description" content="Imagier interactif pour élèves allophones : mots du quotidien, lecture, écriture et voix française.">
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--tx:#222;--mut:#666;--ac:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--bd:#dde1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232b;--tx:#eee;--mut:#aaa;--ac:#7c93f5;--ok:#51cf66;--ko:#ff8787;--bd:#363a45}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+.sb{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#1e293b}.sb a{color:#e2e8f0;text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.95rem}.sb a:hover{background:#334155}.sb a.on{background:#fff;color:#1e293b;font-weight:700}
+header{text-align:center;padding:1rem}h1{margin:.2rem;font-size:1.6rem}.src{color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:0 1rem}button{font:inherit;color:var(--tx)}.tabs button,.opt,.go{border:1px solid var(--bd);background:var(--card);padding:.6rem 1rem;border-radius:10px;cursor:pointer}.tabs button.on,.go{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:780px;margin:1rem auto;padding:0 1rem}.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;margin-bottom:1rem}h2{margin-top:0;color:var(--ac)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem}.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;border:2px solid var(--bd);background:var(--card);border-radius:14px;padding:.6rem .3rem;cursor:pointer}.card:hover,.card:focus{border-color:var(--ac)}.card .em{font-size:3.4rem;line-height:1.1}.card .lab{font-size:1.1rem;font-weight:600;text-align:center}.card.hid .lab{visibility:hidden}.card .st{position:absolute;top:2px;right:6px;font-size:.7rem}
+select,input[type=text]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}input[type=text]{font-size:1.3rem;width:min(22rem,100%)}.mini{color:var(--mut);font-size:.92rem}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.6rem 0}.opts button{white-space:normal}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent)}
+.fb{padding:.7rem;border-radius:10px;margin:.6rem 0}.okb{background:color-mix(in srgb,var(--ok) 18%,transparent)}.kob{background:color-mix(in srgb,var(--ko) 18%,transparent)}.big{font-size:2rem;font-weight:700;color:var(--ac)}.bigem{font-size:5rem;line-height:1.1}.bigbtn{font-size:1.5rem;padding:.8rem 1rem}.chip{display:inline-block;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--bd);font-size:.9rem;margin:.15rem}.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}details.f{border:1px solid var(--bd);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}summary{cursor:pointer;color:var(--ac);font-weight:600}.acc{padding:.35rem .55rem;font-size:1.1rem}
+@media print{.sb,header,.tabs,.noprint{display:none!important}.panel{border:0}.card{break-inside:avoid}#lire,#ecrire,#mots,#aide{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="sb" aria-label="Navigation principale">
+<a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="fonctions.html">🔗 Fonctions</a><a href="phrase-complexe.html">🌳 Phrase complexe</a><a href="dnb.html">🎓 Brevet</a><a href="imagier.html" class="on">🖼️ Imagier</a>
+</nav>
+<header><h1>🖼️ Imagier du français</h1><div class="src">Je vois, j’écoute, je lis, j’écris</div></header>
+<nav class="tabs" aria-label="Sections">
+<button id="tab-imagier" class="on">🖼️ L’imagier</button><button id="tab-lire">👀 Je lis</button><button id="tab-ecrire">✍️ J’écris</button><button id="tab-mots">⭐ Mes mots</button><button id="tab-aide">ℹ️ Enseignant</button>
+</nav>
+<main>
+<section id="imagier" class="panel">
+<h2>🖼️ L’imagier</h2><p>Touche une image : tu <b>entends</b> le mot et tu le <b>lis</b>.</p>
+<p class="row noprint"><label>Thème : <select id="ith"></select></label><label><input type="checkbox" id="ihide"> Cacher les mots</label><button class="opt" id="iprint">🖨️ Imprimer</button></p>
+<div id="idet" class="panel noprint" hidden></div><div id="igrid" class="grid"></div>
+</section>
+<section id="lire" class="panel" hidden>
+<h2>👀 Je lis</h2><p>Choisis un jeu. On joue avec 10 mots.</p>
+<p class="row"><label>Thème : <select id="lth"></select></label><label>Jeu : <select id="lmode"><option value="w2i">📖 Mot → image</option><option value="a2i">🔊 Voix → image</option><option value="i2w">🖼️ Image → mot</option></select></label><button class="go" id="lgo">▶ Jouer</button></p><div id="lhost"></div>
+</section>
+<section id="ecrire" class="panel" hidden>
+<h2>✍️ J’écris</h2><p>Regarde l’image, écoute le mot, puis écris-le.</p>
+<p class="row"><label>Thème : <select id="eth"></select></label><label>Étape : <select id="estep"><option value="1">1 – Je copie</option><option value="2">2 – Je complète</option><option value="3">3 – Sans modèle</option></select></label><button class="go" id="ego">▶ Commencer</button></p><div id="ehost"></div>
+</section>
+<section id="mots" class="panel" hidden><h2>⭐ Mes mots</h2><p class="mini" id="mnote"></p><p>⭐ = lire · ⭐⭐ = lire et écrire.</p><div id="mlist"></div><p><button class="opt" id="mclear">🗑 Effacer mes étoiles</button></p></section>
+<section id="aide" class="panel" hidden><h2>ℹ️ Pour l’enseignant</h2><ul><li><b>Public :</b> élèves allophones (FLS), initiation à A1-A2.</li><li><b>Contenu :</b> 187 mots en 15 thèmes, avec article pour apprendre le genre.</li><li><b>Jeux :</b> imagier, lecture et écriture en trois étapes.</li><li><b>Voix :</b> synthèse vocale française de l’appareil.</li><li><b>Étoiles :</b> gardées uniquement dans le navigateur.</li></ul></section>
+</main>
+<script>
+const D=[
+["Mon corps","🖐️",[["l’","œil","👁️"],["l’","oreille","👂"],["le","nez","👃"],["la","bouche","👄"],["la","dent","🦷"],["la","main","✋"],["le","bras","💪"],["la","jambe","🦵"],["le","pied","🦶"],["le","cœur","❤️"]]],
+["La famille","👪",[["la","mère","👩"],["le","père","👨"],["le","frère","👦"],["la","sœur","👧"],["le","bébé","👶"],["la","grand-mère","👵"],["le","grand-père","👴"],["la","famille","👪"],["les","amis","👫"]]],
+["L’école","🏫",[["l’","école","🏫"],["le","livre","📖"],["le","cahier","📓"],["le","stylo","🖊️"],["le","crayon","✏️"],["la","règle","📏"],["les","ciseaux","✂️"],["le","cartable","🎒"],["l’","ordinateur","💻"],["le","professeur","👨‍🏫"]]],
+["La maison","🏠",[["la","maison","🏠"],["la","porte","🚪"],["la","clé","🔑"],["le","lit","🛏️"],["la","chaise","🪑"],["le","canapé","🛋️"],["la","douche","🚿"],["les","toilettes","🚽"],["le","téléphone","📱"],["la","télévision","📺"],["la","cuisine","🍳"]]],
+["Manger et boire","🍎",[["le","pain","🍞"],["l’","eau","💧"],["le","lait","🥛"],["le","fromage","🧀"],["l’","œuf","🥚"],["la","pomme","🍎"],["la","banane","🍌"],["l’","orange","🍊"],["le","raisin","🍇"],["la","carotte","🥕"],["la","tomate","🍅"],["la","pomme de terre","🥔"],["le","riz","🍚"],["la","viande","🥩"],["le","gâteau","🍰"],["la","soupe","🍲"]]],
+["Les vêtements","👕",[["le","t-shirt","👕"],["le","pantalon","👖"],["la","robe","👗"],["les","chaussures","👟"],["les","chaussettes","🧦"],["le","manteau","🧥"],["le","chapeau","🎩"],["la","casquette","🧢"],["les","lunettes","👓"]]],
+["Les animaux","🐾",[["le","chat","🐱"],["le","chien","🐶"],["l’","oiseau","🐦"],["le","poisson","🐟"],["le","cheval","🐴"],["la","vache","🐮"],["la","poule","🐔"],["le","lapin","🐰"],["le","cochon","🐷"],["le","mouton","🐑"]]],
+["La nature et la météo","🌦️",[["le","soleil","☀️"],["la","pluie","🌧️"],["la","neige","❄️"],["le","vent","💨"],["le","nuage","☁️"],["l’","orage","⛈️"],["la","lune","🌙"],["l’","étoile","⭐"],["l’","arbre","🌳"],["la","fleur","🌸"],["la","mer","🌊"],["la","montagne","⛰️"],["le","feu","🔥"]]],
+["La ville et les transports","🚌",[["la","voiture","🚗"],["le","bus","🚌"],["le","train","🚆"],["le","vélo","🚲"],["l’","avion","✈️"],["le","bateau","⛵"],["la","route","🛣️"],["le","feu rouge","🚦"],["le","magasin","🏪"],["l’","hôpital","🏥"],["le","médecin","👨‍⚕️"],["le","médicament","💊"],["la","banque","🏦"],["la","poste","📮"]]],
+["Le temps","⏰",[["l’","heure","⏰"],["le","matin","🌅"],["la","nuit","🌃"],["le","calendrier","📅"],["la","semaine","🗓️"],["","hier","⏪"],["","demain","⏩"],["le","temps","⏳"],["l’","anniversaire","🎂"]]],
+["Les nombres","🔢",[["","un","1️⃣"],["","deux","2️⃣"],["","trois","3️⃣"],["","quatre","4️⃣"],["","cinq","5️⃣"],["","six","6️⃣"],["","sept","7️⃣"],["","huit","8️⃣"],["","neuf","9️⃣"],["","dix","🔟"]]],
+["Les émotions","😊",[["la","joie","😄"],["la","tristesse","😢"],["la","colère","😠"],["la","peur","😨"],["la","surprise","😮"],["la","fatigue","😴"],["l’","amour","💕"],["la","maladie","🤒"],["la","honte","😳"],["l’","ennui","😑"]]],
+["Les idées","💭",[["l’","idée","💡"],["la","paix","🕊️"],["la","liberté","🗽"],["la","justice","⚖️"],["l’","amitié","🤝"],["la","santé","🩺"],["l’","argent","💶"],["le","travail","💼"],["le","rêve","💭"],["la","force","🏋️"],["le","courage","🦁"],["le","respect","🙏"],["le","danger","⚠️"],["la","chance","🍀"],["la","mémoire","🧠"],["la","langue","💬"],["la","culture","🎭"],["le","secret","🤫"],["l’","aide","🆘"],["le","partage","🤲"],["le","mensonge","🤥"],["l’","avenir","🔮"]]],
+["Les verbes","🏃",[["","manger","🍽️"],["","boire","🥤"],["","dormir","🛌"],["","marcher","🚶"],["","courir","🏃"],["","lire","📚"],["","écrire","✍️"],["","parler","🗣️"],["","écouter","🎧"],["","regarder","👀"],["","jouer","⚽"],["","aimer","😍"],["","donner","🎁"],["","ouvrir","🔓"],["","fermer","🔒"],["","chanter","🎤"],["","dessiner","🎨"],["","apprendre","🎓"],["","penser","🤔"],["","acheter","🛒"],["","rire","😂"],["","pleurer","😭"]]],
+["Les contraires","↔️",[["","grand","🐘"],["","petit","🐜"],["","chaud","🥵"],["","froid","🥶"],["","rapide","🐇"],["","lent","🐢"],["","joli","🦋"],["","nouveau","🆕"],["","bon","😋"],["","propre","🧼"],["","haut","🗼"],["","riche","🤑"]]]
+];
+const $=id=>document.getElementById(id),shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ALL=D.flatMap((t,th)=>t[2].map(([a,m,e])=>({a,m,e,th,label:a+(a&&!a.endsWith("’")?" ":"")+m,id:a+" "+m})));
+const TABS=["imagier","lire","ecrire","mots","aide"];
+let DB={w:{}};try{DB=JSON.parse(localStorage.getItem("imagier-v1"))||DB}catch(e){}
+const persist=()=>{try{localStorage.setItem("imagier-v1",JSON.stringify(DB))}catch(e){}};const rec=id=>DB.w[id]||(DB.w[id]={lu:0,ec:0});const stars=id=>{let r=DB.w[id]||{lu:0,ec:0};return(r.lu>=2?1:0)+(r.ec>=1?1:0)};
+const mark=(id,k,ok)=>{let r=rec(id);r[k]=ok?Math.min(5,r[k]+1):Math.max(0,r[k]-1);persist()};
+let frVoice=null;function say(t,rate=.9){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=rate;if(frVoice)u.voice=frVoice;speechSynthesis.speak(u)}
+if("speechSynthesis"in window){let set=()=>{let v=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang));frVoice=v[0]||null};set();speechSynthesis.onvoiceschanged=set}
+function show(id){TABS.forEach(t=>{$(t).hidden=t!==id;$("tab-"+t).classList.toggle("on",t===id)});if(id==="mots")renderMots();history.replaceState(null,"","#"+id)}
+TABS.forEach(t=>$("tab-"+t).onclick=()=>show(t));
+const opts=extra=> (extra?'<option value="todo">⭐ Mes mots à revoir</option><option value="all">Tous les mots</option>':"")+D.map((t,i)=>`<option value="${i}">${t[1]} ${t[0]} (${t[2].length})</option>`).join("");
+$("ith").innerHTML=opts(false);$("lth").innerHTML=opts(true);$("eth").innerHTML=opts(true);
+function pool(v){if(v==="all")return ALL;if(v==="todo"){let p=ALL.filter(w=>stars(w.id)<2);return p.length?p:ALL}return ALL.filter(w=>w.th===+v)}
+function renderGrid(){let th=+$("ith").value,hide=$("ihide").checked;$("idet").hidden=true;$("igrid").innerHTML=ALL.filter(w=>w.th===th).map(w=>`<button class="card${hide?" hid":""}" data-id="${esc(w.id)}"><span class="em">${w.e}</span><span class="lab">${esc(w.label)}</span><span class="st">${"⭐".repeat(stars(w.id))}</span></button>`).join("")}
+$("ith").onchange=renderGrid;$("ihide").onchange=renderGrid;$("iprint").onclick=()=>print();
+$("igrid").onclick=e=>{let b=e.target.closest(".card");if(!b)return;let w=ALL.find(x=>x.id===b.dataset.id);b.classList.remove("hid");say(w.label);$("idet").hidden=false;$("idet").innerHTML=`<div class="row"><span class="bigem">${w.e}</span><div><div class="big">${esc(w.label)}</div><p class="row"><button class="go" id="dw">🔊 Le mot</button><button class="opt" id="ds">🐢 Lentement</button></p></div></div>`;$("dw").onclick=()=>say(w.label);$("ds").onclick=()=>say(w.label,.5)};
+$("lgo").onclick=()=>{let mode=$("lmode").value,list=shuffle(pool($("lth").value)).slice(0,10),h=$("lhost"),i=0,ok=0;if(list.length<4){h.innerHTML="<p>Il faut au moins 4 mots.</p>";return}
+function round(){if(i>=list.length){h.innerHTML=`<div class="fb okb"><span class="big">${ok} / ${list.length}</span><br>${ok>=9?"🏆 Super !":ok>=6?"👍 Très bien !":"💪 Continue !"}</div><p><button class="go" id="lagain">↺ Rejouer</button></p>`;$("lagain").onclick=()=>$("lgo").click();return}
+let w=list[i],base=pool($("lth").value),src=base.length>=4?base:ALL,others=shuffle(src.filter(x=>x.id!==w.id)).slice(0,mode==="i2w"?2:3),o=shuffle([w,...others]);
+let q=mode==="w2i"?`<p class="big">${esc(w.label)}</p>`:mode==="a2i"?`<p><button class="go bigbtn" id="lsay">🔊 Écouter</button></p>`:`<p class="bigem">${w.e}</p>`;
+h.innerHTML=`<p class="mini">${i+1} / ${list.length}</p>${q}<div class="opts">${o.map(x=>`<button class="opt ${mode==="i2w"?"":"bigem"}" data-id="${esc(x.id)}">${mode==="i2w"?esc(x.label):x.e}</button>`).join("")}</div><div id="lfb"></div>`;
+if($("lsay"))$("lsay").onclick=()=>say(w.label);if(mode==="a2i")say(w.label);
+h.querySelector(".opts").onclick=e=>{let b=e.target.closest("button[data-id]");if(!b)return;let good=b.dataset.id===w.id;h.querySelectorAll("button[data-id]").forEach(x=>{x.disabled=true;if(x.dataset.id===w.id)x.classList.add("ok")});if(!good)b.classList.add("ko");else ok++;mark(w.id,"lu",good);say(w.label);$("lfb").innerHTML=`<div class="fb ${good?"okb":"kob"}">${good?"✅ Bravo !":"❌ Pas tout à fait."} ${w.e} <b>${esc(w.label)}</b></div><p><button class="go" id="lnx">Suivant →</button></p>`;$("lnx").onclick=()=>{i++;round()}}}
+round()};
+const NZ=s=>s.normalize("NFC").replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim().toLowerCase(),NOACC=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,""),ACC=["é","è","ê","à","â","ç","î","ï","ô","û","ù","œ","’"];
+function masked(m){let idx=[...m].map((c,i)=>/[a-zàâçéèêëîïôûùœ]/i.test(c)&&i>0?i:-1).filter(i=>i>0),hide=new Set(shuffle(idx).slice(0,Math.max(1,Math.round(idx.length*.45))));return [...m].map((c,i)=>hide.has(i)?"_":c).join(" ").replace(/_ _/g,"_ _")}
+$("ego").onclick=()=>{let step=$("estep").value,list=shuffle(pool($("eth").value)).slice(0,8),h=$("ehost"),i=0,ok=0;
+function round(){if(i>=list.length){h.innerHTML=`<div class="fb okb"><span class="big">${ok} / ${list.length}</span><br>${ok===list.length?"🏆 Parfait !":"👍 Continue à t’entraîner."}</div><p><button class="go" id="eagain">↺ Rejouer</button></p>`;$("eagain").onclick=()=>$("ego").click();return}
+let w=list[i],model=step==="1"?`<p class="big">${esc(w.label)}</p>`:step==="2"?`<p class="big">${esc(masked(w.m))}</p>`:"";
+h.innerHTML=`<p class="mini">${i+1} / ${list.length}</p><p class="bigem">${w.e}</p><p class="row"><button class="go" id="esay">🔊 Écouter</button><button class="opt" id="eslow">🐢 Lentement</button></p>${model}<p><input type="text" id="ein" autocomplete="off"><button class="go" id="ev">Vérifier</button></p><p class="row" id="eacc">${ACC.map(c=>`<button class="opt acc" data-c="${c}">${c}</button>`).join("")}</p><div id="efb"></div>`;
+$("esay").onclick=()=>say(w.label);$("eslow").onclick=()=>say(w.label,.5);say(w.label);$("eacc").onclick=e=>{let b=e.target.closest("[data-c]");if(!b)return;let inp=$("ein"),p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(p);inp.focus()};
+function check(){let v=NZ($("ein").value);if(!v)return;let full=NZ(w.label),bare=NZ(w.m),good=v===full||(w.a&&v===bare),accent=NOACC(v)===NOACC(full)||(w.a&&NOACC(v)===NOACC(bare));let msg=good?`✅ Bravo ! <b>${esc(w.label)}</b>`:accent?`❌ Presque ! Regarde les accents : <b>${esc(w.label)}</b>`:`❌ Le mot est : <b>${esc(w.label)}</b>`;$("ev").disabled=true;$("ein").disabled=true;if(good)ok++;if(step==="3")mark(w.id,"ec",good);say(w.label);$("efb").innerHTML=`<div class="fb ${good?"okb":"kob"}">${msg}</div><p><button class="go" id="enx">Suivant →</button></p>`;$("enx").onclick=()=>{i++;round()}}
+$("ev").onclick=check;$("ein").onkeydown=e=>{if(e.key==="Enter")check()};$("ein").focus()}
+round()};
+function renderMots(){let lus=ALL.filter(w=>stars(w.id)>=1).length,ecr=ALL.filter(w=>stars(w.id)>=2).length;$("mlist").innerHTML=`<p><span class="chip">⭐ ${lus} / ${ALL.length} mots lus</span><span class="chip">⭐⭐ ${ecr} / ${ALL.length} mots écrits</span></p>`+D.map((t,ti)=>{let ws=ALL.filter(w=>w.th===ti),n=ws.filter(w=>stars(w.id)>=2).length;return`<details class="f"><summary>${t[1]} ${esc(t[0])} — ⭐⭐ ${n}/${ws.length}</summary><div class="bar"><i style="width:${Math.round(100*n/ws.length)}%"></i></div><p>${ws.map(w=>`<span class="chip">${w.e} ${esc(w.label)} ${"⭐".repeat(stars(w.id))}</span>`).join("")}</p></details>`}).join("")}
+$("mclear").onclick=()=>{if(confirm("Effacer toutes les étoiles ?")){DB={w:{}};persist();renderMots();renderGrid()}};
+renderGrid();let h=location.hash.slice(1);show(TABS.includes(h)?h:"imagier");
+</script>
+</body>
+</html>
