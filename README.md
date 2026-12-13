@@ -2,12 +2,13 @@
 
 Site statique (HTML/CSS/JS), sans serveur ni collecte de données, publié avec GitHub Pages.
 
-- `index.html` : page d'accueil avec onglets
-- `figures.html` : figures de style
+- `index.html` : page d'accueil
+- `figures.html` : figures de style (mémo, quiz, textes littéraires, surligner)
 - `conjugaison.html` : entraînement à la conjugaison
 - `grammaire.html` : natures grammaticales (leçon, entraînement, évaluation, révision)
-- `fonctions.html` : fonctions grammaticales (leçon, entraînement, évaluation, révision)
+- `fonctions.html` : fonctions grammaticales, cycle 4 (leçon, entraînement, évaluation, révision)
 - `phrase-complexe.html` : phrase simple et phrase complexe (leçon, entraînement, évaluation, révision)
-- `dnb.html` : entraînement pour le brevet des collèges
-- `fluence.html` : fluence de lecture en 6e (mots lus par minute, décodage, mots flash, sons et oral vers écrit)
-- `imagier.html` : lecture, écoute et écriture de 187 mots du quotidien et des idées
+- `dnb.html` : réviser l'épreuve de français du brevet (structure, annales compilées, méthodes, dictée, rédaction, plan)
+- `fluence.html` : fluence de lecture en 6e (texte de la semaine, mots lus par minute, décodage, mots flash, chasse aux sons, oral vers écrit)
+- `imagier.html` : imagier pour élèves allophones (187 mots, images, voix, lecture et écriture en 3 étapes)
+- `orthographe.html` : orthographe de la 6e à la 3e (règles R1 à R19, exercices avec justification, manipulations, évaluation)
