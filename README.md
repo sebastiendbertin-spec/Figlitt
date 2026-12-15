@@ -12,3 +12,5 @@ Site statique (HTML/CSS/JS), sans serveur ni collecte de données, publié avec 
 - `fluence.html` : fluence de lecture en 6e (texte de la semaine, mots lus par minute, décodage, mots flash, chasse aux sons, oral vers écrit)
 - `imagier.html` : imagier pour élèves allophones (187 mots, images, voix, lecture et écriture en 3 étapes)
 - `orthographe.html` : orthographe de la 6e à la 3e (règles R1 à R19, exercices avec justification, manipulations, évaluation)
+- `carnet.html` : carnet de l'élève (résultats sur l'appareil, code résultat)
+- `classe.html` : espace enseignant (tableau de bord à partir des codes résultats, sans serveur)

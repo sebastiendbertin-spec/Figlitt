@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace enseignant : tableau de bord de la classe</title>
+<meta name="description" content="Lire les codes résultats des élèves et obtenir un tableau de bord de la classe, sans compte ni serveur.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--tx:#222;--mut:#666;--ac:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--bd:#dde1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232b;--tx:#eee;--mut:#aaa;--ac:#7c93f5;--ok:#51cf66;--ko:#ff8787;--bd:#363a45}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+.sb{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#1e293b}.sb a{color:#e2e8f0;text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.95rem}.sb a:hover{background:#334155}.sb a.on,.sb a.on:hover{background:#fff;color:#1e293b;font-weight:700}
+header{padding:1rem;text-align:center}h1{margin:.2rem 0;font-size:1.6rem}.src,.mini{color:var(--mut);font-size:.92rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:0 1rem}
+button{font:inherit;color:var(--tx)}.tabs button,.opt,.go{border:1px solid var(--bd);background:var(--card);padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+.tabs button.on,.go{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:780px;margin:1rem auto;padding:0 1rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+h2{margin-top:0;color:var(--ac)}h3{margin:1.4rem 0 .4rem;border-bottom:2px solid var(--bd);padding-bottom:.2rem}h4{margin:.2rem 0}.fam{margin:1.1rem 0 .4rem;color:var(--ac)}
+article{border-left:4px solid var(--ac);padding:.2rem 0 .2rem .9rem;margin:.8rem 0}article p,article ul{margin:.3rem 0}
+mark{background:#ffe066;color:#222;padding:0 .2rem;border-radius:4px}details{margin-top:.4rem}summary{cursor:pointer;color:var(--ac)}
+.sent{font-size:1.4rem;margin:.6rem 0}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;margin:.6rem 0}
+.opt{text-align:left}.opt:hover{border-color:var(--ac)}.opt.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,transparent)}.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 22%,transparent)}
+.fb{padding:.7rem;border-radius:10px;margin:.6rem 0}.okb{background:color-mix(in srgb,var(--ok) 18%,transparent)}.kob{background:color-mix(in srgb,var(--ko) 18%,transparent)}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+select{font:inherit;padding:.4rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:.5rem;text-align:left;vertical-align:top}th{color:var(--ac);white-space:nowrap}
+</style><style>.go{display:inline-block}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}textarea,input[type=text]{font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%}input[type=text]{max-width:14rem}input[type=file]{max-width:100%}
+.rul{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.6rem .9rem;margin:.6rem 0}.rul h3{margin:.1rem 0;border:0}.chip{display:inline-block;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--bd);font-size:.88rem;margin:.1rem .25rem .1rem 0}.chip.warn{background:color-mix(in srgb,var(--ko) 20%,transparent);border-color:var(--ko)}
+table{display:block;max-width:100%;overflow-x:auto;font-size:.92rem}.brow{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}.brow .bl{width:11rem;font-size:.85rem}.brow .bar{flex:1}main{max-width:1100px}
+@media print{.sb,header,.noprint{display:none!important}body{background:#fff}.panel{border:0}}</style></head><body>
+<div class="sb"><a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="fonctions.html">🔗 Fonctions</a><a href="phrase-complexe.html">🌳 Phrase complexe</a><a href="orthographe.html">📝 Orthographe</a><a href="dnb.html">🎓 Brevet</a><a href="fluence.html">📖 Fluence</a><a href="imagier.html">🖼️ Imagier</a><a href="carnet.html">📒 Carnet</a></div>
+<header><h1>👩‍🏫 Espace enseignant</h1><div class="src">Tableau de bord de la classe – tout se calcule sur votre ordinateur</div></header>
+<main>
+<section class="panel noprint">
+<h2>Lire les codes de ma classe</h2>
+<ol><li>Chaque élève crée son <b>code résultat</b> dans <a href="carnet.html">Mon carnet</a> et vous l’envoie (ENT, mail, fichier).</li>
+<li>Collez les codes ci-dessous (un par ligne) ou chargez les fichiers .txt.</li>
+<li>Le tableau se construit sur <b>votre ordinateur</b> : rien n’est envoyé sur Internet.</li></ol>
+<textarea id="kin" rows="6" aria-label="Codes des élèves" placeholder="FC1.xxxxx.xxxxxx&#10;FC1.xxxxx.xxxxxx"></textarea>
+<p class="row"><input type="file" id="kfile" accept=".txt,text/plain" multiple aria-label="Fichiers de codes"> <button class="go" id="kgo">Analyser</button> <label class="f"><input type="checkbox" id="kkeep"> Garder ces codes sur cet ordinateur</label> <button class="opt" id="kclear">🗑 Effacer</button></p>
+<p class="mini">Les codes sont des données d’élèves identifiées par un code que vous seul savez relier à un nom. Ne les publiez pas.</p>
+</section>
+<div id="kmsg"></div>
+<div id="kout" hidden>
+<section class="panel"><h2>La classe en bref</h2><div id="ksum"></div></section>
+<section class="panel"><h2>À retravailler en classe</h2><div id="krules"></div></section>
+<section class="panel"><h2>Les élèves</h2><p class="row noprint"><button class="opt" id="kcsv">⬇️ Exporter en CSV</button><button class="opt" id="kprint">🖨️ Imprimer</button></p><div id="ktab"></div></section>
+</div>
+</main>
+<script type="application/json" id="labels">{"orth":{"R1":"Majuscule et point","R2":"Noms propres","R3":"Écriture des nombres","R4":"Le « m » devant m, b, p","R5":"Le « e » devant deux consonnes","R6":"Élision avec « que » et « si »","R7":"Le mot « toujours »","R8":"La négation complète","R9":"Verbe en -er ou en -é ?","R10":"Les accords dans le groupe nominal","R11":"Accord sujet-verbe et participe passé avec être","R12":"Le complément du nom","R13":"Les homophones grammaticaux","R14":"Participe passé avec avoir (extension)","R15":"Participe passé des verbes pronominaux (extension)","R16":"leur / leurs (extension)","R17":"quelle / qu’elle (extension)","R18":"Homophones de 3e : quand / quant, plutôt / plus tôt, ni / n’y (extension)","R19":"Accord du verbe après « qui » (extension)"},"gram":{"det":"Déterminant","adj":"Adjectif","nom":"Nom","pro":"Pronom","ver":"Verbe","adv":"Adverbe","pre":"Préposition","cco":"Conj. de coordination","csu":"Conj. de subordination","int":"Interjection"},"fonc":{"suj":"Sujet","cod":"COD","coi":"COI","cel":"Compl. essentiel de lieu","cet":"Compl. essentiel de temps","ats":"Attribut du sujet","atcod":"Attribut du COD","cc":"Compl. circonstanciel","epi":"Épithète","cdn":"Compl. du nom","cadj":"Compl. de l’adjectif","app":"Apposition"},"phr":{"simple":"Phrase simple","juxt":"Juxtaposition","coord":"Coordination","rel":"Subordonnée relative","ii":"Interrogative indirecte","comp":"Conjonctive complétive","circ":"Conjonctive circonstancielle","inf":"Infinitive","part":"Participiale"}}</script>
+<script>
+/* ---- codage / décodage du « code résultat » (aucun serveur) ---- */
+const b64u={enc:u8=>{let s="";u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},
+ dec:s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+const fnv=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36).padStart(6,"0").slice(-6)};
+async function pack(obj){const u8=new TextEncoder().encode(JSON.stringify(obj));let tag="FC0",bytes=u8;
+ if(typeof CompressionStream!=="undefined"){try{const cs=new CompressionStream("deflate-raw"),w=cs.writable.getWriter();w.write(u8);w.close();bytes=new Uint8Array(await new Response(cs.readable).arrayBuffer());tag="FC1"}catch(e){bytes=u8;tag="FC0"}}
+ const body=b64u.enc(bytes);return tag+"."+body+"."+fnv(tag+body)}
+async function unpack(code){const m=String(code).trim().match(/^(FC[01])\.([A-Za-z0-9_-]{4,20000})\.([0-9a-z]{6})$/);if(!m)throw new Error("format non reconnu");
+ if(fnv(m[1]+m[2])!==m[3])throw new Error("code abîmé (somme de contrôle)");
+ let bytes=b64u.dec(m[2]);
+ if(m[1]==="FC1"){if(typeof DecompressionStream==="undefined")throw new Error("navigateur trop ancien pour ce code");const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(bytes);w.close();bytes=new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+ return JSON.parse(new TextDecoder().decode(bytes))}
+const dayOf=ms=>Math.floor(ms/864e5);
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const L=JSON.parse(document.getElementById("labels").textContent),T={orth:"Orthographe",gram:"Natures",fonc:"Fonctions",phr:"Phrase complexe"};
+const num=(x,max=1e6)=>Number.isFinite(+x)?Math.max(0,Math.min(max,Math.round(+x))):0;
+const cleanMap=m=>{const o={};if(m&&typeof m==="object")Object.keys(m).slice(0,40).forEach(k=>{if(/^[A-Za-z0-9_]{1,12}$/.test(k)&&Array.isArray(m[k])){const n=num(m[k][1],1e5),ok=Math.min(num(m[k][0],1e5),n);o[k]=[ok,n]}});return o};
+function norm(S){if(!S||S.v!==1)throw new Error("version inconnue");const c=String(S.c||"");if(!/^[A-Z0-9-]{1,12}$/.test(c))throw new Error("code élève invalide");
+ const f=S.f||{};return{c,t:num(S.t,1e5),a:num(S.a,1e5),
+  f:{n:num(f.n),last:num(f.last,400),best:num(f.best,400),w:(Array.isArray(f.w)?f.w:[]).slice(-8).map(w=>[num(w[0],99),num(w[1],400),num(w[2],400)])},
+  d:{n:num((S.d||{}).n),last:num((S.d||{}).last,400)},o:cleanMap(S.o),g:cleanMap(S.g),fo:cleanMap(S.fo),p:cleanMap(S.p),
+  ev:(Array.isArray(S.ev)?S.ev:[]).slice(-8).map(e=>[String(e[0]).slice(0,6),num(e[1],200),num(e[2],200),num(e[3],1e5),num(e[4],9)]),
+  i:[num((S.i||[])[0],187),num((S.i||[])[1],187)],j:{fl:num((S.j||{}).fl,10),so:num((S.j||{}).so,10)}}}
+const pct=m=>{let ok=0,n=0;Object.values(m).forEach(v=>{ok+=v[0];n+=v[1]});return n?{p:Math.round(100*ok/n),n}:null};
+const band=m=>m>=135?"5e":m>=130?"6e":m>=120?"CM2":m>=110?"CM1":m>=90?"prog":m>0?"renf":"–";
+const BAND={ "5e":"≥ 135 (début 5e)","6e":"130–134 (fin 6e)","CM2":"120–129 (fin CM2)","CM1":"110–119 (fin CM1)","prog":"90–109","renf":"< 90 : à renforcer"};
+const weak=(m,lab,k=3)=>Object.entries(m).filter(([,v])=>v[1]>=3&&v[0]/v[1]<.6).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,k).map(([c,v])=>({c,lab:lab[c]||c,p:Math.round(100*v[0]/v[1]),n:v[1]}));
+let ROWS=[];
+function flags(s,today){const f=[],last=s.f.last;
+ if(s.f.n&&last<90)f.push("Fluence < 90");else if(s.f.n&&last<110)f.push("Fluence < 110");
+ const o=pct(s.o);if(o&&o.n>=10&&o.p<50)f.push("Orthographe < 50 %");
+ if(!s.a)f.push("Aucune activité");else if(today-s.a>14)f.push(`Inactif depuis ${today-s.a} j`);
+ return f}
+async function analyse(text){const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),bad=[],by={};
+ for(const [i,ln] of lines.entries()){try{const m=ln.match(/FC[01]\.[A-Za-z0-9_-]+\.[0-9a-z]{6}/);if(!m)throw new Error("format non reconnu");const s=norm(await unpack(m[0]));
+  if(!by[s.c]||by[s.c].t<=s.t){if(by[s.c])bad.push(`Ligne ${i+1} : code ${s.c} en double (le plus récent est gardé).`);by[s.c]=s}else bad.push(`Ligne ${i+1} : code ${s.c} en double (le plus récent est gardé).`)}
+  catch(e){bad.push(`Ligne ${i+1} : ${e.message}.`)}}
+ return{rows:Object.values(by).sort((a,b)=>a.c.localeCompare(b.c)),bad}}
+function show(rows,bad){ROWS=rows;const today=dayOf(Date.now());
+ $("kmsg").innerHTML=bad.length?`<div class="fb kob"><b>${bad.length} remarque(s)</b><ul>${bad.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:"";
+ if(!rows.length){$("kout").hidden=true;return}$("kout").hidden=false;
+ const fl=rows.filter(r=>r.f.n).map(r=>r.f.last).sort((a,b)=>a-b),med=fl.length?(fl.length%2?fl[fl.length>>1]:Math.round((fl[fl.length/2-1]+fl[fl.length/2])/2)):null,cnt={};
+ rows.forEach(r=>{if(r.f.n){const b=band(r.f.last);cnt[b]=(cnt[b]||0)+1}});
+ const need=rows.filter(r=>flags(r,today).length).length;
+ $("ksum").innerHTML=`<p><span class="chip">${rows.length} élève(s)</span><span class="chip">Fluence : médiane ${med??"–"} mots/min (${fl.length} mesures)</span><span class="chip">${need} à suivre</span></p><p class="mini">Repères officiels : 120 en fin de CM2, 130 en fin de 6e.</p>`+
+  Object.keys(BAND).reverse().map(b=>{const n=cnt[b]||0;return `<div class="brow"><span class="bl">${BAND[b]}</span><span class="bar"><i style="width:${fl.length?100*n/fl.length:0}%"></i></span><b>${n}</b></div>`}).join("");
+ const agg={};rows.forEach(r=>{[["orth",r.o],["gram",r.g],["fonc",r.fo],["phr",r.p]].forEach(([pg,m])=>Object.entries(m).forEach(([c,v])=>{const k=pg+":"+c,a=agg[k]=agg[k]||{pg,c,ok:0,n:0,st:0,el:0};a.ok+=v[0];a.n+=v[1];if(v[1]>=3){a.el++;if(v[0]/v[1]<.6)a.st++}}))});
+ const top=Object.values(agg).filter(a=>a.n>=10&&a.el>=2).map(a=>({...a,err:Math.round(100*(1-a.ok/a.n))})).sort((a,b)=>b.st/b.el-a.st/a.el||b.err-a.err).slice(0,8);
+ $("krules").innerHTML=top.length?`<table><thead><tr><th>Domaine</th><th>Règle / notion</th><th>Élèves en difficulté</th><th>Erreurs (classe)</th></tr></thead><tbody>${top.map(a=>`<tr><td>${T[a.pg]}</td><td><b>${esc(a.c)}</b> ${esc((L[a.pg]||{})[a.c]||"")}</td><td>${a.st} / ${a.el}</td><td>${a.err} %</td></tr>`).join("")}</tbody></table><p class="mini">« En difficulté » : moins de 60 % de réussite avec au moins 3 réponses. Classement : part d’élèves en difficulté, puis taux d’erreurs.</p>`:"<p>Pas assez de données pour dégager des règles à retravailler (il faut au moins 10 réponses et 2 élèves).</p>";
+ $("ktab").innerHTML=`<table><thead><tr><th>Code</th><th>Dernière activité</th><th>Fluence</th><th>Orthographe</th><th>Règles à reprendre</th><th>Natures / Fonctions / Phrase</th><th>Imagier</th><th>À suivre</th></tr></thead><tbody>`+rows.map(r=>{
+  const fl_=r.f.n?`<b>${r.f.last}</b> <span class="chip">${band(r.f.last)}</span>${r.f.w.length>1?(r.f.w[r.f.w.length-1][1]>=r.f.w[r.f.w.length-2][1]?" ▲":" ▼"):""}<br><span class="mini">meilleur ${r.f.best} · ${r.f.n} mesures</span>`:"–";
+  const o=pct(r.o),ws=weak(r.o,L.orth).map(w=>`${w.c} (${w.p} %)`).join(", "),g=[pct(r.g),pct(r.fo),pct(r.p)].map(p=>p?p.p+" %":"–").join(" / ");
+  const fg=flags(r,today);return `<tr><th>${esc(r.c)}</th><td>${r.a?`il y a ${Math.max(0,today-r.a)} j`:"–"}</td><td>${fl_}</td><td>${o?o.p+" % ("+o.n+")":"–"}</td><td>${esc(ws)||"–"}</td><td>${g}</td><td>${r.i[0]} ⭐ · ${r.i[1]} ⭐⭐</td><td>${fg.length?fg.map(x=>`<span class="chip warn">${esc(x)}</span>`).join(""):"✓"}</td></tr>`}).join("")+"</tbody></table>"}
+function csv(){const today=dayOf(Date.now()),h=["Code","Jours depuis dernière activité","Fluence dernière","Fluence meilleure","Nb mesures fluence","Orthographe %","Orthographe réponses","Règles à reprendre","Natures %","Fonctions %","Phrase complexe %","Imagier lus","Imagier écrits","À suivre"];
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=ROWS.map(r=>{const o=pct(r.o),a=pct(r.g),b=pct(r.fo),c=pct(r.p);return[r.c,r.a?today-r.a:"",r.f.last||"",r.f.best||"",r.f.n,o?o.p:"",o?o.n:0,weak(r.o,L.orth).map(w=>w.c).join(" "),a?a.p:"",b?b.p:"",c?c.p:"",r.i[0],r.i[1],flags(r,today).join(" + ")].map(q).join(";")});
+ return "\ufeff"+h.map(q).join(";")+"\n"+rows.join("\n")+"\n"}
+$("kgo").onclick=async()=>{const r=await analyse($("kin").value);show(r.rows,r.bad);
+ if($("kkeep").checked){try{localStorage.setItem("classe-v1",$("kin").value)}catch(e){}}};
+$("kfile").onchange=async e=>{let t=$("kin").value;for(const f of e.target.files){if(f.size>200000)continue;t+=(t&&!t.endsWith("\n")?"\n":"")+await f.text()}$("kin").value=t;$("kgo").click()};
+$("kclear").onclick=()=>{$("kin").value="";$("kkeep").checked=false;try{localStorage.removeItem("classe-v1")}catch(e){}show([],[])};
+$("kcsv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));a.download="classe-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove()};
+$("kprint").onclick=()=>window.print();
+try{const k=localStorage.getItem("classe-v1");if(k){$("kin").value=k;$("kkeep").checked=true;$("kgo").click()}}catch(e){}
+</script></body></html>
