@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon carnet – Français collège</title>
+<meta name="description" content="Retrouve tes progrès enregistrés sur cet appareil et partage un code résultat avec ton professeur.">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--tx:#222;--mut:#666;--ac:#3b5bdb;--bd:#dde1ea;--ok:#2b8a3e;--ko:#c92a2a}
+@media(prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232b;--tx:#eee;--mut:#aaa;--ac:#7c93f5;--bd:#363a45;--ok:#51cf66;--ko:#ff8787}}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+.sb{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:.6rem;background:#1e293b}.sb a{color:#e2e8f0;text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-size:.95rem}.sb a:hover{background:#334155}.sb a.on{background:#fff;color:#1e293b;font-weight:700}
+header{text-align:center;padding:1rem}h1{margin:.2rem 0;font-size:1.6rem}.muted{color:var(--mut)}main{max-width:760px;margin:1rem auto;padding:0 1rem}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;margin-bottom:1rem}h2{margin-top:0;color:var(--ac)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}button{font:inherit;padding:.6rem 1rem;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);cursor:pointer}button.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+textarea{display:block;width:100%;min-height:8rem;margin:.7rem 0;font:inherit;padding:.7rem;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);overflow-wrap:anywhere}
+.chip{display:inline-block;padding:.2rem .65rem;border:1px solid var(--bd);border-radius:99px;margin:.15rem}.notice{padding:.75rem;border-radius:9px;background:color-mix(in srgb,var(--ok) 16%,transparent)}.error{padding:.75rem;border-radius:9px;background:color-mix(in srgb,var(--ko) 16%,transparent)}
+</style></head><body>
+<nav class="sb" aria-label="Navigation principale">
+<a href="index.html">🏠 Accueil</a><a href="figures.html">🎭 Figures</a><a href="conjugaison.html">✍️ Conjugaison</a><a href="grammaire.html">🧩 Natures</a><a href="fonctions.html">🔗 Fonctions</a><a href="phrase-complexe.html">🌳 Phrase complexe</a><a href="orthographe.html">📝 Orthographe</a><a href="dnb.html">🎓 Brevet</a><a href="fluence.html">📖 Fluence</a><a href="imagier.html">🖼️ Imagier</a><a href="carnet.html" class="on">📒 Carnet</a></nav>
+<header><h1>📒 Mon carnet</h1><div class="muted">Tes progrès restent dans ce navigateur, sur cet appareil.</div></header>
+<main>
+<section class="panel"><h2>Mes résultats enregistrés</h2><div id="summary"></div><p class="muted">Le carnet rassemble les résultats actuellement enregistrés par les activités Fluence et Imagier. Les autres activités ne conservent pas encore de résultats sur cet appareil.</p><p><a href="fluence.html">Ouvrir Fluence</a> · <a href="imagier.html">Ouvrir l’Imagier</a></p></section>
+<section class="panel"><h2>Mon code résultat</h2><p>Crée un code à transmettre à ton professeur. Il contient uniquement ton code élève et les résultats enregistrés ci-dessus. Il n’est envoyé nulle part automatiquement.</p><div id="message" aria-live="polite"></div><textarea id="result" readonly aria-label="Code résultat"></textarea><p class="row"><button class="primary" id="make">Actualiser mon code</button><button id="copy">Copier le code</button></p><p class="muted">Garde ce code privé et envoie-le uniquement à ton professeur. Les résultats restent sur cet appareil ; effacer les données du navigateur peut les supprimer.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback};
+function studentId(){let id=localStorage.getItem("carnet-id-v1");if(!id){const bytes=new Uint8Array(5);crypto.getRandomValues(bytes);id=Array.from(bytes,b=>"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"[b%36]).join("");localStorage.setItem("carnet-id-v1",id)}return id}
+function collect(){
+ const fluence=read("fluence-v1",{runs:[],games:{}}),imagier=read("imagier-v1",{w:{}});
+ const runs=Array.isArray(fluence.runs)?fluence.runs:[],texts=runs.filter(r=>r&&r.k==="text"&&Number.isFinite(+r.mclm)).sort((a,b)=>(+a.t||0)-(+b.t||0));
+ const words=imagier.w&&typeof imagier.w==="object"?Object.values(imagier.w):[];
+ const readWords=words.filter(w=>w&&Number(w.lu)>=2).length,writeWords=words.filter(w=>w&&Number(w.ec)>=1).length;
+ const last=texts[texts.length-1],best=texts.reduce((n,r)=>Math.max(n,Math.max(0,+r.mclm||0)),0);
+ const today=Math.floor(Date.now()/864e5),lastActivity=Math.max(0,...runs.map(r=>Math.floor((+r.t||0)/864e5)));
+ const hasImagier=words.some(w=>w&&(Number(w.lu)>0||Number(w.ec)>0));
+ const activity=lastActivity|| (hasImagier?today:0);
+ const data={v:1,c:studentId(),t:Date.now(),a:activity,
+  f:{n:texts.length,last:last?Math.round(+last.mclm):0,best,w:texts.slice(-8).map(r=>[String(r.ref||""),Math.round(+r.mclm||0),Math.round(+r.err||0)])},
+  d:{n:0,last:0},o:{},g:{},fo:{},p:{},ev:[],
+  i:[readWords,writeWords],j:{fl:Math.max(0,+((fluence.games||{}).flash)||0),so:Math.max(0,+((fluence.games||{}).sons)||0)}};
+ return{data,runs,texts,readWords,writeWords,best,last};
+}
+function render(){
+ try{
+  const s=collect(),bits=[];
+  if(s.texts.length){bits.push(`<span class="chip">📖 ${s.texts.length} mesure(s) de fluence</span>`,`<span class="chip">Dernière : ${s.last.mclm} mots/min</span>`,`<span class="chip">Record : ${s.best} mots/min</span>`)}
+  else bits.push('<span class="chip">📖 Pas encore de mesure de fluence</span>');
+  bits.push(`<span class="chip">🖼️ ${s.readWords} mot(s) lu(s) · ${s.writeWords} écrit(s) dans l’imagier</span>`);
+  $("summary").innerHTML=bits.join("");
+  return s.data;
+ }catch(e){$("summary").innerHTML=`<p class="error">Impossible de lire les résultats de cet appareil : ${String(e.message||e)}</p>`;throw e}
+}
+const b64u={enc:u8=>{let s="";u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}};
+const checksum=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36).padStart(6,"0").slice(-6)};
+async function encode(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));let payload=bytes,tag="FC0";
+ if(typeof CompressionStream!=="undefined"){try{const cs=new CompressionStream("deflate-raw"),w=cs.writable.getWriter();w.write(bytes);w.close();payload=new Uint8Array(await new Response(cs.readable).arrayBuffer());tag="FC1"}catch(e){payload=bytes;tag="FC0"}}
+ const body=b64u.enc(payload);return `${tag}.${body}.${checksum(tag+body)}`;
+}
+async function update(){
+ $("message").textContent="";$("make").disabled=true;
+ try{$("result").value=await encode(render())}
+ catch(e){$("message").innerHTML=`<p class="error">Le code résultat n’a pas pu être créé : ${String(e.message||e)}</p>`}
+ finally{$("make").disabled=false}
+}
+$("make").onclick=update;
+$("copy").onclick=async()=>{if(!$("result").value){$("message").innerHTML='<p class="error">Crée d’abord ton code résultat.</p>';return}
+ try{await navigator.clipboard.writeText($("result").value);$("message").innerHTML='<p class="notice">Code copié.</p>'}
+ catch(e){$("result").focus();$("result").select();$("message").innerHTML='<p class="notice">Sélectionne le code, puis copie-le avec le raccourci de ton appareil.</p>'}};
+update();
+</script></body></html>
