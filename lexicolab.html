@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexicoLab — Analyse stylistique, lexicométrique et littéraire</title>
+  <!-- Tailwind CSS via CDN (avec styles de repli propres) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices éditoriales Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FBF9F5',
+            ink: '#1E242B',
+            muted: '#5F6B7A',
+            accent: '#1E3A5F',      /* Bleu nuit */
+            burgundy: '#7C2D3A',    /* Bordeaux */
+            gold: '#B48A4E',
+            sage: '#3D6B59',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF9F5;
+      color: #1E242B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .editorial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E1D8;
+      box-shadow: 0 4px 18px -4px rgba(30, 36, 43, 0.05), 0 1px 3px rgba(30, 36, 43, 0.03);
+    }
+
+    .progress-bar {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .word-tag {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .word-tag:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 4px 10px rgba(30, 58, 95, 0.12);
+      z-index: 10;
+    }
+
+    /* Onglets */
+    .tab-btn {
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .tab-btn.active {
+      color: #7C2D3A;
+      background-color: #F7F1F2;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0.75rem;
+      right: 0.75rem;
+      height: 2.5px;
+      border-radius: 999px;
+      background-color: #7C2D3A;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.38s ease forwards;
+    }
+
+    /* Styles d'impression propres (export PDF) */
+    @media print {
+      header, .no-print, #tabNav, footer .print-hide {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      .editorial-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+      }
+      textarea {
+        border: 1px solid #D1D5DB !important;
+      }
+    }
+
+    /* Scrollbar subtile */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F3EFE8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #C8C0B4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A39A8C; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-burgundy/15 selection:text-burgundy">
+
+  <!-- EN-TÊTE -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-[#E6E1D8] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-burgundy text-white flex items-center justify-center font-serif font-bold text-xl shadow-sm shrink-0">
+          L
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink leading-none">
+            Lexico<span class="text-accent italic">Lab</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-muted mt-0.5 font-medium tracking-wide uppercase">
+            Analyse stylistique, lexicométrique &amp; littéraire
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button id="exportTxtBtn" type="button" disabled class="px-3 py-1.5 rounded-lg border border-[#D8D2C6] bg-white text-xs font-medium text-ink hover:border-accent hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Exporter (.txt)
+        </button>
+        <button id="printPdfBtn" type="button" disabled class="px-3 py-1.5 rounded-lg border border-[#D8D2C6] bg-white text-xs font-medium text-ink hover:border-burgundy hover:text-burgundy disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Imprimer / PDF
+        </button>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-sage bg-sage/10 px-2.5 py-1.5 rounded-full font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          100 % local
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ZONE DE SAISIE -->
+    <section class="editorial-card rounded-2xl overflow-hidden no-print">
+      <div class="px-5 sm:px-6 py-4 bg-[#F6F3EC] border-b border-[#E6E1D8] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-lg font-semibold text-ink">Texte à soumettre à l’analyse</h2>
+          <p class="text-xs text-muted">Saisissez ou collez votre corpus, ou chargez l’un des cinq extraits de démonstration.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Exemples :</span>
+          <button type="button" data-example="roman" class="btn-example px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#D8D2C6] bg-white text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer">Roman (dialogues &amp; BIL)</button>
+          <button type="button" data-example="essai" class="btn-example px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#D8D2C6] bg-white text-ink hover:border-accent hover:text-accent transition-colors cursor-pointer">Essai argumentatif</button>
+          <button type="button" data-example="theatre" class="btn-example px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#D8D2C6] bg-white text-ink hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer">Théâtre</button>
+          <button type="button" data-example="poesie" class="btn-example px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#D8D2C6] bg-white text-ink hover:border-gold hover:text-gold transition-colors cursor-pointer">Poésie</button>
+          <button type="button" data-example="journalisme" class="btn-example px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[#D8D2C6] bg-white text-ink hover:border-sage hover:text-sage transition-colors cursor-pointer">Journalisme</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <div class="relative">
+          <textarea
+            id="textInput"
+            rows="7"
+            placeholder="Collez ici un roman, un poème, une scène de théâtre, un essai ou un article de presse..."
+            class="w-full rounded-xl border border-[#D8D2C6] bg-paper/60 p-4 text-sm sm:text-base leading-relaxed font-serif text-ink placeholder:text-stone-400 placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all resize-y"
+          ></textarea>
+          <div id="liveCounter" class="absolute bottom-3 right-3 text-[11px] text-muted bg-white/95 backdrop-blur px-2.5 py-1 rounded-md border border-[#E6E1D8] pointer-events-none tabular-nums">
+            0 mot · 0 caractère
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="analyzeBtn" type="button" class="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold shadow-sm hover:bg-accent/90 active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              Analyser le texte
+            </button>
+            <button id="clearBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#D8D2C6] bg-white text-stone-700 text-sm font-medium hover:bg-stone-50 active:scale-[0.98] transition-all cursor-pointer">
+              Effacer
+            </button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
+            <input id="autoAnalyze" type="checkbox" class="rounded border-stone-300 text-burgundy focus:ring-burgundy" />
+            Analyse instantanée pendant la saisie
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAT VIDE -->
+    <section id="emptyState" class="editorial-card rounded-2xl border-dashed p-10 sm:p-14 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl font-semibold text-ink mb-2">Prêt pour l’étude lexicométrique et littéraire</h3>
+      <p class="text-sm text-muted max-w-xl mx-auto leading-relaxed">
+        Cliquez sur l’un des 5 exemples ci-dessus ou collez votre propre texte, puis lancez <strong class="text-ink">« Analyser le texte »</strong> pour obtenir les indices de richesse lexicale, les champs lexicaux dominants, les figures de style, les temps verbaux, les types de discours, la focalisation et le genre probable.
+      </p>
+    </section>
+
+    <!-- TABLEAU DE BORD DES RÉSULTATS -->
+    <div id="resultsDashboard" class="hidden space-y-6">
+
+      <!-- NAVIGATION PAR ONGLETS -->
+      <nav id="tabNav" class="editorial-card rounded-2xl p-1.5 flex flex-wrap gap-1 no-print sticky top-[72px] z-30 bg-white/95 backdrop-blur">
+        <button type="button" data-tab="overview" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm text-muted hover:text-ink cursor-pointer">Vue d’ensemble</button>
+        <button type="button" data-tab="lexicon" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-muted hover:text-ink cursor-pointer">Lexique &amp; Rythme</button>
+        <button type="button" data-tab="rhetoric" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-muted hover:text-ink cursor-pointer">Rhétorique &amp; Figures</button>
+        <button type="button" data-tab="grammar" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-muted hover:text-ink cursor-pointer">Temps &amp; Discours</button>
+        <button type="button" data-tab="diagnostic" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-muted hover:text-ink cursor-pointer">Diagnostic littéraire</button>
+      </nav>
+
+      <!-- =========================================================
+           ONGLET 1 : VUE D'ENSEMBLE
+           ========================================================= -->
+      <div id="panel-overview" class="tab-panel space-y-6 animate-fade">
+        <!-- KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Mots (Tokens)</p>
+            <p id="kpiWords" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1 tabular-nums">0</p>
+            <p id="kpiChars" class="text-[11px] text-muted mt-1">0 caractères</p>
+          </div>
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Vocabulaire unique</p>
+            <p id="kpiTypes" class="font-serif text-2xl sm:text-3xl font-bold text-accent mt-1 tabular-nums">0</p>
+            <p class="text-[11px] text-muted mt-1">formes (types)</p>
+          </div>
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Diversité (TTR)</p>
+            <p id="kpiTTR" class="font-serif text-2xl sm:text-3xl font-bold text-sage mt-1 tabular-nums">0%</p>
+            <p id="kpiGuiraud" class="text-[11px] text-muted mt-1">Guiraud : 0</p>
+          </div>
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Long. moy. phrase</p>
+            <p id="kpiAvgSentence" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mt-1 tabular-nums">0</p>
+            <p id="kpiSentences" class="text-[11px] text-muted mt-1">0 phrases</p>
+          </div>
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Long. moy. mot</p>
+            <p id="kpiAvgWord" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1 tabular-nums">0</p>
+            <p class="text-[11px] text-muted mt-1">lettres / mot</p>
+          </div>
+          <div class="editorial-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Hapax</p>
+            <p id="kpiHapax" class="font-serif text-2xl sm:text-3xl font-bold text-gold mt-1 tabular-nums">0</p>
+            <p id="kpiHapaxPct" class="text-[11px] text-muted mt-1">0% des types</p>
+          </div>
+        </div>
+
+        <!-- Synthèse des grandes dominantes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-burgundy">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Genre probable</p>
+            <p id="sumGenre" class="font-serif text-xl font-bold text-burgundy mt-1">—</p>
+            <p id="sumGenreSub" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+          </div>
+          <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-accent">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Focalisation</p>
+            <p id="sumFocalisation" class="font-serif text-xl font-bold text-accent mt-1">—</p>
+            <p id="sumFocalisationSub" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+          </div>
+          <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-gold">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Registre dominant</p>
+            <p id="sumRegister" class="font-serif text-xl font-bold text-gold mt-1">—</p>
+            <p id="sumRegisterSub" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+          </div>
+          <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-sage">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Champ lexical n°1</p>
+            <p id="sumField" class="font-serif text-xl font-bold text-sage mt-1">—</p>
+            <p id="sumFieldSub" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Résumé éditorial automatique -->
+        <div class="editorial-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-serif text-lg font-semibold text-ink">Synthèse stylistique générale</h3>
+            <span class="text-[11px] font-medium text-muted bg-[#F6F3EC] px-2.5 py-1 rounded-full">Généré localement</span>
+          </div>
+          <p id="executiveSummary" class="font-serif text-sm sm:text-base text-ink/90 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           ONGLET 2 : LEXIQUE & RYTHME
+           ========================================================= -->
+      <div id="panel-lexicon" class="tab-panel hidden space-y-6 animate-fade">
+        <!-- Graphique du rythme des phrases -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ink">Rythme &amp; longueur des phrases</h3>
+              <p class="text-xs text-muted mt-0.5">Nombre de mots par phrase (ligne pointillée bordeaux : moyenne).</p>
+            </div>
+            <div id="sentenceStatsRow" class="flex flex-wrap gap-2 text-xs text-muted"></div>
+          </div>
+          <div class="w-full overflow-x-auto pb-2">
+            <div id="sentenceChartContainer" class="min-w-[320px]"></div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Nuage de mots interactif -->
+          <section class="lg:col-span-6 editorial-card rounded-2xl p-5 sm:p-6 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink">Nuage de mots pondéré</h3>
+                <p class="text-xs text-muted">Mots pleins (hors mots-outils). Cliquez sur un mot pour voir son compte.</p>
+              </div>
+              <span id="cloudBadge" class="text-[11px] font-semibold text-burgundy bg-burgundy/10 px-2.5 py-1 rounded-full hidden"></span>
+            </div>
+            <div id="wordCloud" class="flex-1 min-h-[280px] flex flex-wrap items-center justify-center content-center gap-x-3 gap-y-2.5 p-4 rounded-xl bg-paper border border-[#E6E1D8]"></div>
+          </section>
+
+          <!-- Tableau des 20 mots les plus fréquents -->
+          <section class="lg:col-span-6 editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink">Top 20 des fréquences</h3>
+                <p class="text-xs text-muted">Filtrable instantanément par mot.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="freqFilter" type="search" placeholder="Filtrer un mot..." class="px-2.5 py-1.5 text-xs rounded-lg border border-[#D8D2C6] bg-paper/60 focus:outline-none focus:border-accent w-32 sm:w-36" />
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink cursor-pointer select-none whitespace-nowrap">
+                  <input id="toggleStopWords" type="checkbox" class="rounded border-stone-300 text-accent focus:ring-accent" />
+                  Mots-outils
+                </label>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="sticky top-0 bg-[#F6F3EC] text-muted uppercase text-[10px] tracking-wider">
+                  <tr>
+                    <th class="py-2 px-2 rounded-tl-lg">#</th>
+                    <th class="py-2 px-2">Terme</th>
+                    <th class="py-2 px-2 text-right">Occ.</th>
+                    <th class="py-2 px-2 text-right rounded-tr-lg">Part</th>
+                  </tr>
+                </thead>
+                <tbody id="freqTableBody" class="divide-y divide-[#EFECE6]"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           ONGLET 3 : RHÉTORIQUE & FIGURES
+           ========================================================= -->
+      <div id="panel-rhetoric" class="tab-panel hidden space-y-6 animate-fade">
+        <!-- Champs lexicaux dominants -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+          <div class="mb-5">
+            <h3 class="font-serif text-xl font-semibold text-ink">Champs lexicaux dominants (Top 5)</h3>
+            <p class="text-xs text-muted mt-0.5">Détection parmi 10 dictionnaires thématiques enrichis (Nature, Émotions, Temps, Corps, Pensée, Lumière/Obscurité, Mouvement, Ville/Espace, Pouvoir/Société, Destin/Mort).</p>
+          </div>
+          <div id="lexicalFieldsContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- Figures de style -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+          <div class="mb-5">
+            <h3 class="font-serif text-xl font-semibold text-ink">Figures de style repérées</h3>
+            <p class="text-xs text-muted mt-0.5">Repérage heuristique des procédés rhétoriques et sonores avec citations d’extraits du texte.</p>
+          </div>
+          <div id="figuresGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           ONGLET 4 : TEMPS & DISCOURS
+           ========================================================= -->
+      <div id="panel-grammar" class="tab-panel hidden space-y-6 animate-fade">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Temps verbaux -->
+          <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h3 class="font-serif text-xl font-semibold text-ink">Temps verbaux utilisés</h3>
+            <p class="text-xs text-muted mt-0.5 mb-5">Répartition estimée par morphologie et auxiliaires (Présent, Imparfait, Passé simple, Passé composé, Futur, Conditionnel, Subjonctif).</p>
+            <div id="tensesContainer" class="space-y-3.5"></div>
+          </section>
+
+          <!-- Types de discours (paroles rapportées) -->
+          <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h3 class="font-serif text-xl font-semibold text-ink">Types de discours (paroles rapportées)</h3>
+            <p class="text-xs text-muted mt-0.5 mb-5">Estimation en pourcentage entre discours direct, indirect, indirect libre et narrativisé.</p>
+            <div id="speechStackedBar" class="w-full h-4 rounded-full overflow-hidden flex bg-stone-100 mb-5"></div>
+            <div id="speechTypesContainer" class="space-y-3.5"></div>
+          </section>
+        </div>
+
+        <!-- Registres de langue -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+          <h3 class="font-serif text-xl font-semibold text-ink">Registres de langue</h3>
+          <p class="text-xs text-muted mt-0.5 mb-5">Répartition estimée entre Soutenu, Courant et Familier, avec les marqueurs repérés.</p>
+          <div id="registersContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           ONGLET 5 : DIAGNOSTIC LITTÉRAIRE
+           ========================================================= -->
+      <div id="panel-diagnostic" class="tab-panel hidden space-y-6 animate-fade">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Focalisation -->
+          <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink">Focalisation (point de vue)</h3>
+                <p class="text-xs text-muted mt-0.5">Diagnostic principal et indice de confiance.</p>
+              </div>
+              <span id="focalBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent whitespace-nowrap">—</span>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-muted">Indice de confiance</span>
+                <span id="focalConfLabel" class="text-accent font-semibold">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+                <div id="focalConfBar" class="h-full bg-accent rounded-full progress-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div id="focalScores" class="grid grid-cols-3 gap-2 text-center mb-4"></div>
+            <div class="bg-paper rounded-xl border border-[#E6E1D8] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">Indices linguistiques justificatifs</p>
+              <ul id="focalIndices" class="space-y-1.5 text-xs text-ink list-disc list-inside"></ul>
+            </div>
+          </section>
+
+          <!-- Genre littéraire probable -->
+          <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink">Genre littéraire probable</h3>
+                <p class="text-xs text-muted mt-0.5">Scores calculés selon la structure, le lexique et la syntaxe.</p>
+              </div>
+              <span id="genreBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy/10 text-burgundy whitespace-nowrap">—</span>
+            </div>
+            <div id="genreScoresContainer" class="space-y-3.5 mb-4"></div>
+            <div class="bg-paper rounded-xl border border-[#E6E1D8] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">Critères structurels détectés</p>
+              <ul id="genreIndices" class="space-y-1.5 text-xs text-ink list-disc list-inside"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-[#E6E1D8] bg-white mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <span><strong>LexicoLab</strong> — Atelier d’analyse stylistique, lexicométrique et littéraire.</span>
+      <span>Note : l’analyse heuristique fonctionne 100 % en local dans votre navigateur, sans envoi de données.</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MOTEUR D'ANALYSE JAVASCRIPT PUR
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. EXEMPLES INTÉGRÉS (5 GENRES)
+       --------------------------------------------------------------------- */
+    const EXAMPLES = {
+      roman: `Julien s’arrêta près de la fenêtre battue par la pluie et regarda la cour déserte. Il sentait son cœur battre lourdement dans sa poitrine. Pourquoi avait-il promis de revenir dans cette maison oubliée ? Il ne savait plus s’il éprouvait de la colère ou seulement une immense fatigue.
+« Tu ne devrais pas rester ici toute la nuit, lui dit Claire à voix basse.
+— Où veux-tu que j’aille ? » répondit-il en haussant les épaules.
+Elle lui assura qu’il trouverait encore une chambre à l’auberge du port, puis elle évoqua longuement leur enfance perdue. Il songea que rien ne serait plus jamais comme avant ; le silence, l’ombre, la poussière semblaient déjà tout engloutir.`,
+
+      essai: `Considérant que la liberté d’expression constitue le socle indispensable de toute société démocratique, il convient néanmoins d’en rappeler les limites légitimes. En effet, le droit ne saurait tolérer que la parole devienne un instrument de haine ou d’atteinte à la dignité humaine. Par conséquent, le législateur doit établir un équilibre rigoureux entre la protection des convictions individuelles et la préservation de l’ordre public. Toutefois, cette régulation exige une vigilance constante : restreindre excessivement le débat affaiblirait la citoyenneté, tandis que renoncer à toute règle exposerait les plus vulnérables. Dès lors, la raison et la responsabilité demeurent essentielles pour garantir un dialogue loyal.`,
+
+      theatre: `SCÈNE III — Une salle d’attente éclairée d’une lumière pâle.
+
+CLAIRE (s’approchant de la table) : Vous savez parfaitement ce que vous faites ! Pourquoi feindre encore l’ignorance ?
+MARC (sans lever les yeux) : Je ne feins rien, Claire. J’observe le silence.
+CLAIRE : Le silence ? C’est un mensonge commode ! Vous avez promis de parler devant le conseil.
+MARC (se levant brusquement) : Et que dirais-je ? La vérité n’est point une arme que l’on jette à la légère !
+CLAIRE : Elle vaut mieux que votre lâcheté. Regardez-moi donc !`,
+
+      poesie: `Sous la lune pâle et tremblante,
+Le vent murmure sur l’eau noire,
+Comme un soupir de l’ombre errante
+Qui veille au seuil de ma mémoire.
+
+Ô nuit profonde, ô nuit sereine,
+Rends-moi la lumière perdue,
+Le rire doux, l’étoile pleine,
+La flamme vive et défendue.
+
+Le temps s’écoule, et le silence
+Endort mon cœur lassé de pleurs ;
+L’hiver revient, la neige danse
+Sur le tombeau de nos ardeurs.`,
+
+      journalisme: `Le conseil municipal a adopté mardi soir un nouveau plan de mobilité urbaine pour la période 2027-2032. Ce projet prévoit la création de vingt-cinq kilomètres de pistes cyclables supplémentaires ainsi que le déploiement de douze rames de tramway à haute capacité. Selon les chiffres publiés par la métropole, la fréquentation des transports en commun a progressé de 14 % en deux ans. Les travaux débuteront au printemps dans le secteur nord. Interrogée à l’issue du vote, la maire a déclaré que le budget total s’élève à 42 millions d’euros, financés conjointement par la ville, la région et l’État.`
+    };
+
+    /* ---------------------------------------------------------------------
+       2. RESSOURCES LINGUISTIQUES & DICTIONNAIRES
+       --------------------------------------------------------------------- */
+    const STOP_WORDS = new Set([
+      'le','la','les','l','un','une','des','du','de','d','au','aux','à','en','dans','par','pour','sur','sous','vers','avec','sans','chez','entre','contre','selon','depuis','pendant','avant','après','hors',
+      'et','ou','mais','donc','or','ni','car','que','qu','qui','quoi','dont','où','si','comme','quand','lorsque','puisque','quoique','tandis',
+      'ce','cet','cette','ces','c','ça','celui','celle','ceux','celles','mon','ton','son','ma','ta','sa','mes','tes','ses','notre','votre','leur','nos','vos','leurs',
+      'je','j','tu','il','elle','on','nous','vous','ils','elles','me','m','te','t','se','s','lui','y','en','moi','toi','soi','eux',
+      'ne','n','pas','plus','moins','très','bien','mal','peu','trop','tout','tous','toute','toutes','autre','autres','même','mêmes','aussi','encore','déjà','jamais','toujours','rien','personne',
+      'est','sont','été','être','suis','es','sommes','êtes','était','étaient','sera','seront','serait','soit','soient',
+      'a','ai','as','avons','avez','ont','avait','avaient','aura','auront','aurait','eu','avoir','fait','faire','peut','peuvent','doit','doivent','sait','savent','va','vont','non','oui'
+    ]);
+
+    const LEXICAL_FIELDS = {
+      'Nature & éléments': ['eau','mer','ciel','vent','pluie','neige','soleil','lune','étoile','étoiles','arbre','arbres','forêt','fleur','fleurs','feuille','feuilles','feuillage','feuillages','rivière','canal','terre','pierre','montagne','saison','hiver','été','printemps','automne','flamme','feu','orage','mer','rivage','rivages','saule','saules','brume','nuage','air','nature'],
+      'Émotions & sentiments': ['cœur','coeur','âme','amour','haine','joie','peine','tristesse','colère','peur','angoisse','mélancolie','douleur','bonheur','espoir','désespoir','pleur','pleurs','larme','larmes','soupir','désir','passion','tendresse','fatigue','lassé','ardeur','ardeurs','silence','calme','inquiétude','souffrance','honte','orgueil','lâcheté','doute','regret'],
+      'Temps & mémoire': ['temps','nuit','jour','matin','soir','mardi','heure','heures','année','années','an','ans','siècle','passé','futur','présent','mémoire','souvenir','souvenirs','enfance','autrefois','toujours','jamais','instant','moment','attente','période','printemps','siècles','éternité','toujours','oubli','oubliée'],
+      'Corps & sensations': ['main','mains','yeux','œil','voix','poitrine','visage','tête','bouche','lèvre','lèvres','corps','sang','peau','bras','épaule','épaules','froid','chaud','pâle','doux','douce','sombre','lumière','bruit','silence','battre','sentir','regarder','écouter','toucher','souffle','murmure','cri','frémissement'],
+      'Pensée & intellect': ['pensée','esprit','raison','idée','idées','vérité','mensonge','secret','doute','savoir','comprendre','songer','réfléchir','juger','conscience','dignité','vigilance','équilibre','dialogue','débat','conviction','convictions','ignorance','preuve','sens','philosophie','analyse','question','réponse'],
+      'Lumière & obscurité': ['lumière','clarté','ombre','ombres','nuit','noir','noire','pâle','soleil','lune','étoile','étoiles','flamme','feu','éclat','briller','éclairé','éclairée','obscurité','ténèbres','brouillard','étincelle','sombre','lumineux','aube','crépuscule','reflet'],
+      'Mouvement & action': ['aller','venir','revenir','marcher','courir','approcher','lever','entrer','sortir','arrêter','jeter','tomber','danser','écouler','débuter','avancer','fuir','porter','prendre','donner','ouvrir','fermer','hausser','glisser','franchir','progresser','déploiement'],
+      'Ville & espace': ['ville','rue','maison','chambre','fenêtre','table','salle','porte','cour','port','auberge','gare','secteur','quartier','métropole','piste','pistes','tramway','transport','transports','mobilité','urbaine','espace','monde','seuil','lieu','région','pays','toit','murs'],
+      'Pouvoir & société': ['droit','loi','législateur','conseil','état','république','société','démocratique','citoyenneté','liberté','public','publique','ordre','municipal','maire','budget','euros','vote','règle','régulation','responsabilité','projet','plan','financé','financés','arme','pouvoir','peuple','justice'],
+      'Destin & mort': ['mort','tombeau','tombe','fin','ruine','poussière','perdu','perdue','oubli','oubliée','destin','fatal','éternel','adieu','éteint','engloutir','effacer','déserte','vide','chute','ombre','néant','abîme','sacrifice','fatum']
+    };
+
+    const REGISTER_MARKERS = {
+      soutenu: ['néanmoins','toutefois','cependant','considérant','dès lors','par conséquent','point','guère','saurait','demeure','demeurent','convenance','convient','feindre','lassé','ardeur','ardeurs','tombeau','sereine','pâle','errante','ô','autrefois','lorsque','puisque','quoique','tandis','certes','naguère','dorénavant','subtile','équivoque','vigilance','dignité','législateur','déclarer','adopté'],
+      familier: ['truc','machin','vachement','carrément','super','sympa','bosser','bouffer','crever','flic','mec','meuf','bagnole','frangin','foutre','putain','merde','choper','kiffer','galère','dingue','ouf','trop cool','bizarre','gamin','pote','flemme','boulot','baraques','piquer']
+    };
+
+    const ANTONYM_PAIRS = [
+      ['lumière','ombre'], ['lumière','nuit'], ['jour','nuit'], ['vie','mort'],
+      ['amour','haine'], ['joie','peine'], ['joie','tristesse'], ['vérité','mensonge'],
+      ['silence','bruit'], ['silence','cri'], ['silence','parole'], ['liberté','ordre'],
+      ['grand','petit'], ['doux','dur'], ['chaud','froid'], ['plein','vide'],
+      ['commencer','finir'], ['début','fin'], ['forcer','renoncer'], ['restreindre','protéger'],
+      ['force','faiblesse'], ['courage','lâcheté'], ['vrai','faux'], ['clair','sombre'],
+      ['passé','futur'], ['venir','partir'], ['monter','descendre'], ['tout','rien']
+    ];
+
+    const HYPERBOLE_WORDS = ['immense','infini','infinie','jamais','toujours','tout','absolument','totalement','excessivement','parfaitement','terrible','effroyable','incroyable','extraordinaire','mille','millions','énorme','gigantesque','supême','suprême','entière','éternel','éternelle','indispensable'];
+    const SPEECH_VERBS = ['dit','dis','disait','dirent','répondit','répond','répondre','demanda','demande','cria','crie','murmura','murmure','soupira','souffle','ajouta','ajoutait','déclara','déclare','assura','assure','indiqua','indique','affirma','affirme','expliqua','explique','interrogea','annonça','évoqua','rappela','avoua','jura','promit'];
+    const NARRATIVIZED_VERBS = ['évoqua','raconta','expliqua','résuma','rappela','avoua','promit','jura','mentionna','rapporta','confia','signala','discuta','parla'];
+    const PERCEPTION_VERBS = ['sentait','sent','sentir','voyait','voit','regarda','regardait','écouta','écoutait','entendit','entendait','savait','sait','pensait','pense','songea','songeait','éprouvait','éprouve','craignait','espérait','comprit','comprenait','ressentait','semblait','paraissait','observait'];
+    const LOGICAL_CONNECTORS = ['en effet','par conséquent','dès lors','néanmoins','toutefois','cependant','pourtant','ainsi','alors','donc','car','or','mais','tandis que','considérant','puisque','bien que'];
+
+    /* ---------------------------------------------------------------------
+       3. UTILITAIRES DE BASE
+       --------------------------------------------------------------------- */
+    const $ = id => document.getElementById(id);
+
+    function tokenizeWords(text) {
+      const normalized = text.replace(/[’']/g, "' ");
+      const matches = normalized.toLowerCase().match(/[a-zàâäéèêëîïôöùûüÿçœæ]+/gi);
+      return matches ? matches.filter(w => w.length > 0) : [];
+    }
+
+    function splitSentences(text) {
+      const raw = text
+        .replace(/\r?\n+/g, ' ')
+        .split(/(?<=[.!?…])\s+/)
+        .map(s => s.trim())
+        .filter(s => /[a-zàâäéèêëîïôöùûüÿçœæ0-9]/i.test(s));
+      return raw.length ? raw : (text.trim() ? [text.trim()] : []);
+    }
+
+    function splitLines(text) {
+      return text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+    }
+
+    function clamp(v, min = 0, max = 100) {
+      return Math.max(min, Math.min(max, Math.round(v)));
+    }
+
+    function truncate(str, max = 110) {
+      return str.length > max ? str.slice(0, max).trim() + '…' : str;
+    }
+
+    /* ---------------------------------------------------------------------
+       4. MOTEUR D'ANALYSE COMPLET
+       --------------------------------------------------------------------- */
+    function analyzeText(rawText) {
+      const text = rawText.trim();
+      if (!text) return null;
+
+      const words = tokenizeWords(text);
+      const totalWords = words.length;
+      if (totalWords === 0) return null;
+
+      const totalChars = text.length;
+      const sentences = splitSentences(text);
+      const lines = splitLines(text);
+      const sentenceLengths = sentences.map(s => tokenizeWords(s).length).filter(n => n > 0);
+      const totalSentences = Math.max(1, sentenceLengths.length);
+
+      const avgSentenceLength = totalWords / totalSentences;
+      const avgWordLength = words.reduce((a, w) => a + w.length, 0) / totalWords;
+
+      // Fréquences & Hapax
+      const freqAll = new Map();
+      const freqContent = new Map();
+      for (const w of words) {
+        freqAll.set(w, (freqAll.get(w) || 0) + 1);
+        if (!STOP_WORDS.has(w) && w.length > 1) {
+          freqContent.set(w, (freqContent.get(w) || 0) + 1);
+        }
+      }
+      const uniqueTypes = freqAll.size;
+      const ttr = (uniqueTypes / totalWords) * 100;
+      const guiraud = uniqueTypes / Math.sqrt(totalWords);
+      let hapaxCount = 0;
+      freqAll.forEach(c => { if (c === 1) hapaxCount++; });
+      const hapaxPct = (hapaxCount / uniqueTypes) * 100;
+
+      // --- A. CHAMPS LEXICAUX ---
+      const fieldResults = [];
+      let totalFieldHits = 0;
+      for (const [fieldName, vocab] of Object.entries(LEXICAL_FIELDS)) {
+        const vocabSet = new Set(vocab);
+        const found = new Map();
+        let count = 0;
+        for (const w of words) {
+          if (vocabSet.has(w)) {
+            count++;
+            found.set(w, (found.get(w) || 0) + 1);
+          }
+        }
+        if (count > 0) {
+          totalFieldHits += count;
+          fieldResults.push({
+            name: fieldName,
+            count,
+            words: [...found.entries()].sort((a, b) => b[1] - a[1]).map(([w]) => w).slice(0, 8)
+          });
+        }
+      }
+      fieldResults.sort((a, b) => b.count - a.count);
+      const topFields = fieldResults.slice(0, 5).map(f => ({
+        ...f,
+        pct: totalFieldHits > 0 ? Math.round((f.count / totalFieldHits) * 100) : 0
+      }));
+
+      // --- B. FIGURES DE STYLE ---
+      const figures = [];
+      // 1. Comparaisons
+      const compRegex = /[^.!?]*\b(comme|tel que|telle que|tels que|telles que|pareil à|pareille à|semblable à|ainsi que|tel un|telle une)\b[^.!?]*/gi;
+      const compMatches = (text.match(compRegex) || []).map(s => truncate(s.trim(), 95));
+      figures.push({ name: 'Comparaisons', desc: 'Rapprochement explicite via « comme », « tel », « semblable à »…', count: compMatches.length, examples: compMatches.slice(0, 3) });
+
+      // 2. Anaphores (répétition du premier mot en début de phrase ou de vers)
+      const anaphoraUnits = lines.length >= 4 ? lines : sentences;
+      const starts = {};
+      anaphoraUnits.forEach(u => {
+        const firstWord = tokenizeWords(u)[0];
+        if (firstWord && firstWord.length > 1) {
+          starts[firstWord] = (starts[firstWord] || 0) + 1;
+        }
+      });
+      const anaphoraFound = Object.entries(starts).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]);
+      figures.push({
+        name: 'Anaphores',
+        desc: 'Répétition d’un même mot en tête de phrases ou de vers successifs.',
+        count: anaphoraFound.reduce((a, [, c]) => a + c, 0),
+        examples: anaphoraFound.slice(0, 3).map(([w, c]) => `Début en « ${w} » (${c}×)`)
+      });
+
+      // 3. Allitérations & Assonances
+      const soundExamples = [];
+      const targetCons = ['s', 'r', 'l', 't', 'p', 'm', 'v', 'f'];
+      sentences.forEach(s => {
+        const clean = s.toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüÿç]/g, '');
+        if (clean.length < 25) return;
+        for (const ch of targetCons) {
+          const hits = (clean.match(new RegExp(ch, 'g')) || []).length;
+          if (hits / clean.length >= 0.14 && hits >= 6) {
+            soundExamples.push(`Allitération en [${ch}] : « ${truncate(s, 75)} »`);
+            break;
+          }
+        }
+      });
+      figures.push({
+        name: 'Allitérations / Assonances',
+        desc: 'Concentration sonore marquée d’une même consonne dans une phrase.',
+        count: soundExamples.length,
+        examples: soundExamples.slice(0, 2)
+      });
+
+      // 4. Antithèses
+      const antithesisExamples = [];
+      sentences.forEach(s => {
+        const sw = new Set(tokenizeWords(s));
+        for (const [a, b] of ANTONYM_PAIRS) {
+          if (sw.has(a) && sw.has(b)) {
+            antithesisExamples.push(`« ${a} » / « ${b} » — ${truncate(s, 70)}`);
+            break;
+          }
+        }
+      });
+      figures.push({ name: 'Antithèses', desc: 'Opposition de deux notions contraires au sein d’une même phrase.', count: antithesisExamples.length, examples: antithesisExamples.slice(0, 3) });
+
+      // 5. Hyperboles
+      const hypWordsFound = [...new Set(words.filter(w => HYPERBOLE_WORDS.includes(w)))];
+      figures.push({ name: 'Hyperboles', desc: 'Emploi de termes intensifs, superlatifs ou extrêmes.', count: words.filter(w => HYPERBOLE_WORDS.includes(w)).length, examples: hypWordsFound.slice(0, 6).map(w => `« ${w} »`) });
+
+      // 6. Accumulations / Énumérations
+      const enumExamples = sentences.filter(s => (s.match(/,/g) || []).length >= 2).map(s => truncate(s, 90));
+      figures.push({ name: 'Accumulations / Énumérations', desc: 'Phrases rythmées par au moins trois éléments séparés par des virgules.', count: enumExamples.length, examples: enumExamples.slice(0, 2) });
+
+      // 7. Questions rhétoriques / Interrogations
+      const questExamples = sentences.filter(s => s.includes('?')).map(s => truncate(s, 90));
+      figures.push({ name: 'Questions rhétoriques / Interrogations', desc: 'Phrases interrogatives structurant le doute, le dialogue ou l’interpellation.', count: questExamples.length, examples: questExamples.slice(0, 3) });
+
+      // --- C. TEMPS VERBAUX (Heuristique morphologique) ---
+      const tenses = {
+        'Présent': 0,
+        'Imparfait': 0,
+        'Passé simple': 0,
+        'Passé composé': 0,
+        'Futur simple': 0,
+        'Conditionnel': 0,
+        'Subjonctif / Litt.': 0
+      };
+      const lowerText = text.toLowerCase();
+      // Passé composé (auxiliaire + participe)
+      const pcMatches = lowerText.match(/\b(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\s+[a-zàâäéèêëîïôöùûüÿç]+(é|ée|és|ées|i|ie|is|ies|u|ue|us|ues|it|is|rt)\b/g);
+      if (pcMatches) tenses['Passé composé'] += pcMatches.length;
+
+      for (const w of words) {
+        if (w.length < 3) continue;
+        if (/(ait|aient|ions|iez)$/.test(w) && !['fait','trait','portrait','souhait','parfait','bienfait','abstrait'].includes(w)) {
+          if (/(erait|eraient|irait|iraient|rait|raient)$/.test(w) && w.length > 6 && !w.endsWith('aient')) {
+            tenses['Conditionnel']++;
+          } else {
+            tenses['Imparfait']++;
+          }
+        } else if (/(ai|èrent|âmes|âtes|îmes|îtes|ûmes|ûtes)$/.test(w) && w.length > 4) {
+          tenses['Passé simple']++;
+        } else if (/(asse|assent|isse|issent|usse|ussent|aie|aient|soit|soient|fasse)$/.test(w) && w.length > 3) {
+          tenses['Subjonctif / Litt.']++;
+        } else if (/(era|eras|erons|erez|eront|ira|iras|irons|irez|iront)$/.test(w) && w.length > 4) {
+          tenses['Futur simple']++;
+        } else if (['est','sont','suis','es','sommes','êtes','a','ai','as','avons','avez','ont','fait','peut','doit','veut','sait','dit','va','vont','semble','reste','demeure','vaut'].includes(w)) {
+          tenses['Présent']++;
+        } else if (/(e|es|ent)$/.test(w) && !STOP_WORDS.has(w) && w.length > 4 && Math.random() < 0) {
+          // Intentionnellement désactivé pour éviter les faux positifs nominaux
+        }
+      }
+      // Bonus déterministe pour verbes au présent / passé simple courants
+      const presVerbs = ['regarde','écoute','observe','marche','parle','pense','croit','trouve','donne','prend','revient','danse','endort','veille','murmure','devient','prévoit','s’élève'];
+      const psVerbs = ['arrêta','regarda','répondit','dit','demanda','assura','évoqua','songea','comprit','vint','fut','eut','fit','prit','mit','alla','partit'];
+      words.forEach(w => {
+        if (presVerbs.includes(w)) tenses['Présent']++;
+        if (psVerbs.includes(w)) tenses['Passé simple']++;
+      });
+
+      const totalTenses = Object.values(tenses).reduce((a, b) => a + b, 0);
+      const tenseList = Object.entries(tenses).map(([name, count]) => ({
+        name,
+        count,
+        pct: totalTenses > 0 ? Math.round((count / totalTenses) * 100) : 0
+      }));
+
+      // --- D. REGISTRES DE LANGUE ---
+      const soutenuFound = [...new Set(words.filter(w => REGISTER_MARKERS.soutenu.includes(w)))];
+      const familierFound = [...new Set(words.filter(w => REGISTER_MARKERS.familier.includes(w)))];
+      const negSoutenu = (lowerText.match(/\bne\b[^.!?]{1,25}\b(point|guère|saurait)\b/g) || []).length;
+      const exclCount = (text.match(/!/g) || []).length;
+
+      let scoreSoutenu = soutenuFound.length * 14 + negSoutenu * 18 + (avgWordLength > 5.2 ? 15 : 0) + (avgSentenceLength > 24 ? 12 : 0);
+      let scoreFamilier = familierFound.length * 22 + (exclCount > 2 ? 10 : 0);
+      let scoreCourant = Math.max(25, 100 - Math.min(75, scoreSoutenu * 0.7 + scoreFamilier * 0.8));
+
+      const regSum = Math.max(1, scoreSoutenu + scoreCourant + scoreFamilier);
+      const registers = [
+        { name: 'Soutenu', pct: Math.round((scoreSoutenu / regSum) * 100), markers: soutenuFound.slice(0, 6), color: 'bg-burgundy' },
+        { name: 'Courant', pct: Math.round((scoreCourant / regSum) * 100), markers: ['Syntaxe standard', 'Vocabulaire usuel'], color: 'bg-accent' },
+        { name: 'Familier', pct: Math.round((scoreFamilier / regSum) * 100), markers: familierFound.slice(0, 6), color: 'bg-gold' }
+      ];
+      // Ajuster à 100%
+      const diffReg = 100 - registers.reduce((a, r) => a + r.pct, 0);
+      registers[1].pct = Math.max(0, registers[1].pct + diffReg);
+
+      // --- E. TYPES DE DISCOURS (PAROLES RAPPORTÉES) ---
+      let dd = 0, di = 0, dil = 0, narr = 0;
+      const hasGuillemets = (text.match(/[«»“”]/g) || []).length / 2;
+      const hasDashLines = lines.filter(l => /^[—–-]\s+/.test(l)).length;
+      const hasTheatreLines = lines.filter(l => /^[A-ZÉÈÊÀÂÎÏÔÖÙÛÜ]{2,}(\s*\([^)]*\))?\s*:/.test(l)).length;
+
+      dd = Math.round(hasGuillemets * 18 + hasDashLines * 18 + hasTheatreLines * 22);
+
+      sentences.forEach(s => {
+        const sl = s.toLowerCase();
+        const hasSpeechVerb = SPEECH_VERBS.some(v => sl.includes(v));
+        const hasSub = /\b(que|qu'|qu’|si|ce que|de)\b/.test(sl);
+        const has3rd = /\b(il|elle|ils|elles|on)\b/.test(sl);
+        const hasQuestOrExcl = /[!?]/.test(s);
+
+        if (hasSpeechVerb && hasSub) di += 16;
+        if (!/[«»“”—–]/.test(s) && has3rd && hasQuestOrExcl) dil += 22;
+        if (NARRATIVIZED_VERBS.some(v => sl.includes(v))) narr += 16;
+      });
+
+      const spSum = dd + di + dil + narr;
+      let speechTypes;
+      if (spSum === 0) {
+        speechTypes = [
+          { name: 'Discours direct', pct: 0, color: 'bg-burgundy', desc: 'Aucun guillemet, tiret ou réplique repéré.' },
+          { name: 'Discours indirect', pct: 0, color: 'bg-accent', desc: 'Aucune subordonnée de parole détectée.' },
+          { name: 'Discours indirect libre', pct: 0, color: 'bg-gold', desc: 'Aucune marque de BIL repérée.' },
+          { name: 'Discours narrativisé', pct: 0, color: 'bg-sage', desc: 'Aucun verbe résumant un acte de parole.' }
+        ];
+      } else {
+        speechTypes = [
+          { name: 'Discours direct', pct: Math.round((dd / spSum) * 100), color: 'bg-burgundy', desc: 'Guillemets, tirets de dialogue ou répliques.' },
+          { name: 'Discours indirect', pct: Math.round((di / spSum) * 100), color: 'bg-accent', desc: 'Verbes de parole + subordonnées (que, si, de).' },
+          { name: 'Discours indirect libre', pct: Math.round((dil / spSum) * 100), color: 'bg-gold', desc: '3e personne mêlée à des questions/exclamations.' },
+          { name: 'Discours narrativisé', pct: Math.round((narr / spSum) * 100), color: 'bg-sage', desc: 'Actes de parole résumés (évoqua, rappela…).' }
+        ];
+      }
+
+      // --- F. FOCALISATION ---
+      const p1 = words.filter(w => ['je','j','me','m','moi','mon','ma','mes','nous','notre','nos'].includes(w)).length;
+      const p3 = words.filter(w => ['il','elle','ils','elles','son','sa','ses','leur','leurs','lui'].includes(w)).length;
+      const percCount = words.filter(w => PERCEPTION_VERBS.includes(w)).length;
+
+      let fInterne = p1 * 4 + percCount * 10;
+      let fExterne = (percCount === 0 ? 35 : 5) + hasTheatreLines * 15 + (p1 === 0 ? 20 : 0);
+      let fOmni = (p3 > 2 && percCount >= 1 ? 30 : 10) + (tenses['Imparfait'] > 0 && tenses['Passé simple'] > 0 ? 20 : 0) + (avgSentenceLength > 20 ? 10 : 0);
+
+      const fSum = Math.max(1, fInterne + fExterne + fOmni);
+      const focalScores = [
+        { name: 'Interne', pct: Math.round((fInterne / fSum) * 100) },
+        { name: 'Externe', pct: Math.round((fExterne / fSum) * 100) },
+        { name: 'Omnisciente', pct: Math.round((fOmni / fSum) * 100) }
+      ].sort((a, b) => b.pct - a.pct);
+
+      const focalIndices = [];
+      if (p1 > 0) focalIndices.push(`${p1} marque(s) de 1re personne (je / nous / mon…).`);
+      if (p3 > 0) focalIndices.push(`${p3} marque(s) de 3e personne (il / elle / son…).`);
+      if (percCount > 0) focalIndices.push(`${percCount} verbe(s) de perception, pensée ou sentiment (sentait, songea, savait…).`);
+      else focalIndices.push('Absence de verbes d’intériorité : tendance à la neutralité behavioriste.');
+
+      // --- G. GENRE LITTÉRAIRE PROBABLE ---
+      const shortLinesRatio = lines.length > 0 ? lines.filter(l => tokenizeWords(l).length <= 12).length / lines.length : 0;
+      const hasDidascalies = (text.match(/\([^)]{3,60}\)/g) || []).length;
+      const hasNumbers = (text.match(/\b\d+([.,]\d+)?\s*(%|euros?|km|ans?)?\b/gi) || []).length;
+      const argHits = LOGICAL_CONNECTORS.reduce((acc, c) => acc + (lowerText.match(new RegExp(`\\b${c}\\b`, 'g')) || []).length, 0);
+
+      const genres = [
+        { name: 'Roman / Récit', score: clamp(20 + (tenses['Imparfait'] + tenses['Passé simple']) * 10 + (dd > 0 ? 15 : 0) + (percCount * 6)) },
+        { name: 'Théâtre', score: clamp(hasTheatreLines * 26 + hasDidascalies * 18 + (exclCount + questExamples.length) * 4) },
+        { name: 'Poésie', score: clamp((lines.length >= 6 && shortLinesRatio >= 0.65 ? 60 : 10) + (topFields.some(f => f.name.includes('Nature') || f.name.includes('Lumière')) ? 18 : 0) + (soundExamples.length * 10)) },
+        { name: 'Essai / Argumentation', score: clamp(argHits * 11 + (tenses['Présent'] > 2 ? 15 : 0) + (avgSentenceLength > 20 ? 18 : 0)) },
+        { name: 'Journalisme / Chronique', score: clamp(hasNumbers * 14 + (tenses['Passé composé'] * 14) + (avgSentenceLength < 25 && p1 === 0 ? 20 : 0)) }
+      ].sort((a, b) => b.score - a.score);
+
+      const genreIndices = [];
+      if (hasTheatreLines > 0) genreIndices.push(`${hasTheatreLines} réplique(s) précédée(s) d’un nom de personnage en majuscules.`);
+      if (hasDidascalies > 0) genreIndices.push(`${hasDidascalies} indication(s) scénique(s) entre parenthèses (didascalies).`);
+      if (lines.length >= 6 && shortLinesRatio >= 0.65) genreIndices.push(`Structure versifiée détectée (${lines.length} lignes courtes).`);
+      if (argHits > 0) genreIndices.push(`${argHits} connecteur(s) logique(s) argumentatif(s).`);
+      if (hasNumbers > 0) genreIndices.push(`${hasNumbers} donnée(s) chiffrée(s) / factuelle(s) (indice journalistique).`);
+      if (tenses['Imparfait'] + tenses['Passé simple'] > 0) genreIndices.push(`Présence du couple narratif imparfait / passé simple.`);
+      if (genreIndices.length === 0) genreIndices.push('Structure en prose continue sans marqueur de genre exclusif.');
+
+      return {
+        rawText: text,
+        totalWords, totalChars, totalSentences, sentenceLengths, avgSentenceLength, avgWordLength,
+        uniqueTypes, ttr, guiraud, hapaxCount, hapaxPct,
+        freqAll, freqContent,
+        topFields, figures, tenseList, registers, speechTypes,
+        focalScores, focalIndices, genres, genreIndices
+      };
+    }
+
+    /* ---------------------------------------------------------------------
+       5. RENDU DE L'INTERFACE
+       --------------------------------------------------------------------- */
+    let lastAnalysis = null;
+
+    function renderAll(d) {
+      $('emptyState').classList.add('hidden');
+      $('resultsDashboard').classList.remove('hidden');
+      $('exportTxtBtn').disabled = false;
+      $('printPdfBtn').disabled = false;
+
+      // Onglet 1 : KPIs & Synthèse
+      $('kpiWords').textContent = d.totalWords.toLocaleString('fr-FR');
+      $('kpiChars').textContent = `${d.totalChars.toLocaleString('fr-FR')} caractères`;
+      $('kpiTypes').textContent = d.uniqueTypes.toLocaleString('fr-FR');
+      $('kpiTTR').textContent = `${d.ttr.toFixed(1).replace('.', ',')}%`;
+      $('kpiGuiraud').textContent = `Guiraud : ${d.guiraud.toFixed(2).replace('.', ',')}`;
+      $('kpiAvgSentence').textContent = d.avgSentenceLength.toFixed(1).replace('.', ',');
+      $('kpiSentences').textContent = `${d.totalSentences} phrase${d.totalSentences > 1 ? 's' : ''}`;
+      $('kpiAvgWord').textContent = d.avgWordLength.toFixed(1).replace('.', ',');
+      $('kpiHapax').textContent = d.hapaxCount.toLocaleString('fr-FR');
+      $('kpiHapaxPct').textContent = `${d.hapaxPct.toFixed(1).replace('.', ',')}% des types`;
+
+      const topGenre = d.genres[0];
+      const topFocal = d.focalScores[0];
+      const topReg = [...d.registers].sort((a, b) => b.pct - a.pct)[0];
+      const topField = d.topFields[0];
+
+      $('sumGenre').textContent = topGenre.name;
+      $('sumGenreSub').textContent = `Score indicatif : ${topGenre.score}/100 selon la structure et le lexique.`;
+      $('sumFocalisation').textContent = topFocal.name;
+      $('sumFocalisationSub').textContent = `Confiance estimée : ${topFocal.pct}% (pronoms & verbes de perception).`;
+      $('sumRegister').textContent = topReg.name;
+      $('sumRegisterSub').textContent = `Part estimée : ${topReg.pct}% du profil stylistique.`;
+      $('sumField').textContent = topField ? topField.name : 'Diffus';
+      $('sumFieldSub').textContent = topField ? `${topField.count} occ. (${topField.words.slice(0, 3).join(', ')})` : 'Aucun champ dominant net.';
+
+      $('executiveSummary').textContent =
+        `Ce texte de ${d.totalWords} mots répartis en ${d.totalSentences} phrase(s) présente une diversité lexicale (TTR) de ${d.ttr.toFixed(1).replace('.', ',')}% ` +
+        `(indice de Guiraud : ${d.guiraud.toFixed(2).replace('.', ',')}) et une longueur moyenne de phrase de ${d.avgSentenceLength.toFixed(1).replace('.', ',')} mots. ` +
+        `Les indices structurels orientent vers un genre « ${topGenre.name} », dans un registre à dominante ${topReg.name.toLowerCase()} et une focalisation ${topFocal.name.toLowerCase()}. ` +
+        (topField ? `Le champ lexical le plus marqué est « ${topField.name} ».` : '');
+
+      // Onglet 2 : Rythme, Nuage & Fréquences
+      renderSentenceChart(d);
+      renderWordCloud(d);
+      renderFreqTable(d);
+
+      // Onglet 3 : Champs lexicaux & Figures
+      const fieldsEl = $('lexicalFieldsContainer');
+      if (d.topFields.length === 0) {
+        fieldsEl.innerHTML = `<p class="text-xs text-muted italic">Aucun champ lexical thématique significatif n’a été détecté dans ce texte court.</p>`;
+      } else {
+        fieldsEl.innerHTML = d.topFields.map((f, i) => `
+          <div class="p-3.5 rounded-xl bg-paper border border-[#E6E1D8]">
+            <div class="flex justify-between items-baseline text-sm mb-1.5">
+              <span class="font-semibold text-ink">${i + 1}. ${f.name}</span>
+              <span class="text-xs text-muted tabular-nums"><strong class="text-burgundy">${f.pct}%</strong> (${f.count} occ.)</span>
+            </div>
+            <div class="w-full h-2 bg-[#E9E4DB] rounded-full overflow-hidden mb-2">
+              <div class="h-full bg-burgundy rounded-full progress-bar" style="width:${f.pct}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${f.words.map(w => `<span class="px-2 py-0.5 text-[11px] bg-white border border-[#E6E1D8] rounded-md text-ink font-serif">${w}</span>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      $('figuresGrid').innerHTML = d.figures.map(fig => `
+        <div class="p-4 rounded-xl bg-paper border border-[#E6E1D8] flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <h4 class="font-serif text-base font-semibold text-ink">${fig.name}</h4>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${fig.count > 0 ? 'bg-accent/10 text-accent' : 'bg-stone-200/70 text-muted'}">${fig.count}</span>
+          </div>
+          <p class="text-[11px] text-muted mb-2.5">${fig.desc}</p>
+          ${fig.examples.length
+            ? `<ul class="space-y-1 text-xs text-ink/90 italic font-serif border-l-2 border-burgundy/40 pl-3">${fig.examples.map(ex => `<li>${ex}</li>`).join('')}</ul>`
+            : `<p class="text-[11px] text-stone-400 italic mt-auto">Aucun exemple flagrant repéré.</p>`}
+        </div>
+      `).join('');
+
+      // Onglet 4 : Temps verbaux, Discours, Registres
+      const tenseColors = ['bg-accent', 'bg-burgundy', 'bg-gold', 'bg-sage', 'bg-slate-600', 'bg-amber-700', 'bg-purple-800'];
+      $('tensesContainer').innerHTML = d.tenseList.map((t, i) => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-ink">${t.name}</span>
+            <span class="text-muted tabular-nums">${t.pct}% (${t.count})</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div class="h-full ${tenseColors[i % tenseColors.length]} rounded-full progress-bar" style="width:${t.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      $('speechStackedBar').innerHTML = d.speechTypes.map(s =>
+        `<div class="${s.color} h-full progress-bar" style="width:${s.pct}%" title="${s.name} : ${s.pct}%"></div>`
+      ).join('');
+      $('speechTypesContainer').innerHTML = d.speechTypes.map(s => `
+        <div class="flex items-start justify-between gap-3 text-xs">
+          <div>
+            <p class="font-semibold text-ink flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-sm ${s.color} inline-block"></span>
+              ${s.name}
+            </p>
+            <p class="text-[11px] text-muted pl-4">${s.desc}</p>
+          </div>
+          <span class="font-serif text-base font-bold text-ink tabular-nums">${s.pct}%</span>
+        </div>
+      `).join('');
+
+      $('registersContainer').innerHTML = d.registers.map(r => `
+        <div class="p-4 rounded-xl bg-paper border border-[#E6E1D8]">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="font-serif text-lg font-semibold text-ink">${r.name}</span>
+            <span class="text-sm font-bold text-accent tabular-nums">${r.pct}%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden mb-3">
+            <div class="h-full ${r.color} rounded-full progress-bar" style="width:${r.pct}%"></div>
+          </div>
+          <p class="text-[11px] text-muted mb-1">Marqueurs repérés :</p>
+          <div class="flex flex-wrap gap-1">
+            ${r.markers.length
+              ? r.markers.map(m => `<span class="px-2 py-0.5 text-[11px] bg-white border border-[#E6E1D8] rounded text-ink">${m}</span>`).join('')
+              : `<span class="text-[11px] italic text-stone-400">Aucun marqueur spécifique</span>`}
+          </div>
+        </div>
+      `).join('');
+
+      // Onglet 5 : Diagnostic littéraire
+      $('focalBadge').textContent = `Focalisation ${topFocal.name.toLowerCase()}`;
+      $('focalConfLabel').textContent = `${topFocal.pct}%`;
+      $('focalConfBar').style.width = `${topFocal.pct}%`;
+      $('focalScores').innerHTML = d.focalScores.map(f => `
+        <div class="p-2.5 rounded-xl bg-paper border border-[#E6E1D8]">
+          <div class="text-[11px] text-muted">${f.name}</div>
+          <div class="font-serif text-lg font-bold text-ink">${f.pct}%</div>
+        </div>
+      `).join('');
+      $('focalIndices').innerHTML = d.focalIndices.map(i => `<li>${i}</li>`).join('');
+
+      $('genreBadge').textContent = topGenre.name;
+      $('genreScoresContainer').innerHTML = d.genres.map(g => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-ink">${g.name}</span>
+            <span class="text-muted tabular-nums">${g.score} / 100</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div class="h-full ${g.name === topGenre.name ? 'bg-burgundy' : 'bg-accent/70'} rounded-full progress-bar" style="width:${g.score}%"></div>
+          </div>
+        </div>
+      `).join('');
+      $('genreIndices').innerHTML = d.genreIndices.map(i => `<li>${i}</li>`).join('');
+    }
+
+    function renderSentenceChart(d) {
+      const lengths = d.sentenceLengths;
+      const container = $('sentenceChartContainer');
+      const maxLen = Math.max(...lengths, 1);
+      const minLen = Math.min(...lengths, 0);
+      const avg = d.avgSentenceLength;
+
+      $('sentenceStatsRow').innerHTML = `
+        <span class="bg-paper border border-[#E6E1D8] px-2.5 py-1 rounded-md">Min : <strong class="text-ink">${minLen} mots</strong></span>
+        <span class="bg-paper border border-[#E6E1D8] px-2.5 py-1 rounded-md">Max : <strong class="text-ink">${maxLen} mots</strong></span>
+        <span class="bg-burgundy/10 border border-burgundy/20 text-burgundy px-2.5 py-1 rounded-md">Moyenne : <strong>${avg.toFixed(1).replace('.', ',')} mots</strong></span>
+      `;
+
+      const chartH = 180, padL = 34, padR = 16, padT = 20, padB = 28;
+      const barW = Math.max(18, Math.min(44, Math.floor(700 / Math.max(1, lengths.length)) - 8));
+      const gap = 8;
+      const svgW = Math.max(320, lengths.length * (barW + gap)) + padL + padR;
+      const svgH = chartH + padT + padB;
+      const scaleY = v => padT + chartH - (v / maxLen) * chartH;
+      const avgY = scaleY(avg);
+
+      const bars = lengths.map((len, i) => {
+        const x = padL + i * (barW + gap);
+        const y = scaleY(len);
+        const h = Math.max(3, padT + chartH - y);
+        const fill = len > avg * 1.2 ? '#1E3A5F' : '#B48A4E';
+        return `<g>
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" opacity="0.9">
+            <title>Phrase ${i + 1} : ${len} mot(s)</title>
+          </rect>
+          <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="10" fill="#5F6B7A">${len}</text>
+          <text x="${x + barW / 2}" y="${padT + chartH + 16}" text-anchor="middle" font-size="10" fill="#5F6B7A">P${i + 1}</text>
+        </g>`;
+      }).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto max-h-[250px]">
+        <line x1="${padL}" y1="${padT}" x2="${svgW - padR}" y2="${padT}" stroke="#E6E1D8"/>
+        <line x1="${padL}" y1="${padT + chartH / 2}" x2="${svgW - padR}" y2="${padT + chartH / 2}" stroke="#E6E1D8"/>
+        <line x1="${padL}" y1="${padT + chartH}" x2="${svgW - padR}" y2="${padT + chartH}" stroke="#C8C0B4"/>
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#5F6B7A">${maxLen}</text>
+        <text x="${padL - 6}" y="${padT + chartH / 2 + 4}" text-anchor="end" font-size="10" fill="#5F6B7A">${Math.round(maxLen / 2)}</text>
+        <text x="${padL - 6}" y="${padT + chartH + 4}" text-anchor="end" font-size="10" fill="#5F6B7A">0</text>
+        ${bars}
+        <line x1="${padL}" y1="${avgY}" x2="${svgW - padR}" y2="${avgY}" stroke="#7C2D3A" stroke-width="1.6" stroke-dasharray="5,4"/>
+      </svg>`;
+    }
+
+    function renderWordCloud(d) {
+      const container = $('wordCloud');
+      const badge = $('cloudBadge');
+      badge.classList.add('hidden');
+      const sorted = [...d.freqContent.entries()].sort((a, b) => b[1] - a[1]).slice(0, 34);
+      if (!sorted.length) {
+        container.innerHTML = `<p class="text-xs text-muted italic">Pas assez de mots pleins.</p>`;
+        return;
+      }
+      const max = sorted[0][1], min = sorted[sorted.length - 1][1];
+      const palette = [
+        'text-accent bg-accent/10 border-accent/20',
+        'text-burgundy bg-burgundy/10 border-burgundy/20',
+        'text-sage bg-sage/10 border-sage/20',
+        'text-ink bg-white border-[#E6E1D8]',
+        'text-gold bg-gold/10 border-gold/25'
+      ];
+      container.innerHTML = [...sorted]
+        .sort((a, b) => a[0].length - b[0].length || a[0].localeCompare(b[0]))
+        .map(([word, count], i) => {
+          const r = max === min ? 0.6 : (count - min) / (max - min);
+          const size = (0.78 + r * 1.25).toFixed(2);
+          return `<button type="button" data-w="${word}" data-c="${count}" class="word-tag px-2.5 py-1 rounded-lg border font-serif leading-none cursor-pointer ${palette[i % palette.length]}" style="font-size:${size}rem; opacity:${0.78 + r * 0.22}" title="${word} : ${count} occurrence(s)">${word}</button>`;
+        }).join('');
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          badge.textContent = `« ${btn.dataset.w} » : ${btn.dataset.c} occ.`;
+          badge.classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderFreqTable(d) {
+      const includeStop = $('toggleStopWords').checked;
+      const query = $('freqFilter').value.trim().toLowerCase();
+      const map = includeStop ? d.freqAll : d.freqContent;
+      const rows = [...map.entries()]
+        .filter(([w]) => !query || w.includes(query))
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'))
+        .slice(0, 20);
+
+      $('freqTableBody').innerHTML = rows.length
+        ? rows.map(([w, c], i) => `
+          <tr class="hover:bg-paper/80">
+            <td class="py-2 px-2 text-muted tabular-nums">${i + 1}</td>
+            <td class="py-2 px-2 font-serif text-sm font-medium text-ink">${w}</td>
+            <td class="py-2 px-2 text-right font-semibold text-accent tabular-nums">${c}</td>
+            <td class="py-2 px-2 text-right text-muted tabular-nums">${((c / d.totalWords) * 100).toFixed(1).replace('.', ',')}%</td>
+          </tr>`).join('')
+        : `<tr><td colspan="4" class="py-4 text-center text-muted italic">Aucun mot ne correspond au filtre.</td></tr>`;
+    }
+
+    /* ---------------------------------------------------------------------
+       6. EXPORT RAPPORT (.TXT)
+       --------------------------------------------------------------------- */
+    function exportReportTxt() {
+      if (!lastAnalysis) return;
+      const d = lastAnalysis;
+      const lines = [
+        'LEXICOLAB — RAPPORT D’ANALYSE LEXICOMÉTRIQUE & LITTÉRAIRE',
+        '==========================================================',
+        `Mots (tokens) : ${d.totalWords} | Types : ${d.uniqueTypes} | TTR : ${d.ttr.toFixed(1)}% | Guiraud : ${d.guiraud.toFixed(2)}`,
+        `Phrases : ${d.totalSentences} | Long. moy. phrase : ${d.avgSentenceLength.toFixed(1)} mots | Long. moy. mot : ${d.avgWordLength.toFixed(1)} lettres`,
+        `Hapax : ${d.hapaxCount} (${d.hapaxPct.toFixed(1)}% des types)`,
+        '',
+        `GENRE PROBABLE : ${d.genres[0].name} (${d.genres[0].score}/100)`,
+        `FOCALISATION : ${d.focalScores[0].name} (${d.focalScores[0].pct}%)`,
+        '',
+        'CHAMPS LEXICAUX DOMINANTS :',
+        ...d.topFields.map(f => ` - ${f.name} : ${f.pct}% (${f.words.join(', ')})`),
+        '',
+        'TEMPS VERBAUX :',
+        ...d.tenseList.map(t => ` - ${t.name} : ${t.pct}% (${t.count})`),
+        '',
+        'REGISTRES DE LANGUE :',
+        ...d.registers.map(r => ` - ${r.name} : ${r.pct}%`),
+        '',
+        'TYPES DE DISCOURS :',
+        ...d.speechTypes.map(s => ` - ${s.name} : ${s.pct}%`)
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rapport-lexicolab.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------------------------------------------------------------------
+       7. GESTION DES ÉVÉNEMENTS
+       --------------------------------------------------------------------- */
+    function updateLiveCounter() {
+      const t = $('textInput').value;
+      const wc = tokenizeWords(t).length;
+      $('liveCounter').textContent = `${wc.toLocaleString('fr-FR')} mot${wc > 1 ? 's' : ''} · ${t.length.toLocaleString('fr-FR')} caractère${t.length > 1 ? 's' : ''}`;
+    }
+
+    function runAnalysis() {
+      const res = analyzeText($('textInput').value);
+      if (!res) {
+        $('resultsDashboard').classList.add('hidden');
+        $('emptyState').classList.remove('hidden');
+        $('exportTxtBtn').disabled = true;
+        $('printPdfBtn').disabled = true;
+        lastAnalysis = null;
+        return;
+      }
+      lastAnalysis = res;
+      renderAll(res);
+    }
+
+    $('analyzeBtn').addEventListener('click', runAnalysis);
+    $('clearBtn').addEventListener('click', () => {
+      $('textInput').value = '';
+      updateLiveCounter();
+      runAnalysis();
+      $('textInput').focus();
+    });
+    $('textInput').addEventListener('input', () => {
+      updateLiveCounter();
+      if ($('autoAnalyze').checked) runAnalysis();
+    });
+    $('toggleStopWords').addEventListener('change', () => lastAnalysis && renderFreqTable(lastAnalysis));
+    $('freqFilter').addEventListener('input', () => lastAnalysis && renderFreqTable(lastAnalysis));
+    $('exportTxtBtn').addEventListener('click', exportReportTxt);
+    $('printPdfBtn').addEventListener('click', () => window.print());
+
+    document.querySelectorAll('.btn-example').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.example;
+        if (EXAMPLES[key]) {
+          $('textInput').value = EXAMPLES[key];
+          updateLiveCounter();
+          runAnalysis();
+        }
+      });
+    });
+
+    // Navigation par onglets
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const panel = $(`panel-${target}`);
+        if (panel) panel.classList.remove('hidden');
+      });
+    });
+
+    updateLiveCounter();
+  </script>
+</body>
+</html>
