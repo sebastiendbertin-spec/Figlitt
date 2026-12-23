@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier d’écriture – Figlitt</title>
+  <style>
+    :root{--bg:#f8f9fb;--surface:#fff;--text:#1f2937;--muted:#4b5563;--border:#d1d5db;--accent:#1d4ed8;--soft:#eff6ff;--ok:#15803d;--oksoft:#f0fdf4;--warn:#78350f;--warnsoft:#fffbeb;--focus:#f59e0b;--radius:12px;--font-size:16px;--lh:1.6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--font-size);line-height:var(--lh);background:var(--bg);color:var(--text)}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:.75rem;top:.75rem;z-index:20;background:var(--accent);color:#fff;padding:.75rem;border-radius:6px}
+    header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.25rem}
+    .header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:.65rem}.brand h1{margin:0;font-size:1.35rem}.subtitle{margin:.1rem 0 0;color:var(--muted);font-size:.92rem}
+    .a11y{display:flex;gap:.5rem;flex-wrap:wrap}
+    button,select,textarea{font:inherit}button{border:1.5px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:.55rem .85rem;font-weight:700;cursor:pointer}button:hover{background:#f3f4f6}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.primary:hover{background:#1e40af}
+    button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+    main{max-width:1180px;margin:1.25rem auto 2.5rem;padding:0 1.25rem;display:grid;grid-template-columns:1fr;gap:1.25rem}
+    @media(min-width:920px){main{grid-template-columns:400px 1fr}}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem}.card h2{margin:0 0 .75rem;font-size:1.1rem}
+    .selector-row{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:.85rem;align-items:end}@media(min-width:800px){.selector-row{grid-template-columns:150px 240px 1fr auto}}
+    label{display:block;font-weight:700;margin-bottom:.35rem;font-size:.95rem}select,textarea{width:100%;color:var(--text);background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:.58rem .75rem}
+    .consigne{background:var(--soft);border-left:4px solid var(--accent);border-radius:6px;padding:.75rem .9rem;margin-bottom:.9rem;font-weight:600}
+    .meta{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}.meta li{padding:.6rem .75rem;border-radius:8px;background:var(--bg);border:1px solid #e5e7eb}.meta-label{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:800;margin-bottom:.15rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}.tag{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.84rem;font-weight:700;background:var(--soft);color:#1e3a8a;border:1px solid #bfdbfe}
+    details{margin-top:.9rem;border:1px solid #dbeafe;background:var(--soft);border-radius:8px;padding:.65rem .8rem}summary{font-weight:800;cursor:pointer;color:#1e3a8a}.example{margin:.6rem 0 .35rem;font-style:italic;border-left:3px solid var(--accent);padding-left:.75rem;white-space:pre-line}.example-note{margin:0;font-size:.9rem;color:var(--muted)}
+    .hint{margin-top:.75rem;padding:.7rem .85rem;border-radius:8px;background:var(--warnsoft);border:1px solid #fde68a;color:var(--warn);font-size:.94rem}
+    .editor{min-height:310px;resize:vertical;line-height:var(--lh)}
+    .stats{margin-top:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}.badge{font-weight:800;padding:.2rem .6rem;border-radius:999px;background:#e5e7eb}.badge.ok{background:var(--oksoft);color:var(--ok);border:1px solid #bbf7d0}
+    .checklist{margin-top:1rem;padding-top:.9rem;border-top:1px solid #e5e7eb}.checklist h3{margin:0 0 .5rem;font-size:1rem}.check{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.45rem;font-weight:400;cursor:pointer}.check input{width:1.15rem;height:1.15rem;margin-top:.2rem}
+    .actions{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem}.status{margin-top:.65rem;min-height:1.4rem;font-size:.92rem;font-weight:700;color:var(--ok)}
+    .privacy{grid-column:1/-1;text-align:center;font-size:.9rem;color:var(--muted)}.high{--bg:#fff;--surface:#fff;--text:#000;--muted:#1f2937;--border:#000}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#espace-ecriture">Aller directement à la zone d’écriture</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand"><span aria-hidden="true" style="font-size:1.6rem">✍️</span><div><h1>Atelier d’écriture hebdomadaire</h1><p class="subtitle">Figlitt – Carnet d’écrivain-lecteur (54 sujets du 6ème au 3ème · stockage 100 % local)</p></div></div>
+      <div class="a11y" role="group" aria-label="Options de confort de lecture">
+        <button id="font-minus" type="button" aria-label="Réduire la taille du texte">A−</button>
+        <button id="font-plus" type="button" aria-label="Agrandir la taille du texte">A+</button>
+        <button id="contrast" type="button" aria-pressed="false">Contraste renforcé</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="card selector-row" aria-label="Filtrage et choix du sujet">
+      <div><label for="niveau">Niveau</label><select id="niveau"></select></div>
+      <div><label for="sequence">Séquence</label><select id="sequence"></select></div>
+      <div><label for="sujet">Sujet de la semaine</label><select id="sujet"></select></div>
+      <button id="random" type="button">Tirer au hasard</button>
+    </section>
+    <aside class="card" aria-labelledby="consignes-title">
+      <h2 id="consignes-title">Consigne et contraintes</h2>
+      <div class="consigne" id="consigne"></div>
+      <ul class="meta" id="meta"></ul>
+      <details><summary>Voir un exemple annoté</summary><p class="example" id="example"></p><p class="example-note" id="example-note"></p></details>
+      <div style="margin-top:.9rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button id="hint" type="button">Coup de pouce (0/2)</button>
+        <button id="read" type="button" aria-pressed="false">Lire la consigne</button>
+      </div>
+      <div id="hint-box" class="hint" hidden aria-live="polite"></div>
+    </aside>
+    <section class="card" id="espace-ecriture" aria-labelledby="titre-brouillon">
+      <h2 id="titre-brouillon">Mon brouillon</h2>
+      <label for="brouillon" class="subtitle" style="margin-bottom:.45rem">Écris ton texte ci-dessous. Il est enregistré automatiquement sur cet appareil.</label>
+      <textarea id="brouillon" class="editor" placeholder="Commence ton texte ici…"></textarea>
+      <div class="stats"><span id="word-count" aria-live="polite">0 mot</span><span id="word-target" class="badge">Objectif : —</span></div>
+      <div class="checklist"><h3>Auto-vérification avant export</h3><div id="checks"></div></div>
+      <div class="actions"><button class="primary" id="copy" type="button">Copier le texte</button><button id="download" type="button">Télécharger (.txt)</button><button id="clear" type="button">Effacer le brouillon</button></div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <p class="privacy">🔒 Aucune donnée n’est envoyée sur Internet : ton brouillon et tes coches restent uniquement dans le navigateur de cet appareil.</p>
+  </main>
+  <script>
+    const SUJETS=[
+      {id:"6e-monstre-1",niveau:"6ème",sequence:"I. Séquence monstre",titre:"Sujet 1 : Le monstre du cauchemar",consigne:"Vous avez fait un cauchemar cette nuit ; décrivez le monstre qui vous a effrayé.",genre:"Description fantastique / horrifique",cadre:"La nuit, au sortir d’un cauchemar",personnage:"Un monstre effrayant",dilemme:"Rendre la peur palpable par les détails sensoriels",figures:["Comparaison","Hyperbole"],lexique:["ombre","frisson","griffe","effroi"],mots:[80,150],exemple:["Une silhouette plus grande que l’armoire se détachait dans la pénombre, avec des yeux comme deux braises.","La comparaison rend immédiatement l’apparence du monstre visuelle."],hints:["Décris le monstre de haut en bas.","Ajoute une réaction physique du narrateur."]},
+      {id:"6e-monstre-2",niveau:"6ème",sequence:"I. Séquence monstre",titre:"Sujet 2 : Le monstre entre dans la réalité",consigne:"Votre monstre sort de votre rêve. Il entre dans votre réalité. Décrivez ou rapportez ses actions.",genre:"Récit",cadre:"Le réel : chambre, maison ou rue",personnage:"Le monstre et le narrateur",dilemme:"Comment le monstre réagit-il à notre monde ?",figures:["Personnification","Onomatopée"],lexique:["stupeur","sursaut","pas","étrange"],mots:[90,160],exemple:["La porte grinça. Ce n’était plus un rêve : une patte velue venait de repousser mon cartable.","Le contraste entre un objet banal et la créature ancre la scène dans le réel."],hints:["Fais réagir le monstre à un objet du quotidien.","Alterne verbes d’action et verbes de perception."]},
+      {id:"6e-creation-12",niveau:"6ème",sequence:"II. Séquence récit de création",titre:"Sujet 12 : Réflexion d’une divinité",consigne:"Vous êtes une divinité. Vous voulez créer un monde. Vous réfléchissez à voix haute : quel serait ce monde ?",genre:"Monologue mythologique",cadre:"Avant la création",personnage:"Une divinité créatrice",dilemme:"Quel monde idéal ou surprenant inventer ?",figures:["Anaphore","Métaphore"],lexique:["univers","harmonie","néant","créer"],mots:[90,170],exemple:["Je veux des océans qui chantent, des montagnes de verre et un ciel qui change avec les hommes.","L’anaphore donne au monologue un souffle solennel."],hints:["Utilise le conditionnel ou le futur.","Imagine une règle originale pour ton monde."]},
+      {id:"5e-theatre-2",niveau:"5ème",sequence:"Séquence théâtre",titre:"Sujet 2 : Transformer une dispute en scène de théâtre",consigne:"Transformez une dispute en scène de théâtre. Intégrez des didascalies.",genre:"Scène de théâtre",cadre:"Cour de collège",personnage:"Deux élèves en conflit",dilemme:"Respecter la mise en page théâtrale",figures:["Répétition","Exclamation"],lexique:["didascalie","réplique","geste","intonation"],mots:[100,180],exemple:["SAM (les poings serrés). — Tu vas me le rendre, oui ou non ?","La didascalie indique le jeu d’acteur."],hints:["Place le nom du personnage avant chaque réplique.","Ajoute des indications de voix et de mouvement."]},
+      {id:"5e-heros-7",niveau:"5ème",sequence:"Séquence héroïsme",titre:"Sujet 7 : Créer le héros de vos rêves",consigne:"Créez le héros ou super-héros de vos rêves.",genre:"Portrait héroïque",cadre:"Monde contemporain ou imaginaire",personnage:"Votre héros",dilemme:"Définir ses valeurs et sa personnalité",figures:["Comparaison","Métaphore"],lexique:["courage","justice","dévouement","faiblesse"],mots:[90,170],exemple:["Ce n’est ni un dieu ni une machine : juste une jeune fille qui refuse l’injustice.","Définir le héros par ses valeurs lui donne de la profondeur."],hints:["Donne-lui un nom et une identité secrète.","Indique aussi un point faible ou un doute."]},
+      {id:"4e-presse-2",niveau:"4ème",sequence:"I. Séquence presse",titre:"Sujet 2 : Article d’opinion",consigne:"Présentez un sujet qui vous tient à cœur. Exposez votre opinion avec des arguments objectifs et subjectifs.",genre:"Éditorial / tribune",cadre:"Revue ou journal du collège",personnage:"Le journaliste engagé",dilemme:"Convaincre avec des faits et de l’engagement",figures:["Question rhétorique","Anaphore"],lexique:["constat","urgence","conviction","preuve"],mots:[130,240],exemple:["Selon les chiffres, le gaspillage augmente encore. Combien de temps allons-nous détourner le regard ?","Un fait objectif introduit une question rhétorique."],hints:["Distingue fait observable et jugement.","Termine sur une formule qui appelle le lecteur à réagir."]},
+      {id:"4e-realiste-3",niveau:"4ème",sequence:"IV. Séquence récit réaliste",titre:"Sujet 3 : Portrait réaliste d’une personne connue",consigne:"Décrivez de manière réaliste physiquement et moralement une personne que vous connaissez.",genre:"Portrait réaliste",cadre:"Quotidien",personnage:"Une personne de votre entourage",dilemme:"Saisir le physique et le caractère sans caricaturer",figures:["Comparaison","Antithèse"],lexique:["allure","ride","caractère","manie"],mots:[90,160],exemple:["Ses mains calleuses trahissaient une vie de travail, mais sa voix restait d’une patience infinie.","Le lien entre détail physique et caractère est réaliste."],hints:["Décris un geste habituel.","Conserve de la nuance : qualités et petites manies."]},
+      {id:"4e-fantastique-10",niveau:"4ème",sequence:"V. Séquence récit fantastique",titre:"Sujet 10 : Doute, flou, angoisse et peur",consigne:"Développez une histoire fantastique en entretenant le doute, le flou, l’angoisse et la peur.",genre:"Récit fantastique",cadre:"Nuit, lieu fermé ou isolé",personnage:"Le narrateur en proie à l’angoisse",dilemme:"Faire monter la peur sans tout expliquer",figures:["Gradation","Personnification"],lexique:["angoisse","flou","hallucination","terreurs"],mots:[120,220],exemple:["Le silence s’épaississait. D’abord un craquement lointain, puis un pas sur le palier, puis plus rien.","La gradation suivie d’une coupure entretient l’angoisse."],hints:["Garde une part de flou.","Mêle sensations physiques et hypothèses."]},
+      {id:"3e-autobio-4",niveau:"3ème",sequence:"Séquence 2 : Autobiographie",titre:"Sujet 4 : Souvenir d’enfance marquant",consigne:"Écrivez un souvenir d’enfance marquant et expliquez son influence jusqu’à aujourd’hui.",genre:"Récit autobiographique",cadre:"Passé et présent",personnage:"Vous enfant et vous aujourd’hui",dilemme:"Articuler le récit passé et la réflexion présente",figures:["Comparaison","Métaphore"],lexique:["enfance","empreinte","recul","devenu"],mots:[130,240],exemple:["Ce jour-là, j’avais sept ans et je ne savais pas encore que cette peur allait m’apprendre la patience.","Le double point de vue est propre à l’autobiographie."],hints:["Raconte la scène au passé.","Ajoute un paragraphe au présent sur ce qu’il en reste."]},
+      {id:"3e-reflexion-guerre",niveau:"3ème",sequence:"Vers le sujet de réflexion (DNB)",titre:"Réflexion : Peut-il être juste et nécessaire de faire la guerre ?",consigne:"Peut-il être juste et nécessaire de faire la guerre ?",genre:"Sujet de réflexion",cadre:"Argumentation historique ou littéraire",personnage:"L’élève rédacteur",dilemme:"Nuancer une question morale complexe",figures:["Antithèse","Question rhétorique"],lexique:["paix","légitime défense","sacrifice","devoir"],mots:[180,320],exemple:["Si la guerre engendre toujours des souffrances, certains conflits sont présentés comme le dernier recours.","Une thèse nuancée pose les deux faces du problème."],hints:["Présente les horreurs de la guerre.","Développe aussi les cas de défense ou de résistance."]}
+    ];
+    const STORAGE="figlitt_atelier_ecriture_v2";
+    let state=JSON.parse(localStorage.getItem(STORAGE)||"{}"),current=SUJETS[0],hintIndex=0,fontSize=16;
+    const $=id=>document.getElementById(id);
+    const save=()=>localStorage.setItem(STORAGE,JSON.stringify(state));
+    const words=text=>text.trim()?text.trim().split(/\s+/).length:0;
+    const announce=message=>{$("status").textContent=message;setTimeout(()=>{if($("status").textContent===message)$("status").textContent=""},4000)};
+
+    function initFilters(){
+      const niveaux=["Tous les niveaux",...new Set(SUJETS.map(s=>s.niveau))];
+      niveaux.forEach(n=>{$("niveau").add(new Option(n,n))});
+      updateSequences();
+    }
+    function updateSequences(){
+      const niveau=$("niveau").value;
+      const pool=niveau==="Tous les niveaux"?SUJETS:SUJETS.filter(s=>s.niveau===niveau);
+      const sequences=["Toutes les séquences",...new Set(pool.map(s=>s.sequence))];
+      $("sequence").innerHTML="";
+      sequences.forEach(seq=>$("sequence").add(new Option(seq,seq)));
+      updateSubjects();
+    }
+    function filtered(){
+      const niveau=$("niveau").value;
+      const sequence=$("sequence").value;
+      let pool=niveau==="Tous les niveaux"?SUJETS:SUJETS.filter(s=>s.niveau===niveau);
+      if(sequence&&sequence!=="Toutes les séquences")pool=pool.filter(s=>s.sequence===sequence);
+      return pool;
+    }
+    function updateSubjects(){
+      const pool=filtered();
+      $("sujet").innerHTML="";
+      pool.forEach(s=>$("sujet").add(new Option(`${s.titre} (${s.niveau})`,s.id)));
+      if(pool.length)render(pool[0].id);
+    }
+    function updateStats(){
+      const n=words($("brouillon").value);
+      $("word-count").textContent=n<=1?`${n} mot`:`${n} mots`;
+      $("word-target").textContent=`Objectif : ${current.mots[0]}–${current.mots[1]} mots`;
+      $("word-target").classList.toggle("ok",n>=current.mots[0]&&n<=current.mots[1]);
+    }
+    function render(id){
+      current=SUJETS.find(s=>s.id===id)||SUJETS[0];
+      if(!state[current.id])state[current.id]={text:"",checks:{}};
+      $("sujet").value=current.id;
+      $("consigne").textContent=current.consigne;
+      $("meta").innerHTML=`
+        <li><span class="meta-label">Niveau · Séquence</span>${current.niveau} · ${current.sequence}</li>
+        <li><span class="meta-label">Genre / forme</span>${current.genre}</li>
+        <li><span class="meta-label">Cadre spatio-temporel</span>${current.cadre}</li>
+        <li><span class="meta-label">Personnage(s)</span>${current.personnage}</li>
+        <li><span class="meta-label">Dilemme / enjeu</span>${current.dilemme}</li>
+        <li><span class="meta-label">Figures de style conseillées</span><div class="tags">${current.figures.map(f=>`<span class="tag">${f}</span>`).join("")}</div></li>
+        <li><span class="meta-label">Champ lexical</span><div class="tags">${current.lexique.map(w=>`<span class="tag">${w}</span>`).join("")}</div></li>`;
+      $("example").textContent=`« ${current.exemple[0]} »`;
+      $("example-note").textContent=current.exemple[1];
+      hintIndex=0;$("hint-box").hidden=true;$("hint-box").textContent="";
+      $("hint").textContent=`Coup de pouce (0/${current.hints.length})`;
+      $("brouillon").value=state[current.id].text||"";
+      updateStats();
+      const items=[`Respecter le genre : ${current.genre}`,...current.figures.map(f=>`Intégrer la figure : ${f}`),`Utiliser le champ lexical (${current.lexique.join(", ")})`,`Atteindre la longueur (${current.mots[0]}–${current.mots[1]} mots)`];
+      $("checks").innerHTML="";
+      items.forEach((text,idx)=>{
+        const key=`c${idx}`,label=document.createElement("label");label.className="check";
+        const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state[current.id].checks[key];
+        cb.addEventListener("change",()=>{state[current.id].checks[key]=cb.checked;save()});
+        const span=document.createElement("span");span.textContent=text;
+        label.append(cb,span);$("checks").appendChild(label);
+      });
+      save();
+    }
+
+    $("niveau").addEventListener("change",updateSequences);
+    $("sequence").addEventListener("change",updateSubjects);
+    $("sujet").addEventListener("change",()=>render($("sujet").value));
+    $("random").addEventListener("click",()=>{
+      const pool=filtered().filter(s=>s.id!==current.id);
+      if(!pool.length)return;
+      const pick=pool[Math.floor(Math.random()*pool.length)];
+      render(pick.id);announce(`Nouveau sujet tiré : ${pick.titre}`);
+    });
+    $("hint").addEventListener("click",()=>{
+      if(hintIndex<current.hints.length){
+        hintIndex++;$("hint-box").hidden=false;
+        $("hint-box").textContent=current.hints.slice(0,hintIndex).map((h,i)=>`Indice ${i+1} : ${h}`).join(" · ");
+        $("hint").textContent=`Coup de pouce (${hintIndex}/${current.hints.length})`;
+      }
+    });
+    $("brouillon").addEventListener("input",()=>{state[current.id].text=$("brouillon").value;save();updateStats()});
+    $("copy").addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText($("brouillon").value);announce("Texte copié dans le presse-papiers.")}
+      catch{announce("Copie impossible : sélectionne et copie le texte manuellement.")}
+    });
+    $("download").addEventListener("click",()=>{
+      const content=`# ${current.titre} (${current.niveau})\nConsigne : ${current.consigne}\n\n${$("brouillon").value}\n`;
+      const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+      const a=document.createElement("a");a.href=url;a.download=`${current.id}.txt`;a.click();URL.revokeObjectURL(url);
+      announce("Brouillon téléchargé en fichier .txt.");
+    });
+    $("clear").addEventListener("click",()=>{
+      if(confirm("Effacer ton brouillon pour ce sujet ?")){
+        $("brouillon").value="";state[current.id].text="";save();updateStats();announce("Brouillon effacé.");
+      }
+    });
+    $("font-plus").addEventListener("click",()=>{fontSize=Math.min(22,fontSize+2);document.documentElement.style.setProperty("--font-size",`${fontSize}px`)});
+    $("font-minus").addEventListener("click",()=>{fontSize=Math.max(14,fontSize-2);document.documentElement.style.setProperty("--font-size",`${fontSize}px`)});
+    $("contrast").addEventListener("click",e=>{const active=document.body.classList.toggle("high");e.target.setAttribute("aria-pressed",String(active))});
+    $("read").addEventListener("click",()=>{
+      if(!("speechSynthesis" in window)){announce("La lecture vocale n’est pas prise en charge par ce navigateur.");return}
+      if(speechSynthesis.speaking){speechSynthesis.cancel();$("read").setAttribute("aria-pressed","false");$("read").textContent="Lire la consigne";return}
+      const msg=new SpeechSynthesisUtterance(`${current.titre}. ${current.consigne}. Genre : ${current.genre}. Figures conseillées : ${current.figures.join(" et ")}.`);
+      msg.lang="fr-FR";msg.onend=()=>{$("read").setAttribute("aria-pressed","false");$("read").textContent="Lire la consigne"};
+      $("read").setAttribute("aria-pressed","true");$("read").textContent="Arrêter la lecture";speechSynthesis.speak(msg);
+    });
+    initFilters();
+  </script>
+</body>
+</html>

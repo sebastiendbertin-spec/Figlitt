@@ -15,3 +15,4 @@ Site statique (HTML/CSS/JS), sans serveur ni collecte de données, publié avec 
 - `carnet.html` : carnet de l'élève (résultats sur l'appareil, code résultat)
 - `classe.html` : espace enseignant (tableau de bord à partir des codes résultats, sans serveur)
 - `lexicolab.html` : analyse stylistique, lexicométrique et littéraire d'un texte
+- `atelier-ecriture-figlitt-v2.html` : atelier d'écriture hebdomadaire avec sujets, brouillon local et coups de pouce
